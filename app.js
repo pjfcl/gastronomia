@@ -1,8 +1,7 @@
 /**
  * Caldo de Sabores — app.js
  * Motor estático para navegação a 2 níveis (Secção -> Categoria -> Documentos),
- * renderização de Markdown + YAML Frontmatter (Curto e Estendido para Receitas)
- * e pesquisa global por palavra-chave.
+ * renderização a partir de manifest.json (com fallback para .md) e pesquisa global.
  */
 
 const SECTIONS = [
@@ -48,29 +47,11 @@ const SECTIONS = [
     }
 ];
 
-/**
- * Fallback de índice estático (usado caso manifest.json não exista ainda).
- * Para automatizar via Chez Scheme, gera um ficheiro manifest.json na raiz
- * com um array de caminhos relativos, ex.: ["md/receitas/fundo_galinha.md", ...]
- * ou objetos já pré-processados.
- */
-const DEFAULT_FILES = [
-    'md/receitas/fundo_galinha.md',
-    'md/sobre/autor.md',
-    'md/sobre/site.md',
-    'md/sobre/integral.md',
-    'md/sobre/protocolo.md'
-];
-
 const state = {
     docs: [],
     loaded: false,
     route: { type: 'home', section: null, category: null, slug: null, query: '' }
 };
-
-/* ==========================================================================
-   UTILITÁRIOS & PARSERS (Zero dependências externas)
-   ========================================================================== */
 
 function escapeHtml(str = '') {
     return String(str)
@@ -82,7 +63,7 @@ function escapeHtml(str = '') {
 }
 
 function unquote(val = '') {
-    const trimmed = val.trim();
+    const trimmed = String(val).trim();
     if ((trimmed.startsWith('"') && trimmed.endsWith('"')) || (trimmed.startsWith("'") && trimmed.endsWith("'"))) {
         return trimmed.slice(1, -1);
     }
@@ -91,14 +72,13 @@ function unquote(val = '') {
 
 function humanizeCategory(slug = '') {
     if (!slug) return 'Geral';
-    return slug
+    return String(slug)
         .replace(/[-_]+/g, ' ')
         .replace(/\b\w/g, c => c.toUpperCase());
 }
 
-function parseSectionAndSlug(path) {
-    // Espera formato: md/<seccao>/<ficheiro>.md
-    const clean = path.replace(/^\.?\//, '');
+function parseSectionAndSlug(path = '') {
+    const clean = String(path).replace(/^\.?\//, '');
     const parts = clean.split('/');
     const section = parts.length >= 2 ? parts[1] : 'geral';
     const fileName = parts[parts.length - 1] || '';
@@ -106,32 +86,22 @@ function parseSectionAndSlug(path) {
     return { section, slug };
 }
 
-function parseFrontmatter(raw) {
-    const normalized = raw.replace(/\r\n/g, '\n');
+function parseFrontmatter(raw = '') {
+    const normalized = String(raw).replace(/\r\n/g, '\n');
     const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
     if (!match) {
         return { meta: {}, body: normalized };
     }
-
-    const yamlText = match[1];
-    const body = match[2] || '';
     const meta = {};
-    const lines = yamlText.split('\n');
-
     let currentListKey = null;
-
-    for (let line of lines) {
+    for (const line of match[1].split('\n')) {
         if (!line.trim() || line.trim().startsWith('#')) continue;
-
-        // Item de lista YAML (- ...)
         const listMatch = line.match(/^\s*-\s+(.*)$/);
         if (listMatch && currentListKey) {
             if (!Array.isArray(meta[currentListKey])) meta[currentListKey] = [];
             meta[currentListKey].push(unquote(listMatch[1]));
             continue;
         }
-
-        // Par chave: valor
         const kvMatch = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
         if (kvMatch) {
             const key = kvMatch[1].trim();
@@ -148,8 +118,7 @@ function parseFrontmatter(raw) {
             }
         }
     }
-
-    return { meta, body };
+    return { meta, body: match[2] || '' };
 }
 
 function parseIngredientLine(line) {
@@ -170,7 +139,7 @@ function parseIngredientLine(line) {
 }
 
 function renderMarkdown(md = '') {
-    const lines = md.replace(/\r\n/g, '\n').split('\n');
+    const lines = String(md).replace(/\r\n/g, '\n').split('\n');
     let html = '';
     let inUl = false;
     let inOl = false;
@@ -224,99 +193,121 @@ function renderMarkdown(md = '') {
     return html;
 }
 
-/* ==========================================================================
-   CARREGAMENTO DO ÍNDICE E DOCUMENTOS
-   ========================================================================== */
+function normalizeDoc(item) {
+    if (!item || typeof item !== 'object') return null;
+    const path = item.path || '';
+    const parsedPath = parseSectionAndSlug(path);
+    const section = item.section || parsedPath.section;
+    const slug = item.slug || parsedPath.slug;
 
-async function fetchManifestPaths() {
-    try {
-        const res = await fetch('manifest.json', { cache: 'no-store' });
-        if (!res.ok) throw new Error('Sem manifest.json');
-        const data = await res.json();
-        if (Array.isArray(data)) {
-            return data.map(item => (typeof item === 'string' ? item : item.path)).filter(Boolean);
-        }
-        if (data && Array.isArray(data.files)) {
-            return data.files.map(item => (typeof item === 'string' ? item : item.path)).filter(Boolean);
-        }
-    } catch (_) {
-        // Usa a lista fallback se manifest.json ainda não existir
+    // Se algum documento vier sem body/title mas tiver raw
+    let meta = {};
+    let body = item.body || '';
+    if (!item.title && typeof item.raw === 'string') {
+        const fm = parseFrontmatter(item.raw);
+        meta = fm.meta;
+        body = fm.body;
     }
-    return DEFAULT_FILES;
+
+    const title = item.title || meta.title || meta.titulo || humanizeCategory(slug);
+    const category = item.category || meta.category || 'geral';
+    const author = item.author || meta.author || 'Paulo Furtado Lopes';
+    const date = item.date || meta.date || '';
+    const summary = item.summary || meta.summary || String(body).replace(/[#*`>_]/g, '').trim().slice(0, 160);
+    const image = typeof (item.image ?? meta.image) === 'string' ? String(item.image ?? meta.image).trim() : '';
+    const local = item.local || meta.local || '';
+    const yieldVal = item.yield || meta.yield || meta.rendimento || '';
+    const prep_time = item.prep_time || meta.prep_time || '';
+    const cook_time = item.cook_time || meta.cook_time || '';
+    const source = item.source || meta.source || meta.origem || '';
+    const ingredients = Array.isArray(item.ingredients)
+        ? item.ingredients
+        : (Array.isArray(meta.ingredients) ? meta.ingredients : []);
+
+    const doc = {
+        path,
+        section,
+        slug,
+        title,
+        category,
+        author,
+        date,
+        summary,
+        image,
+        local,
+        yield: yieldVal,
+        prep_time,
+        cook_time,
+        source,
+        ingredients,
+        body
+    };
+
+    doc.searchIndex = [
+        doc.title,
+        doc.section,
+        doc.category,
+        doc.author,
+        doc.date,
+        doc.local,
+        doc.summary,
+        doc.source,
+        doc.ingredients.join(' '),
+        doc.body
+    ].join(' ').toLowerCase();
+
+    return doc;
 }
 
 async function loadAllDocs() {
-    const paths = await fetchManifestPaths();
-    const results = await Promise.all(
-        paths.map(async (path) => {
-            try {
-                const res = await fetch(path);
-                if (!res.ok) return null;
-                const raw = await res.text();
-                const { meta, body } = parseFrontmatter(raw);
-                const { section, slug } = parseSectionAndSlug(path);
+    try {
+        const res = await fetch('manifest.json', { cache: 'no-store' });
+        if (res.ok) {
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : []);
 
-                // Ignora ficheiros de teste de 1 byte ou vazios
-                if (!raw.trim() || raw.trim().length <= 2) return null;
-
-                const doc = {
-                    path,
-                    section,
-                    slug,
-                    title: meta.title || meta.titulo || humanizeCategory(slug),
-                    category: meta.category || 'geral',
-                    author: meta.author || 'Paulo Furtado Lopes',
-                    date: meta.date || '',
-                    summary: meta.summary || body.replace(/[#*`>_]/g, '').trim().slice(0, 160),
-                    image: typeof meta.image === 'string' ? meta.image.trim() : '',
-                    // Campos estendidos de receita (opcionais)
-                    local: meta.local || '',
-                    yield: meta.yield || meta.rendimento || '',
-                    prep_time: meta.prep_time || '',
-                    cook_time: meta.cook_time || '',
-                    source: meta.source || meta.origem || '',
-                    ingredients: Array.isArray(meta.ingredients) ? meta.ingredients : (Array.isArray(meta.ingredientes) ? meta.ingredientes : []),
-                    body
-                };
-
-                // Campo pré-indexado para pesquisa rápida
-                doc.searchIndex = [
-                    doc.title,
-                    doc.section,
-                    doc.category,
-                    doc.author,
-                    doc.date,
-                    doc.local,
-                    doc.summary,
-                    doc.source,
-                    doc.ingredients.join(' '),
-                    doc.body
-                ].join(' ').toLowerCase();
-
-                return doc;
-            } catch (_) {
-                return null;
+            if (list.length > 0 && typeof list[0] === 'object') {
+                state.docs = list
+                    .map(normalizeDoc)
+                    .filter(Boolean)
+                    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
+                state.loaded = true;
+                return;
             }
-        })
-    );
 
-    state.docs = results
-        .filter(Boolean)
-        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
+            if (list.length > 0 && typeof list[0] === 'string') {
+                const fetched = await Promise.all(list.map(async (path) => {
+                    try {
+                        const r = await fetch(path);
+                        if (!r.ok) return null;
+                        const raw = await r.text();
+                        if (!raw.trim() || raw.trim().length <= 2) return null;
+                        const { meta, body } = parseFrontmatter(raw);
+                        const { section, slug } = parseSectionAndSlug(path);
+                        return normalizeDoc({ path, section, slug, ...meta, body });
+                    } catch (_) {
+                        return null;
+                    }
+                }));
+                state.docs = fetched
+                    .filter(Boolean)
+                    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
+                state.loaded = true;
+                return;
+            }
+        }
+    } catch (_) {
+        // Fallback seguro sem travar o UI
+    }
+
+    state.docs = [];
     state.loaded = true;
 }
-
-/* ==========================================================================
-   ROTEAMENTO VIA HASH (#/seccao, #/seccao/categoria, #/doc/seccao/slug, #/pesquisa?q=...)
-   ========================================================================== */
 
 function parseHash() {
     const hash = window.location.hash || '#/';
     const clean = hash.replace(/^#\/?/, '');
-
-    if (!clean) {
-        return { type: 'home', section: null, category: null, slug: null, query: '' };
-    }
+    if (!clean) return { type: 'home', section: null, category: null, slug: null, query: '' };
 
     if (clean.startsWith('pesquisa')) {
         const qPart = clean.split('?')[1] || '';
@@ -334,20 +325,12 @@ function parseHash() {
     if (parts.length >= 2) {
         return { type: 'section', section: parts[0], category: parts[1], slug: null, query: '' };
     }
-
     return { type: 'home', section: null, category: null, slug: null, query: '' };
 }
 
-/* ==========================================================================
-   RENDERIZAÇÃO DA INTERFACE
-   ========================================================================== */
-
 function renderSidebar() {
     const listEl = document.getElementById('sidebar-sections');
-    const catBox = document.getElementById('sidebar-categories-box');
-    const catTitle = document.getElementById('sidebar-categories-title');
-    const catList = document.getElementById('sidebar-categories');
-
+    if (!listEl) return;
     listEl.innerHTML = SECTIONS.map(sec => {
         const count = state.docs.filter(d => d.section === sec.id).length;
         const isActive = state.route.section === sec.id;
@@ -360,43 +343,11 @@ function renderSidebar() {
             </li>
         `;
     }).join('');
-
-    // Submenu de categorias da secção ativa
-    if (state.route.section && (state.route.type === 'section' || state.route.type === 'doc')) {
-        const secDocs = state.docs.filter(d => d.section === state.route.section);
-        const categories = [...new Set(secDocs.map(d => d.category))].sort();
-        const secMeta = SECTIONS.find(s => s.id === state.route.section);
-
-        catBox.style.display = 'block';
-        catTitle.textContent = secMeta ? `Categorias • ${secMeta.title}` : 'Categorias';
-
-        const activeCat = state.route.category || 'todas';
-        catList.innerHTML = `
-            <li>
-                <button class="sidebar-nav-btn ${activeCat === 'todas' ? 'active' : ''}" onclick="location.hash='#/${state.route.section}/todas'">
-                    <span>Todas</span>
-                    <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-color);">${secDocs.length}</span>
-                </button>
-            </li>
-            ${categories.map(cat => {
-                const count = secDocs.filter(d => d.category === cat).length;
-                return `
-                    <li>
-                        <button class="sidebar-nav-btn ${activeCat === cat ? 'active' : ''}" onclick="location.hash='#/${state.route.section}/${encodeURIComponent(cat)}'">
-                            <span>${escapeHtml(humanizeCategory(cat))}</span>
-                            <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-color);">${count}</span>
-                        </button>
-                    </li>
-                `;
-            }).join('')}
-        `;
-    } else {
-        catBox.style.display = 'none';
-    }
 }
 
 function renderBreadcrumb() {
     const bc = document.getElementById('breadcrumb');
+    if (!bc) return;
     const links = [`<a href="https://paulolopes.org" style="color: var(--accent-color); text-decoration: none;">paulolopes.org</a>`];
 
     if (state.route.type === 'home') {
@@ -424,7 +375,7 @@ function renderBreadcrumb() {
 
 function renderDocCard(doc) {
     const imgHtml = doc.image
-        ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-card-img" loading="lazy">`
+        ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-card-img" loading="lazy" onerror="this.style.display='none'">`
         : '';
     const metaParts = [humanizeCategory(doc.category)];
     if (doc.local) metaParts.push(doc.local);
@@ -553,9 +504,10 @@ function renderDocView(sectionId, slug) {
     document.getElementById('page-title').innerHTML = escapeHtml(doc.title);
     document.getElementById('page-subtitle').textContent = `${humanizeCategory(doc.section)} • ${humanizeCategory(doc.category)}${doc.local ? ' • ' + doc.local : ''}`;
 
-    const heroImg = doc.image ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-hero-img">` : '';
+    const heroImg = doc.image
+        ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-hero-img" onerror="this.style.display='none'">`
+        : '';
 
-    // Bloco técnico estendido apenas se for receita ou tiver ingredientes/rendimento
     let recipeBox = '';
     if (doc.section === 'receitas' || doc.ingredients.length > 0 || doc.yield) {
         const metaItems = [];
@@ -615,8 +567,10 @@ function renderSearchView(query) {
 
     const matches = q ? state.docs.filter(d => d.searchIndex.includes(q)) : [];
     const statusEl = document.getElementById('search-status');
-    statusEl.style.display = 'block';
-    statusEl.textContent = q ? `${matches.length} documento(s) encontrado(s)` : '';
+    if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.textContent = q ? `${matches.length} documento(s) encontrado(s)` : '';
+    }
 
     return `
         <div style="margin-bottom: 18px;">
@@ -632,18 +586,20 @@ function render() {
     if (!state.loaded) return;
     state.route = parseHash();
 
-    renderBreadcrumb();
-    renderSidebar();
+    try { renderBreadcrumb(); } catch (_) {}
+    try { renderSidebar(); } catch (_) {}
 
     const view = document.getElementById('app-view');
     const searchInput = document.getElementById('search-input');
     const searchStatus = document.getElementById('search-status');
 
-    if (state.route.type !== 'search') {
+    if (searchStatus && state.route.type !== 'search') {
         searchStatus.style.display = 'none';
-    } else if (document.activeElement !== searchInput) {
+    } else if (searchInput && document.activeElement !== searchInput) {
         searchInput.value = state.route.query;
     }
+
+    if (!view) return;
 
     if (state.route.type === 'home') {
         view.innerHTML = renderHome();
@@ -656,28 +612,26 @@ function render() {
     }
 }
 
-/* ==========================================================================
-   INICIALIZAÇÃO E EVENTOS
-   ========================================================================== */
-
 document.addEventListener('DOMContentLoaded', async () => {
     const form = document.getElementById('search-form');
     const input = document.getElementById('search-input');
 
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const q = input.value.trim();
-        location.hash = q ? `#/pesquisa?q=${encodeURIComponent(q)}` : '#/';
-    });
+    if (form && input) {
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const q = input.value.trim();
+            location.hash = q ? `#/pesquisa?q=${encodeURIComponent(q)}` : '#/';
+        });
 
-    input.addEventListener('input', () => {
-        const q = input.value.trim();
-        if (q.length >= 2) {
-            location.hash = `#/pesquisa?q=${encodeURIComponent(q)}`;
-        } else if (!q && state.route.type === 'search') {
-            location.hash = '#/';
-        }
-    });
+        input.addEventListener('input', () => {
+            const q = input.value.trim();
+            if (q.length >= 2) {
+                location.hash = `#/pesquisa?q=${encodeURIComponent(q)}`;
+            } else if (!q && state.route.type === 'search') {
+                location.hash = '#/';
+            }
+        });
+    }
 
     window.addEventListener('hashchange', render);
 
