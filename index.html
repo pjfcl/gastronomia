@@ -4,211 +4,221 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="preload" href="manifest.json" as="fetch" type="application/json" crossorigin>
-
-    <title>Caldo de Sabores — Investigação Gastronómica & Antropologia | Paulo Lopes</title>
+    <title>Caldo de Sabores — Gastronomia | Paulo Lopes</title>
 
     <!-- Framework W3.CSS -->
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
-    
+
     <!-- Google Fonts: Cardo, Inter & IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Folha de Estilos Oficial (Partilhada na Raiz) -->
+    <!-- Folha de Estilos Oficial -->
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .cursor-pointer { cursor: pointer; }
+        .doc-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .doc-card:hover {
+            border-color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        .doc-card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border-color);
+            display: block;
+        }
+        .doc-card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            flex: 1;
+        }
+        .cat-pill {
+            display: inline-block;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 6px 14px;
+            margin: 0 8px 8px 0;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .cat-pill:hover, .cat-pill.active {
+            background: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #ffffff;
+        }
+        .sidebar-nav-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+        }
+        .sidebar-nav-list li {
+            border-bottom: 1px solid var(--border-color);
+        }
+        .sidebar-nav-list li:last-child {
+            border-bottom: none;
+        }
+        .sidebar-nav-btn {
+            width: 100%;
+            text-align: left;
+            background: transparent;
+            border: none;
+            padding: 10px 4px;
+            color: var(--text-color);
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sidebar-nav-btn:hover, .sidebar-nav-btn.active {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        .recipe-meta-box {
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-color);
+            padding: 18px 22px;
+            margin: 20px 0 28px 0;
+        }
+        .recipe-meta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+        }
+        .recipe-ingredients-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-sans);
+            font-size: 0.92rem;
+        }
+        .recipe-ingredients-table td {
+            padding: 6px 8px;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .recipe-ingredients-table tr:last-child td {
+            border-bottom: none;
+        }
+        .doc-hero-img {
+            width: 100%;
+            max-height: 420px;
+            object-fit: cover;
+            border: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+        .md-body h2 { font-family: var(--font-sans); font-size: 1.35rem; margin-top: 1.8rem; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; }
+        .md-body h3 { font-family: var(--font-sans); font-size: 1.12rem; margin-top: 1.4rem; }
+        .md-body ul, .md-body ol { padding-left: 1.4rem; margin-bottom: 1.2rem; }
+        .md-body li { margin-bottom: 0.45rem; }
+        .md-body p { margin-bottom: 1.1rem; text-align: justify; }
+    </style>
 </head>
 <body class="w3-padding-large">
 
     <main class="w3-content w3-padding-24" style="max-width: 1200px;">
-        
-        <!-- Breadcrumb Superior -->
-        <nav class="breadcrumb" style="font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 20px; color: var(--muted-color);">
-            <a href="https://paulolopes.org" style="color: var(--accent-color); text-decoration: none;">paulolopes.org</a> / 
+
+        <!-- Breadcrumb Dinâmico -->
+        <nav id="breadcrumb" class="breadcrumb" style="font-family: var(--font-mono); font-size: 0.8rem; margin-bottom: 20px; color: var(--muted-color);">
+            <a href="https://paulolopes.org" style="color: var(--accent-color); text-decoration: none;">paulolopes.org</a> /
             <span>Gastronomia</span>
         </nav>
 
         <!-- Cabeçalho Principal -->
         <header class="wiki-header" style="border-bottom: 2px solid var(--text-color); padding-bottom: 20px; margin-bottom: 30px;">
-            <h1 style="font-family: var(--font-sans); font-size: 2.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 10px 0;">Caldo de Sabores</h1>
-            <p class="header-sub" style="font-family: var(--font-sans); font-size: 1rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-color); font-weight: 600; margin: 0;">Investigação Gastronómica • Antropologia do Quotidiano</p>
+            <h1 id="page-title" style="font-family: var(--font-sans); font-size: 2.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin: 0 0 10px 0;">
+                <a href="#/" style="text-decoration: none; color: inherit;">Caldo de Sabores</a>
+            </h1>
+            <p id="page-subtitle" class="header-sub" style="font-family: var(--font-sans); font-size: 1rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent-color); font-weight: 600; margin: 0;">
+                Investigação Gastronómica &bull; Antropologia do Quotidiano
+            </p>
         </header>
 
-        <!-- GRELHA PRINCIPAL (Conteúdo à Esquerda | Sidebar à Direita) -->
+        <!-- GRELHA PRINCIPAL -->
         <div class="w3-row-padding" style="margin: 0 -15px;">
-            
-            <!-- COLUNA ESQUERDA: CONTEÚDO PRINCIPAL (8 colunas) -->
+
+            <!-- COLUNA ESQUERDA: CONTEÚDO DINÂMICO (8 colunas) -->
             <div class="w3-col l8" style="padding: 0 15px; margin-bottom: 40px;">
-                
-                <!-- Caixa de Enquadramento / Manifesto Inicial -->
-                <section class="warning-box" style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-color); padding: 25px 30px; margin-bottom: 30px;">
-                    <h2 style="font-family: var(--font-sans); font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color); margin-top: 0; margin-bottom: 12px;">A Bancada Como Laboratório</h2>
-                    <p style="margin: 0; line-height: 1.8; text-align: justify; font-size: 1.05rem;">
-                        Neste espaço, a bancada de cozinha transforma-se num laboratório de investigação: pesquisamos a arte culinária; questionamos a gastronomia e os seus interlocutores; observamos o cozinheiro, o comensal e a refeição partilhada. Unindo a alta cozinha a uma antropologia do quotidiano, construímos um arquivo vivo onde a matéria encontra sentido.
+                <div id="app-view">
+                    <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted-color);">
+                        A carregar índice do laboratório...
                     </p>
-                </section>
-
-                <!-- Secção de Índice do Laboratório (Cartões das Bases de Dados Autónomas) -->
-                <div style="margin-bottom: 30px;">
-                    <h2 class="font-sans" style="font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-color); margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                        Índice do Laboratório
-                    </h2>
-
-                    <!-- Grelha de Cartões Internos -->
-                    <div class="w3-row-padding" style="margin: 0 -10px;">
-                        
-                        <!-- 01. Ofício -->
-                        <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
-                            <div class="card-item" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                                <div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">01 • Secção</span>
-                                    <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 600; margin: 0 0 8px 0;">
-                                        <a href="html/oficio.html" style="text-decoration: none; color: var(--text-color);">Ofício</a>
-                                    </h3>
-                                    <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.5;">
-                                        Notas do artífice. Registo auto-etnográfico do quotidiano na cozinha profissional e disciplina do trabalho.
-                                    </p>
-                                </div>
-                                <div>
-                                    <a href="html/oficio.html" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">Diários de Campo &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 02. Receitas -->
-                        <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
-                            <div class="card-item" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                                <div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">02 • Secção</span>
-                                    <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 600; margin: 0 0 8px 0;">
-                                        <a href="html/receitas.html" style="text-decoration: none; color: var(--text-color);">Receitas</a>
-                                    </h3>
-                                    <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.5;">
-                                        Mais do que um receituário, um arquivo de memórias culinárias, fichas técnicas estruturadas e rigor métrico.
-                                    </p>
-                                </div>
-                                <div>
-                                    <a href="html/receitas.html" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">Arquivo Técnico &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 03. Produtos -->
-                        <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
-                            <div class="card-item" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                                <div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">03 • Secção</span>
-                                    <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 600; margin: 0 0 8px 0;">
-                                        <a href="html/produtos.html" style="text-decoration: none; color: var(--text-color);">Produtos</a>
-                                    </h3>
-                                    <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.5;">
-                                        O terroir, a permacultura, a soberania alimentar e a ética do Nose to Tail aplicadas à matéria-prima.
-                                    </p>
-                                </div>
-                                <div>
-                                    <a href="html/produtos.html" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">Matéria & Origem &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 04. Locais -->
-                        <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
-                            <div class="card-item" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                                <div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">04 • Secção</span>
-                                    <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 600; margin: 0 0 8px 0;">
-                                        <a href="html/locais.html" style="text-decoration: none; color: var(--text-color);">Locais</a>
-                                    </h3>
-                                    <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.5;">
-                                        Topografias, geografias de trabalho e o território como destino e interlocutor cultural.
-                                    </p>
-                                </div>
-                                <div>
-                                    <a href="html/locais.html" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">Espaço & Território &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- 05. Sobre -->
-                        <div class="w3-col m12" style="margin-bottom: 20px; padding: 0 10px;">
-                            <div class="card-item" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; height: 100%; display: flex; flex-direction: column; justify-content: space-between;">
-                                <div>
-                                    <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">05 • Secção</span>
-                                    <h3 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 600; margin: 0 0 8px 0;">
-                                        <a href="html/sobre.html" style="text-decoration: none; color: var(--text-color);">Sobre</a>
-                                    </h3>
-                                    <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.5;">
-                                        O manifesto, a Culinária Integral, o Protocolo P.A.R.T.E. e os fundamentos teóricos do autor.
-                                    </p>
-                                </div>
-                                <div>
-                                    <a href="html/sobre.html" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">Fundamentos & Método &rarr;</a>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
                 </div>
-
             </div>
 
-            <!-- COLUNA DIREITA: SIDEBAR DO AUTOR (4 colunas) -->
-            <div class="w3-col l4" style="padding: 0 15px;">
-                
-                <!-- 1. Caixa de Pesquisa -->
+            <!-- COLUNA DIREITA: SIDEBAR FIXA (4 colunas) -->
+            <aside class="w3-col l4" style="padding: 0 15px;">
+
+                <!-- 1. Pesquisa Global por Palavra-Chave -->
                 <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; margin-bottom: 25px;">
                     <h3 style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-color); margin-top: 0; margin-bottom: 12px;">
                         Pesquisar no Arquivo
                     </h3>
-                    <form action="/pesquisa" method="GET" style="display: flex; gap: 8px;">
-                        <input type="text" name="s" placeholder="Procurar termo..." style="width: 100%; padding: 8px 12px; border: 1px solid var(--border-color); background: #fff; font-family: var(--font-sans); font-size: 0.9rem; outline: none;">
-                        <button type="submit" style="background: var(--accent-color); color: #fff; border: none; padding: 0 14px; font-family: var(--font-mono); cursor: pointer; font-size: 0.85rem;">&rarr;</button>
+                    <form id="search-form" style="display: flex; gap: 8px;">
+                        <input
+                            type="search"
+                            id="search-input"
+                            placeholder="Procurar termo, local, ingrediente..."
+                            autocomplete="off"
+                            style="width: 100%; padding: 8px 12px; border: 1px solid var(--border-color); background: var(--bg-color); color: var(--text-color); font-family: var(--font-sans); font-size: 0.9rem; outline: none;">
+                        <button type="submit" title="Pesquisar" style="background: var(--accent-color); color: #fff; border: none; padding: 0 14px; font-family: var(--font-mono); cursor: pointer; font-size: 0.85rem;">&rarr;</button>
                     </form>
+                    <div id="search-status" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted-color); margin-top: 8px; display: none;"></div>
                 </div>
 
-                <!-- 2. Menu de Secções Internas da Gastronomia -->
+                <!-- 2. Menu de Secções -->
                 <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; margin-bottom: 25px;">
-                    <h3 style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-color); margin-top: 0; margin-bottom: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                    <h3 style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-color); margin-top: 0; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
                         Secções de Gastronomia
                     </h3>
-                    <ul style="list-style: none; padding: 0; margin: 0; font-family: var(--font-sans); font-size: 0.95rem;">
-                        <li style="margin-bottom: 10px;"><a href="html/oficio.html" style="text-decoration: none; color: var(--text-color); display: block;">01. Ofício <span style="font-size: 0.8rem; color: var(--muted-color); font-family: var(--font-mono); float: right;">Diários</span></a></li>
-                        <li style="margin-bottom: 10px;"><a href="html/receitas.html" style="text-decoration: none; color: var(--text-color); display: block;">02. Receitas <span style="font-size: 0.8rem; color: var(--muted-color); font-family: var(--font-mono); float: right;">Técnica</span></a></li>
-                        <li style="margin-bottom: 10px;"><a href="html/produtos.html" style="text-decoration: none; color: var(--text-color); display: block;">03. Produtos <span style="font-size: 0.8rem; color: var(--muted-color); font-family: var(--font-mono); float: right;">Terroir</span></a></li>
-                        <li style="margin-bottom: 10px;"><a href="html/locais.html" style="text-decoration: none; color: var(--text-color); display: block;">04. Locais <span style="font-size: 0.8rem; color: var(--muted-color); font-family: var(--font-mono); float: right;">Território</span></a></li>
-                        <li><a href="html/sobre.html" style="text-decoration: none; color: var(--text-color); display: block;">05. Sobre <span style="font-size: 0.8rem; color: var(--muted-color); font-family: var(--font-mono); float: right;">Método</span></a></li>
-                    </ul>
+                    <ul id="sidebar-sections" class="sidebar-nav-list"></ul>
                 </div>
 
-                <!-- 3. Caixa de Acesso ao Scriptorium (Humanidades) -->
-                <div style="background-color: var(--card-bg); border: 1px solid var(--border-color); border-top: 3px solid var(--accent-color); padding: 20px;">
-                    <span style="font-family: var(--font-mono); font-size: 0.7rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 4px;">Blog Académico</span>
-                    <h3 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 600; margin: 0 0 8px 0;">Scriptorium Digital</h3>
-                    <p style="font-size: 0.85rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.5;">
-                        Investigação cultural, teoria crítica e ensaios nas humanidades.
-                    </p>
-                    <a href="https://humanidades.paulolopes.org" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">Entrar no Scriptorium &rarr;</a>
+                <!-- 3. Submenu Contextual de Categorias (aparece quando uma secção está ativa) -->
+                <div id="sidebar-categories-box" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; margin-bottom: 25px; display: none;">
+                    <h3 id="sidebar-categories-title" style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color); margin-top: 0; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
+                        Categorias
+                    </h3>
+                    <ul id="sidebar-categories" class="sidebar-nav-list"></ul>
                 </div>
 
-            </div>
-
+            </aside>
         </div>
 
         <!-- RODAPÉ INSTITUCIONAL TRANSVERSAL -->
         <footer class="site-footer" style="margin-top: 60px; border-top: 1px solid var(--border-color); padding-top: 30px;">
-            
             <div class="footer-boxes-container w3-row w3-text-left" style="margin-bottom: 40px;">
-                
                 <div class="w3-col m8 l8 footer-box-left" style="padding: 24px;">
                     <h4 class="font-sans" style="font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color); margin-top: 0; margin-bottom: 10px;">
                         Como Navegar Neste Espaço
                     </h4>
                     <p style="font-size: 0.9rem; color: var(--text-color); margin: 0; line-height: 1.7; text-align: justify;">
-                        O que aqui encontras é o resultado de uma imersão na culinária e no ofício; na antropologia do quotidiano e no território. Ao criar este arquivo de notas estruturadas, estabeleço um método para organizar a experiência obtida na bancada e no serviço — unindo o rigor técnico das Receitas à reflexão auto-etnográfica do Ofício, alimentado pela ética dos Produtos e das geografias de Locais.
+                        Arquivo estático mantido em Markdown, organizado por secções e categorias. Unindo o rigor técnico das Receitas à reflexão auto-etnográfica do Ofício, alimentado pela ética dos Produtos e das geografias de Locais.
                     </p>
                 </div>
-
                 <div class="w3-col m4 l4 footer-box-right" style="padding: 24px; border-left: 1px solid var(--border-color);">
                     <h4 class="font-sans" style="font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-color); margin-top: 0; margin-bottom: 10px;">
                         Apoiar a Oficina
@@ -222,23 +232,19 @@
                         </a>
                     </div>
                 </div>
-
             </div>
 
-            <!-- Aforismo Central -->
             <p style="font-style: italic; font-family: var(--font-serif); margin-bottom: 1.2rem; color: var(--muted-color); text-align: center;">
                 &ldquo;Enquanto a mão corta, a mente destila.&rdquo;
             </p>
-            
-            <!-- Menu Transversal do Ecossistema -->
+
             <div class="footer-links" style="margin-bottom: 15px; text-align: center;">
-                <a href="https://paulolopes.org">Portal</a> &mdash; 
-                <a href="https://humanidades.paulolopes.org">Humanidades</a> &mdash; 
-                <a href="https://gastronomia.paulolopes.org">Gastronomia</a> &mdash; 
+                <a href="https://paulolopes.org">Portal</a> &mdash;
+                <a href="https://humanidades.paulolopes.org">Humanidades</a> &mdash;
+                <a href="https://gastronomia.paulolopes.org">Gastronomia</a> &mdash;
                 <a href="https://arquivo.paulolopes.org">Arquivo</a>
             </div>
-            
-            <!-- Assinatura e Contacto -->
+
             <p class="font-mono w3-tiny w3-uppercase w3-wide" style="letter-spacing: 0.05em; margin-bottom: 0.5rem; color: var(--muted-color); text-align: center;">
                 &bull; PAULO FURTADO LOPES &bull;
             </p>
@@ -249,5 +255,6 @@
 
     </main>
 
+    <script src="app.js"></script>
 </body>
 </html>
