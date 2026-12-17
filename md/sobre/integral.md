@@ -1,5 +1,5 @@
 ---
-title: Cozinha Integral: aproveitamento, rigor e respeito pela matéria
+title: "Cozinha Integral: aproveitamento, rigor e respeito pela matéria" 
 category: principios
 author: Paulo Furtado Lopes
 date: 2026-12-17
