@@ -18,6 +18,19 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* Layout principal com CSS Grid: esquerda (conteúdo) | direita (sidebar fixa) */
+        .layout-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 30px;
+            align-items: start;
+        }
+        @media (max-width: 900px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .cursor-pointer { cursor: pointer; }
         .doc-card {
             background: var(--card-bg);
@@ -157,22 +170,20 @@
             </p>
         </header>
 
-        <!-- GRELHA PRINCIPAL -->
-        <div class="w3-row-padding" style="margin: 0 -15px;">
+        <!-- GRELHA PRINCIPAL (Esquerda: cartões/documentos | Direita: 3 caixas fixas) -->
+        <div class="layout-grid">
 
-            <!-- COLUNA ESQUERDA: CONTEÚDO DINÂMICO (8 colunas) -->
-            <div class="w3-col l8" style="padding: 0 15px; margin-bottom: 40px;">
-                <div id="app-view">
-                    <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted-color);">
-                        A carregar índice do laboratório...
-                    </p>
-                </div>
-            </div>
+            <!-- COLUNA ESQUERDA: CARTÕES E CONTEÚDO DINÂMICO -->
+            <section id="app-view" style="min-width: 0;">
+                <p style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--muted-color);">
+                    A carregar índice do laboratório...
+                </p>
+            </section>
 
-            <!-- COLUNA DIREITA: SIDEBAR FIXA (4 colunas) -->
-            <aside class="w3-col l4" style="padding: 0 15px;">
+            <!-- COLUNA DIREITA: PESQUISA + MENU DE SECÇÕES + HUMANIDADES / SCRIPTORIUM DIGITAL -->
+            <aside style="min-width: 0;">
 
-                <!-- 1. Pesquisa Global por Palavra-Chave -->
+                <!-- 1. Caixa de Pesquisa -->
                 <div style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; margin-bottom: 25px;">
                     <h3 style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-color); margin-top: 0; margin-bottom: 12px;">
                         Pesquisar no Arquivo
@@ -197,12 +208,20 @@
                     <ul id="sidebar-sections" class="sidebar-nav-list"></ul>
                 </div>
 
-                <!-- 3. Submenu Contextual de Categorias (aparece quando uma secção está ativa) -->
-                <div id="sidebar-categories-box" style="background: var(--card-bg); border: 1px solid var(--border-color); padding: 20px; margin-bottom: 25px; display: none;">
-                    <h3 id="sidebar-categories-title" style="font-family: var(--font-sans); font-size: 0.95rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-color); margin-top: 0; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">
-                        Categorias
+                <!-- 3. Caixa de Acesso às Humanidades (Scriptorium Digital) -->
+                <div style="background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--accent-color); padding: 20px; margin-bottom: 25px;">
+                    <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">
+                        Ecossistema &bull; Humanidades
+                    </span>
+                    <h3 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text-color); margin-top: 0; margin-bottom: 10px;">
+                        Scriptorium Digital
                     </h3>
-                    <ul id="sidebar-categories" class="sidebar-nav-list"></ul>
+                    <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 14px 0; line-height: 1.55;">
+                        Arquivo de ensaios, teoria crítica, glossário e investigação em Humanidades.
+                    </p>
+                    <a href="https://humanidades.paulolopes.org" style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); text-decoration: none; font-weight: 600;">
+                        Aceder às Humanidades &rarr;
+                    </a>
                 </div>
 
             </aside>
