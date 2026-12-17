@@ -21,11 +21,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Instalar Guile (R6RS) e gerar manifest.json
+      - name: Instalar Chez Scheme (R6RS) e gerar manifest.json
         run: |
-          sudo apt-get update && sudo apt-get install -y guile-3.0
+          sudo apt-get update && sudo apt-get install -y chezscheme
           MD_FILES=$(find md -type f -name '*.md' 2>/dev/null | sort)
-          guile -s generate_manifest.ss $MD_FILES
+          scheme --script generate_manifest.ss $MD_FILES
           test -s manifest.json && head -n 25 manifest.json
 
       - name: Setup Pages
