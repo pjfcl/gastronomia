@@ -1,7 +1,7 @@
 /**
  * Caldo de Sabores — app.js
  * Motor estático para navegação a 2 níveis (Secção -> Categoria -> Documentos),
- * renderização a partir de manifest.json (com fallback para .md) e pesquisa global.
+ * leitura a partir de manifest.json (com fallback para .md) e pesquisa global.
  */
 
 const SECTIONS = [
@@ -53,6 +53,14 @@ const state = {
     route: { type: 'home', section: null, category: null, slug: null, query: '' }
 };
 
+function compareStr(a = '', b = '') {
+    const sa = String(a);
+    const sb = String(b);
+    if (sa < sb) return -1;
+    if (sa > sb) return 1;
+    return 0;
+}
+
 function escapeHtml(str = '') {
     return String(str)
         .replace(/&/g, '&amp;')
@@ -87,42 +95,46 @@ function parseSectionAndSlug(path = '') {
 }
 
 function parseFrontmatter(raw = '') {
-    const normalized = String(raw).replace(/\r\n/g, '\n');
-    const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-    if (!match) {
-        return { meta: {}, body: normalized };
-    }
-    const meta = {};
-    let currentListKey = null;
-    for (const line of match[1].split('\n')) {
-        if (!line.trim() || line.trim().startsWith('#')) continue;
-        const listMatch = line.match(/^\s*-\s+(.*)$/);
-        if (listMatch && currentListKey) {
-            if (!Array.isArray(meta[currentListKey])) meta[currentListKey] = [];
-            meta[currentListKey].push(unquote(listMatch[1]));
-            continue;
+    try {
+        const normalized = String(raw).replace(/\r\n/g, '\n');
+        const match = normalized.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+        if (!match) {
+            return { meta: {}, body: normalized };
         }
-        const kvMatch = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
-        if (kvMatch) {
-            const key = kvMatch[1].trim();
-            const val = kvMatch[2].trim();
-            if (val === '') {
-                meta[key] = '';
-                currentListKey = key;
-            } else if (val.startsWith('[') && val.endsWith(']')) {
-                meta[key] = val.slice(1, -1).split(',').map(s => unquote(s)).filter(Boolean);
-                currentListKey = null;
-            } else {
-                meta[key] = unquote(val);
-                currentListKey = null;
+        const meta = {};
+        let currentListKey = null;
+        for (const line of match[1].split('\n')) {
+            if (!line.trim() || line.trim().startsWith('#')) continue;
+            const listMatch = line.match(/^\s*-\s+(.*)$/);
+            if (listMatch && currentListKey) {
+                if (!Array.isArray(meta[currentListKey])) meta[currentListKey] = [];
+                meta[currentListKey].push(unquote(listMatch[1]));
+                continue;
+            }
+            const kvMatch = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+            if (kvMatch) {
+                const key = kvMatch[1].trim();
+                const val = kvMatch[2].trim();
+                if (val === '') {
+                    meta[key] = '';
+                    currentListKey = key;
+                } else if (val.startsWith('[') && val.endsWith(']')) {
+                    meta[key] = val.slice(1, -1).split(',').map(s => unquote(s)).filter(Boolean);
+                    currentListKey = null;
+                } else {
+                    meta[key] = unquote(val);
+                    currentListKey = null;
+                }
             }
         }
+        return { meta, body: match[2] || '' };
+    } catch (_) {
+        return { meta: {}, body: String(raw || '') };
     }
-    return { meta, body: match[2] || '' };
 }
 
 function parseIngredientLine(line) {
-    const trimmed = String(line).trim();
+    const trimmed = String(line || '').trim();
     if (trimmed.startsWith('---') && trimmed.endsWith('---')) {
         return { isGroup: true, label: trimmed.replace(/^-+|-+$/g, '').trim() };
     }
@@ -139,124 +151,133 @@ function parseIngredientLine(line) {
 }
 
 function renderMarkdown(md = '') {
-    const lines = String(md).replace(/\r\n/g, '\n').split('\n');
-    let html = '';
-    let inUl = false;
-    let inOl = false;
+    try {
+        const lines = String(md).replace(/\r\n/g, '\n').split('\n');
+        let html = '';
+        let inUl = false;
+        let inOl = false;
 
-    const closeLists = () => {
-        if (inUl) { html += '</ul>'; inUl = false; }
-        if (inOl) { html += '</ol>'; inOl = false; }
-    };
-
-    const inline = (text) => {
-        let out = escapeHtml(text);
-        out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-        out = out.replace(/\*(.+?)\*/g, '<em>$1</em>');
-        out = out.replace(/`(.+?)`/g, '<code>$1</code>');
-        out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: var(--accent-color);">$1</a>');
-        return out;
-    };
-
-    for (const rawLine of lines) {
-        const line = rawLine.trim();
-        if (!line) {
-            closeLists();
-            continue;
-        }
-        if (line.startsWith('### ')) {
-            closeLists();
-            html += `<h3>${inline(line.slice(4))}</h3>`;
-        } else if (line.startsWith('## ')) {
-            closeLists();
-            html += `<h2>${inline(line.slice(3))}</h2>`;
-        } else if (line.startsWith('# ')) {
-            closeLists();
-            html += `<h2>${inline(line.slice(2))}</h2>`;
-        } else if (/^[-*]\s+/.test(line)) {
-            if (inOl) { html += '</ol>'; inOl = false; }
-            if (!inUl) { html += '<ul>'; inUl = true; }
-            html += `<li>${inline(line.replace(/^[-*]\s+/, ''))}</li>`;
-        } else if (/^\d+\.\s+/.test(line)) {
+        const closeLists = () => {
             if (inUl) { html += '</ul>'; inUl = false; }
-            if (!inOl) { html += '<ol>'; inOl = true; }
-            html += `<li>${inline(line.replace(/^\d+\.\s+/, ''))}</li>`;
-        } else if (line.startsWith('> ')) {
-            closeLists();
-            html += `<blockquote style="border-left:3px solid var(--accent-color); padding-left:14px; color:var(--muted-color); font-style:italic;">${inline(line.slice(2))}</blockquote>`;
-        } else {
-            closeLists();
-            html += `<p>${inline(line)}</p>`;
+            if (inOl) { html += '</ol>'; inOl = false; }
+        };
+
+        const inline = (text) => {
+            let out = escapeHtml(text);
+            out = out.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            out = out.replace(/\*(.+?)\*/g, '<em>$1</em>');
+            out = out.replace(/`(.+?)`/g, '<code>$1</code>');
+            out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" style="color: var(--accent-color);">$1</a>');
+            return out;
+        };
+
+        for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line) {
+                closeLists();
+                continue;
+            }
+            if (line.startsWith('### ')) {
+                closeLists();
+                html += `<h3>${inline(line.slice(4))}</h3>`;
+            } else if (line.startsWith('## ')) {
+                closeLists();
+                html += `<h2>${inline(line.slice(3))}</h2>`;
+            } else if (line.startsWith('# ')) {
+                closeLists();
+                html += `<h2>${inline(line.slice(2))}</h2>`;
+            } else if (/^[-*]\s+/.test(line)) {
+                if (inOl) { html += '</ol>'; inOl = false; }
+                if (!inUl) { html += '<ul>'; inUl = true; }
+                html += `<li>${inline(line.replace(/^[-*]\s+/, ''))}</li>`;
+            } else if (/^\d+\.\s+/.test(line)) {
+                if (inUl) { html += '</ul>'; inUl = false; }
+                if (!inOl) { html += '<ol>'; inOl = true; }
+                html += `<li>${inline(line.replace(/^\d+\.\s+/, ''))}</li>`;
+            } else if (line.startsWith('> ')) {
+                closeLists();
+                html += `<blockquote style="border-left:3px solid var(--accent-color); padding-left:14px; color:var(--muted-color); font-style:italic;">${inline(line.slice(2))}</blockquote>`;
+            } else {
+                closeLists();
+                html += `<p>${inline(line)}</p>`;
+            }
         }
+        closeLists();
+        return html;
+    } catch (err) {
+        return `<p>${escapeHtml(String(md || ''))}</p>`;
     }
-    closeLists();
-    return html;
 }
 
 function normalizeDoc(item) {
-    if (!item || typeof item !== 'object') return null;
-    const path = item.path || '';
-    const parsedPath = parseSectionAndSlug(path);
-    const section = item.section || parsedPath.section;
-    const slug = item.slug || parsedPath.slug;
+    try {
+        if (!item || typeof item !== 'object') return null;
+        const path = String(item.path || '');
+        const parsedPath = parseSectionAndSlug(path);
+        const section = String(item.section || parsedPath.section || 'geral');
+        const slug = String(item.slug || parsedPath.slug || 'doc');
 
-    // Se algum documento vier sem body/title mas tiver raw
-    let meta = {};
-    let body = item.body || '';
-    if (!item.title && typeof item.raw === 'string') {
-        const fm = parseFrontmatter(item.raw);
-        meta = fm.meta;
-        body = fm.body;
+        let meta = {};
+        let body = item.body || '';
+        if (!item.title && typeof item.raw === 'string') {
+            const fm = parseFrontmatter(item.raw);
+            meta = fm.meta;
+            body = fm.body;
+        }
+
+        const title = String(item.title || meta.title || meta.titulo || humanizeCategory(slug));
+        const category = String(item.category || meta.category || 'geral');
+        const author = String(item.author || meta.author || 'Paulo Furtado Lopes');
+        const date = String(item.date || meta.date || '');
+        const rawSummary = item.summary || meta.summary || '';
+        const summary = String(rawSummary || String(body).replace(/[#*`>_]/g, '').trim().slice(0, 160));
+        const rawImg = (item.image !== undefined && item.image !== null) ? item.image : (meta.image || '');
+        const image = typeof rawImg === 'string' ? rawImg.trim() : '';
+        const local = String(item.local || meta.local || '');
+        const yieldVal = String(item.yield || meta.yield || meta.rendimento || '');
+        const prep_time = String(item.prep_time || meta.prep_time || '');
+        const cook_time = String(item.cook_time || meta.cook_time || '');
+        const source = String(item.source || meta.source || meta.origem || '');
+        const ingredients = Array.isArray(item.ingredients)
+            ? item.ingredients.map(String)
+            : (Array.isArray(meta.ingredients) ? meta.ingredients.map(String) : []);
+
+        const doc = {
+            path,
+            section,
+            slug,
+            title,
+            category,
+            author,
+            date,
+            summary,
+            image,
+            local,
+            yield: yieldVal,
+            prep_time,
+            cook_time,
+            source,
+            ingredients,
+            body: String(body || '')
+        };
+
+        doc.searchIndex = [
+            doc.title,
+            doc.section,
+            doc.category,
+            doc.author,
+            doc.date,
+            doc.local,
+            doc.summary,
+            doc.source,
+            doc.ingredients.join(' '),
+            doc.body
+        ].join(' ').toLowerCase();
+
+        return doc;
+    } catch (_) {
+        return null;
     }
-
-    const title = item.title || meta.title || meta.titulo || humanizeCategory(slug);
-    const category = item.category || meta.category || 'geral';
-    const author = item.author || meta.author || 'Paulo Furtado Lopes';
-    const date = item.date || meta.date || '';
-    const summary = item.summary || meta.summary || String(body).replace(/[#*`>_]/g, '').trim().slice(0, 160);
-    const image = typeof (item.image ?? meta.image) === 'string' ? String(item.image ?? meta.image).trim() : '';
-    const local = item.local || meta.local || '';
-    const yieldVal = item.yield || meta.yield || meta.rendimento || '';
-    const prep_time = item.prep_time || meta.prep_time || '';
-    const cook_time = item.cook_time || meta.cook_time || '';
-    const source = item.source || meta.source || meta.origem || '';
-    const ingredients = Array.isArray(item.ingredients)
-        ? item.ingredients
-        : (Array.isArray(meta.ingredients) ? meta.ingredients : []);
-
-    const doc = {
-        path,
-        section,
-        slug,
-        title,
-        category,
-        author,
-        date,
-        summary,
-        image,
-        local,
-        yield: yieldVal,
-        prep_time,
-        cook_time,
-        source,
-        ingredients,
-        body
-    };
-
-    doc.searchIndex = [
-        doc.title,
-        doc.section,
-        doc.category,
-        doc.author,
-        doc.date,
-        doc.local,
-        doc.summary,
-        doc.source,
-        doc.ingredients.join(' '),
-        doc.body
-    ].join(' ').toLowerCase();
-
-    return doc;
 }
 
 async function loadAllDocs() {
@@ -264,13 +285,13 @@ async function loadAllDocs() {
         const res = await fetch('manifest.json', { cache: 'no-store' });
         if (res.ok) {
             const data = await res.json();
-            const list = Array.isArray(data) ? data : (Array.isArray(data.files) ? data.files : []);
+            const list = Array.isArray(data) ? data : (data && Array.isArray(data.files) ? data.files : []);
 
             if (list.length > 0 && typeof list[0] === 'object') {
                 state.docs = list
                     .map(normalizeDoc)
                     .filter(Boolean)
-                    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
+                    .sort((a, b) => compareStr(b.date, a.date) || compareStr(a.title, b.title));
                 state.loaded = true;
                 return;
             }
@@ -291,13 +312,13 @@ async function loadAllDocs() {
                 }));
                 state.docs = fetched
                     .filter(Boolean)
-                    .sort((a, b) => (b.date || '').localeCompare(a.date || '') || a.title.localeCompare(b.title));
+                    .sort((a, b) => compareStr(b.date, a.date) || compareStr(a.title, b.title));
                 state.loaded = true;
                 return;
             }
         }
     } catch (_) {
-        // Fallback seguro sem travar o UI
+        // Continua sem bloquear a renderização
     }
 
     state.docs = [];
@@ -305,72 +326,90 @@ async function loadAllDocs() {
 }
 
 function parseHash() {
-    const hash = window.location.hash || '#/';
-    const clean = hash.replace(/^#\/?/, '');
-    if (!clean) return { type: 'home', section: null, category: null, slug: null, query: '' };
+    try {
+        const hash = window.location.hash || '#/';
+        const clean = hash.replace(/^#\/?/, '');
+        if (!clean) return { type: 'home', section: null, category: null, slug: null, query: '' };
 
-    if (clean.startsWith('pesquisa')) {
-        const qPart = clean.split('?')[1] || '';
-        const params = new URLSearchParams(qPart);
-        return { type: 'search', section: null, category: null, slug: null, query: params.get('q') || '' };
-    }
+        if (clean.startsWith('pesquisa')) {
+            const qPart = clean.split('?')[1] || '';
+            const params = new URLSearchParams(qPart);
+            return { type: 'search', section: null, category: null, slug: null, query: params.get('q') || '' };
+        }
 
-    const parts = clean.split('/').map(decodeURIComponent).filter(Boolean);
-    if (parts[0] === 'doc' && parts.length >= 3) {
-        return { type: 'doc', section: parts[1], category: null, slug: parts[2], query: '' };
-    }
-    if (parts.length === 1) {
-        return { type: 'section', section: parts[0], category: 'todas', slug: null, query: '' };
-    }
-    if (parts.length >= 2) {
-        return { type: 'section', section: parts[0], category: parts[1], slug: null, query: '' };
-    }
+        const parts = clean.split('/').map(p => {
+            try { return decodeURIComponent(p); } catch (_) { return p; }
+        }).filter(Boolean);
+
+        if (parts[0] === 'doc' && parts.length >= 3) {
+            return { type: 'doc', section: parts[1], category: null, slug: parts[2], query: '' };
+        }
+        if (parts.length === 1) {
+            return { type: 'section', section: parts[0], category: 'todas', slug: null, query: '' };
+        }
+        if (parts.length >= 2) {
+            return { type: 'section', section: parts[0], category: parts[1], slug: null, query: '' };
+        }
+    } catch (_) {}
     return { type: 'home', section: null, category: null, slug: null, query: '' };
 }
 
+function setHeaderText(titleHtml, subtitleText) {
+    try {
+        const tEl = document.getElementById('page-title');
+        const sEl = document.getElementById('page-subtitle');
+        if (tEl) tEl.innerHTML = titleHtml;
+        if (sEl) sEl.textContent = subtitleText;
+    } catch (_) {}
+}
+
 function renderSidebar() {
-    const listEl = document.getElementById('sidebar-sections');
-    if (!listEl) return;
-    listEl.innerHTML = SECTIONS.map(sec => {
-        const count = state.docs.filter(d => d.section === sec.id).length;
-        const isActive = state.route.section === sec.id;
-        return `
-            <li>
-                <button class="sidebar-nav-btn ${isActive ? 'active' : ''}" onclick="location.hash='#/${sec.id}'">
-                    <span>${sec.title}</span>
-                    <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-color);">${count}</span>
-                </button>
-            </li>
-        `;
-    }).join('');
+    try {
+        const listEl = document.getElementById('sidebar-sections');
+        if (!listEl) return;
+        listEl.innerHTML = SECTIONS.map(sec => {
+            const count = state.docs.filter(d => d.section === sec.id).length;
+            const isActive = state.route.section === sec.id;
+            return `
+                <li>
+                    <button class="sidebar-nav-btn ${isActive ? 'active' : ''}" onclick="location.hash='#/${sec.id}'">
+                        <span>${escapeHtml(sec.title)}</span>
+                        <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-color);">${count}</span>
+                    </button>
+                </li>
+            `;
+        }).join('');
+    } catch (_) {}
 }
 
 function renderBreadcrumb() {
-    const bc = document.getElementById('breadcrumb');
-    if (!bc) return;
-    const links = [`<a href="https://paulolopes.org" style="color: var(--accent-color); text-decoration: none;">paulolopes.org</a>`];
+    try {
+        const bc = document.getElementById('breadcrumb');
+        if (!bc) return;
+        const links = [`<a href="https://paulolopes.org" style="color: var(--accent-color); text-decoration: none;">paulolopes.org</a>`];
 
-    if (state.route.type === 'home') {
-        links.push(`<span>Gastronomia</span>`);
-    } else {
-        links.push(`<a href="#/" style="color: var(--accent-color); text-decoration: none;">Gastronomia</a>`);
-        if (state.route.type === 'search') {
-            links.push(`<span>Pesquisa</span>`);
-        } else if (state.route.section) {
-            const sec = SECTIONS.find(s => s.id === state.route.section);
-            const secLabel = sec ? sec.title : humanizeCategory(state.route.section);
-            if (state.route.type === 'doc') {
-                links.push(`<a href="#/${state.route.section}" style="color: var(--accent-color); text-decoration: none;">${escapeHtml(secLabel)}</a>`);
-                links.push(`<span>${escapeHtml(state.route.slug)}</span>`);
-            } else {
-                links.push(`<span>${escapeHtml(secLabel)}</span>`);
-                if (state.route.category && state.route.category !== 'todas') {
-                    links.push(`<span>${escapeHtml(humanizeCategory(state.route.category))}</span>`);
+        if (state.route.type === 'home') {
+            links.push(`<span>Gastronomia</span>`);
+        } else {
+            links.push(`<a href="#/" style="color: var(--accent-color); text-decoration: none;">Gastronomia</a>`);
+            if (state.route.type === 'search') {
+                links.push(`<span>Pesquisa</span>`);
+            } else if (state.route.section) {
+                const sec = SECTIONS.find(s => s.id === state.route.section);
+                const secLabel = sec ? sec.title : humanizeCategory(state.route.section);
+                if (state.route.type === 'doc') {
+                    links.push(`<a href="#/${state.route.section}" style="color: var(--accent-color); text-decoration: none;">${escapeHtml(secLabel)}</a>`);
+                    links.push(`<span>${escapeHtml(state.route.slug)}</span>`);
+                } else {
+                    links.push(`<span>${escapeHtml(secLabel)}</span>`);
+                    if (state.route.category && state.route.category !== 'todas') {
+                        links.push(`<span>${escapeHtml(humanizeCategory(state.route.category))}</span>`);
+                    }
                 }
             }
         }
-    }
-    bc.innerHTML = links.join(' / ');
+        bc.innerHTML = links.join(' / ');
+    } catch (_) {}
 }
 
 function renderDocCard(doc) {
@@ -383,7 +422,7 @@ function renderDocCard(doc) {
 
     return `
         <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
-            <article class="doc-card cursor-pointer" onclick="location.hash='#/doc/${doc.section}/${encodeURIComponent(doc.slug)}'">
+            <article class="doc-card cursor-pointer" onclick="location.hash='#/doc/${escapeHtml(doc.section)}/${encodeURIComponent(doc.slug)}'">
                 ${imgHtml}
                 <div class="doc-card-body">
                     <div>
@@ -407,28 +446,30 @@ function renderDocCard(doc) {
 }
 
 function renderHome() {
-    document.getElementById('page-title').innerHTML = `<a href="#/" style="text-decoration:none; color:inherit;">Caldo de Sabores</a>`;
-    document.getElementById('page-subtitle').textContent = 'Investigação Gastronómica • Antropologia do Quotidiano';
+    setHeaderText(
+        `<a href="#/" style="text-decoration:none; color:inherit;">Caldo de Sabores</a>`,
+        'Investigação Gastronómica • Antropologia do Quotidiano'
+    );
 
     const cardsHtml = SECTIONS.map(sec => {
         const count = state.docs.filter(d => d.section === sec.id).length;
         return `
             <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
-                <div class="doc-card cursor-pointer" onclick="location.hash='#/${sec.id}'">
+                <div class="doc-card cursor-pointer" onclick="location.hash='#/${escapeHtml(sec.id)}'">
                     <div class="doc-card-body">
                         <div>
                             <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">
-                                ${sec.number} • Secção (${count})
+                                ${escapeHtml(sec.number)} • Secção (${count})
                             </span>
                             <h3 style="font-family: var(--font-sans); font-size: 1.2rem; font-weight: 600; margin: 0 0 8px 0;">
-                                ${sec.title}
+                                ${escapeHtml(sec.title)}
                             </h3>
                             <p style="font-size: 0.88rem; color: var(--muted-color); margin: 0 0 14px 0; line-height: 1.55;">
-                                ${sec.description}
+                                ${escapeHtml(sec.description)}
                             </p>
                         </div>
                         <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-color); font-weight: 600;">
-                            ${sec.cta} &rarr;
+                            ${escapeHtml(sec.cta)} &rarr;
                         </span>
                     </div>
                 </div>
@@ -457,24 +498,26 @@ function renderHome() {
 
 function renderSectionView(sectionId, selectedCategory = 'todas') {
     const sec = SECTIONS.find(s => s.id === sectionId) || { title: humanizeCategory(sectionId), subtitle: 'Arquivo em Markdown' };
-    document.getElementById('page-title').innerHTML = `<a href="#/${sectionId}" style="text-decoration:none; color:inherit;">${escapeHtml(sec.title)}</a>`;
-    document.getElementById('page-subtitle').textContent = sec.subtitle;
+    setHeaderText(
+        `<a href="#/${escapeHtml(sectionId)}" style="text-decoration:none; color:inherit;">${escapeHtml(sec.title)}</a>`,
+        sec.subtitle
+    );
 
     const secDocs = state.docs.filter(d => d.section === sectionId);
-    const categories = [...new Set(secDocs.map(d => d.category))].sort();
+    const categories = [...new Set(secDocs.map(d => d.category))].sort(compareStr);
     const filteredDocs = selectedCategory === 'todas'
         ? secDocs
         : secDocs.filter(d => d.category === selectedCategory);
 
     const pillsHtml = `
         <div style="margin-bottom: 24px;">
-            <button class="cat-pill ${selectedCategory === 'todas' ? 'active' : ''}" onclick="location.hash='#/${sectionId}/todas'">
+            <button class="cat-pill ${selectedCategory === 'todas' ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/todas'">
                 Todas (${secDocs.length})
             </button>
             ${categories.map(cat => {
                 const count = secDocs.filter(d => d.category === cat).length;
                 return `
-                    <button class="cat-pill ${selectedCategory === cat ? 'active' : ''}" onclick="location.hash='#/${sectionId}/${encodeURIComponent(cat)}'">
+                    <button class="cat-pill ${selectedCategory === cat ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/${encodeURIComponent(cat)}'">
                         ${escapeHtml(humanizeCategory(cat))} (${count})
                     </button>
                 `;
@@ -501,8 +544,10 @@ function renderDocView(sectionId, slug) {
         return `<p>Documento não encontrado.</p><p><a href="#/">Voltar ao início</a></p>`;
     }
 
-    document.getElementById('page-title').innerHTML = escapeHtml(doc.title);
-    document.getElementById('page-subtitle').textContent = `${humanizeCategory(doc.section)} • ${humanizeCategory(doc.category)}${doc.local ? ' • ' + doc.local : ''}`;
+    setHeaderText(
+        escapeHtml(doc.title),
+        `${humanizeCategory(doc.section)} • ${humanizeCategory(doc.category)}${doc.local ? ' • ' + doc.local : ''}`
+    );
 
     const heroImg = doc.image
         ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-hero-img" onerror="this.style.display='none'">`
@@ -541,7 +586,7 @@ function renderDocView(sectionId, slug) {
 
     return `
         <div style="margin-bottom: 18px;">
-            <a href="#/${doc.section}/${encodeURIComponent(doc.category)}" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">
+            <a href="#/${escapeHtml(doc.section)}/${encodeURIComponent(doc.category)}" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">
                 &larr; Voltar a ${escapeHtml(humanizeCategory(doc.category))}
             </a>
         </div>
@@ -561,9 +606,8 @@ function renderDocView(sectionId, slug) {
 }
 
 function renderSearchView(query) {
-    const q = query.trim().toLowerCase();
-    document.getElementById('page-title').innerHTML = 'Pesquisa no Arquivo';
-    document.getElementById('page-subtitle').textContent = q ? `Resultados para “${query}”` : 'Introduza uma palavra-chave';
+    const q = String(query || '').trim().toLowerCase();
+    setHeaderText('Pesquisa no Arquivo', q ? `Resultados para “${escapeHtml(query)}”` : 'Introduza uma palavra-chave');
 
     const matches = q ? state.docs.filter(d => d.searchIndex.includes(q)) : [];
     const statusEl = document.getElementById('search-status');
@@ -586,55 +630,72 @@ function render() {
     if (!state.loaded) return;
     state.route = parseHash();
 
-    try { renderBreadcrumb(); } catch (_) {}
-    try { renderSidebar(); } catch (_) {}
+    renderBreadcrumb();
+    renderSidebar();
 
     const view = document.getElementById('app-view');
-    const searchInput = document.getElementById('search-input');
-    const searchStatus = document.getElementById('search-status');
-
-    if (searchStatus && state.route.type !== 'search') {
-        searchStatus.style.display = 'none';
-    } else if (searchInput && document.activeElement !== searchInput) {
-        searchInput.value = state.route.query;
-    }
-
     if (!view) return;
 
-    if (state.route.type === 'home') {
-        view.innerHTML = renderHome();
-    } else if (state.route.type === 'section') {
-        view.innerHTML = renderSectionView(state.route.section, state.route.category);
-    } else if (state.route.type === 'doc') {
-        view.innerHTML = renderDocView(state.route.section, state.route.slug);
-    } else if (state.route.type === 'search') {
-        view.innerHTML = renderSearchView(state.route.query);
+    try {
+        const searchInput = document.getElementById('search-input');
+        const searchStatus = document.getElementById('search-status');
+
+        if (searchStatus && state.route.type !== 'search') {
+            searchStatus.style.display = 'none';
+        } else if (searchInput && document.activeElement !== searchInput) {
+            searchInput.value = state.route.query || '';
+        }
+
+        if (state.route.type === 'home') {
+            view.innerHTML = renderHome();
+        } else if (state.route.type === 'section') {
+            view.innerHTML = renderSectionView(state.route.section, state.route.category);
+        } else if (state.route.type === 'doc') {
+            view.innerHTML = renderDocView(state.route.section, state.route.slug);
+        } else if (state.route.type === 'search') {
+            view.innerHTML = renderSearchView(state.route.query);
+        }
+    } catch (err) {
+        view.innerHTML = `<pre style="color:#b00020; white-space:pre-wrap; font-size:0.82rem; background:var(--card-bg); padding:16px; border:1px solid var(--border-color);">Erro na renderização: ${escapeHtml(err && err.message ? err.message : String(err))}</pre>`;
     }
 }
 
-document.addEventListener('DOMContentLoaded', async () => {
-    const form = document.getElementById('search-form');
-    const input = document.getElementById('search-input');
+async function initApp() {
+    try {
+        const form = document.getElementById('search-form');
+        const input = document.getElementById('search-input');
 
-    if (form && input) {
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const q = input.value.trim();
-            location.hash = q ? `#/pesquisa?q=${encodeURIComponent(q)}` : '#/';
-        });
+        if (form && input) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const q = input.value.trim();
+                location.hash = q ? `#/pesquisa?q=${encodeURIComponent(q)}` : '#/';
+            });
 
-        input.addEventListener('input', () => {
-            const q = input.value.trim();
-            if (q.length >= 2) {
-                location.hash = `#/pesquisa?q=${encodeURIComponent(q)}`;
-            } else if (!q && state.route.type === 'search') {
-                location.hash = '#/';
-            }
-        });
+            input.addEventListener('input', () => {
+                const q = input.value.trim();
+                if (q.length >= 2) {
+                    location.hash = `#/pesquisa?q=${encodeURIComponent(q)}`;
+                } else if (!q && state.route.type === 'search') {
+                    location.hash = '#/';
+                }
+            });
+        }
+
+        window.addEventListener('hashchange', render);
+
+        await loadAllDocs();
+        render();
+    } catch (err) {
+        const view = document.getElementById('app-view');
+        if (view) {
+            view.innerHTML = `<pre style="color:#b00020; white-space:pre-wrap; font-size:0.82rem;">Erro na inicialização: ${escapeHtml(err && err.message ? err.message : String(err))}</pre>`;
+        }
     }
+}
 
-    window.addEventListener('hashchange', render);
-
-    await loadAllDocs();
-    render();
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+} else {
+    initApp();
+}
