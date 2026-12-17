@@ -70,8 +70,15 @@
         (substring t 1 (- n 1))
         t)))
 
-(define (json-escape s)
-  (let ((n (string-length s)))
+(define (ensure-string val)
+  (if (string? val) val ""))
+
+(define (ensure-list val)
+  (if (list? val) val '()))
+
+(define (json-escape raw-val)
+  (let* ((s (ensure-string raw-val))
+         (n (string-length s)))
     (let loop ((i 0) (out '()))
       (if (= i n)
           (list->string (reverse out))
@@ -89,12 +96,12 @@
                   (else
                    (loop (+ i 1) (cons c out)))))))))
 
-(define (json-str s)
-  (string-append "\"" (json-escape s) "\""))
+(define (json-str val)
+  (string-append "\"" (json-escape val) "\""))
 
 (define (json-str-list lst)
   (string-append "["
-                 (string-join-with (map json-str lst) ", ")
+                 (string-join-with (map json-str (ensure-list lst)) ", ")
                  "]"))
 
 ;; ============================================================================
@@ -163,9 +170,17 @@
               #f
               (cons k v))))))
 
-(define (meta-get meta key default)
+(define (meta-get-string meta key default)
   (let ((pair (assoc key meta)))
-    (if pair (cdr pair) default)))
+    (if (and pair (string? (cdr pair)) (not (string=? (cdr pair) "")))
+        (cdr pair)
+        default)))
+
+(define (meta-get-list meta key)
+  (let ((pair (assoc key meta)))
+    (if (and pair (list? (cdr pair)))
+        (cdr pair)
+        '())))
 
 ;; Devolve (frontmatter-alist . body-string)
 (define (split-frontmatter content)
@@ -196,7 +211,8 @@
                           (if existing
                               (map (lambda (entry)
                                      (if (string=? (car entry) current-list-key)
-                                         (cons current-list-key (append (cdr entry) (list val)))
+                                         (cons current-list-key
+                                               (append (ensure-list (cdr entry)) (list val)))
                                          entry))
                                    meta)
                               (cons (cons current-list-key (list val)) meta))))
@@ -209,7 +225,7 @@
                           (cond
                             ((string=? v "")
                              (loop (cdr rest)
-                                   (cons (cons k '()) meta)
+                                   (cons (cons k "") meta)
                                    k))
                             ((and (string-starts-with? v "[")
                                   (string-ends-with? v "]"))
@@ -238,25 +254,25 @@
                (parsed (split-frontmatter raw))
                (meta (car parsed))
                (body (cdr parsed))
-               (title (let ((t (meta-get meta "title" "")))
+               (title (let ((t (meta-get-string meta "title" "")))
                         (if (string=? t "")
-                            (meta-get meta "titulo" slug)
+                            (meta-get-string meta "titulo" slug)
                             t)))
-               (category (meta-get meta "category" "geral"))
-               (author (meta-get meta "author" "Paulo Furtado Lopes"))
-               (date (meta-get meta "date" ""))
-               (summary (meta-get meta "summary" ""))
-               (image (meta-get meta "image" ""))
-               (local (meta-get meta "local" ""))
-               (yield (let ((y (meta-get meta "yield" "")))
-                        (if (string=? y "") (meta-get meta "rendimento" "") y)))
-               (prep-time (meta-get meta "prep_time" ""))
-               (cook-time (meta-get meta "cook_time" ""))
-               (source (let ((s (meta-get meta "source" "")))
-                         (if (string=? s "") (meta-get meta "origem" "") s)))
-               (ing-raw (let ((ing (meta-get meta "ingredients" '())))
-                          (if (null? ing) (meta-get meta "ingredientes" '()) ing)))
-               (ingredients (if (list? ing-raw) ing-raw '())))
+               (category (meta-get-string meta "category" "geral"))
+               (author (meta-get-string meta "author" "Paulo Furtado Lopes"))
+               (date (meta-get-string meta "date" ""))
+               (summary (meta-get-string meta "summary" ""))
+               (image (meta-get-string meta "image" ""))
+               (local (meta-get-string meta "local" ""))
+               (yield (let ((y (meta-get-string meta "yield" "")))
+                        (if (string=? y "") (meta-get-string meta "rendimento" "") y)))
+               (prep-time (meta-get-string meta "prep_time" ""))
+               (cook-time (meta-get-string meta "cook_time" ""))
+               (source (let ((s (meta-get-string meta "source" "")))
+                         (if (string=? s "") (meta-get-string meta "origem" "") s)))
+               (ing-raw (let ((ing (meta-get-list meta "ingredients")))
+                          (if (null? ing) (meta-get-list meta "ingredientes") ing)))
+               (ingredients (ensure-list ing-raw)))
           (string-append
            "  {\n"
            "    \"path\": " (json-str clean-path) ",\n"
@@ -293,6 +309,5 @@
 ;; ============================================================================
 
 (let* ((args (command-line))
-       ;; Em Chez e Guile, (car args) é o nome do programa/script e (cdr args) os ficheiros
        (md-files (if (null? args) '() (cdr args))))
   (write-manifest "manifest.json" md-files))
