@@ -1,5 +1,5 @@
 ---
-title: Código de bancada: mise en place, rotulagem e fecho de praça
+title: "Código de bancada: mise en place, rotulagem e fecho de praça" 
 category: codigos
 author: Paulo Furtado Lopes
 date: 2026-12-17
