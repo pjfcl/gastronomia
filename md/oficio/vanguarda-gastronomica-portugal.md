@@ -1,5 +1,5 @@
 ---
-title: Vanguarda Gastronómica em Portugal: da geologia ao acto cénico
+title: "Vanguarda Gastronómica em Portugal: da geologia ao acto cénico" 
 category: territorio-e-cultura
 author: Paulo Furtado Lopes
 date: 2026-12-18
