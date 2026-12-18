@@ -10,8 +10,8 @@ const SECTIONS = [
         number: '01',
         title: 'Ofício',
         subtitle: 'Notas do artífice',
+        description: 'Registos organizados por natureza de observação e prática diária.',
         categoriesIntro: 'Nesta secção, apresento o registo auto-etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.',
-        description: 'Registos organizados por natureza de observação e prática diária:',
         cta: 'Notas do artífice'
     },
     {
