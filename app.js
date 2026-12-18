@@ -9,9 +9,10 @@ const SECTIONS = [
         id: 'oficio',
         number: '01',
         title: 'Ofício',
-        subtitle: 'Notas do Artífice • Registo Auto-Etnográfico',
-        description: 'Notas do artífice. Registo auto-etnográfico do quotidiano na cozinha profissional, códigos de bancada e disciplina do trabalho.',
-        cta: 'Diários de Campo'
+        subtitle: 'Notas do artífice',
+        description: 'Notas do artífice — Nesta secção, apresento o registo auto-etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.',
+        categoriesIntro: 'Registos organizados por natureza de observação e prática diária:',
+        cta: 'Notas do artífice'
     },
     {
         id: 'receitas',
@@ -19,6 +20,7 @@ const SECTIONS = [
         title: 'Receitas',
         subtitle: 'Arquivo Técnico • Rigor Métrico & Memória',
         description: 'Fichas técnicas estruturadas em Markdown com suporte a ingredientes formatados para futura interoperabilidade Meal-Master.',
+        categoriesIntro: 'Este espaço constitui também um arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através das seguintes categorias:',
         cta: 'Arquivo Técnico'
     },
     {
@@ -27,6 +29,7 @@ const SECTIONS = [
         title: 'Produtos',
         subtitle: 'Matéria & Origem • Sazonalidade & Aproveitamento',
         description: 'O terroir, a permacultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
+        categoriesIntro: 'Matérias-primas e despensa técnica agrupadas por origem e tratamento:',
         cta: 'Matéria-Prima'
     },
     {
@@ -35,6 +38,7 @@ const SECTIONS = [
         title: 'Locais',
         subtitle: 'Topografias & Território • Geografias de Trabalho',
         description: 'Geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
+        categoriesIntro: 'Territórios e espaços de passagem reunidos por tipologia:',
         cta: 'Território'
     },
     {
@@ -43,6 +47,7 @@ const SECTIONS = [
         title: 'Sobre',
         subtitle: 'Fundamentos & Método • Culinária Integral & P.A.R.T.E.',
         description: 'O manifesto deste espaço, nota biográfica do autor, princípios de Cozinha Integral e o Protocolo P.A.R.T.E.',
+        categoriesIntro: 'Textos de enquadramento, princípios e método:',
         cta: 'Fundamentos'
     }
 ];
@@ -204,7 +209,7 @@ function renderMarkdown(md = '') {
         }
         closeLists();
         return html;
-    } catch (err) {
+    } catch (_) {
         return `<p>${escapeHtml(String(md || ''))}</p>`;
     }
 }
@@ -509,8 +514,17 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
         ? secDocs
         : secDocs.filter(d => d.category === selectedCategory);
 
+    const introHtml = sec.description
+        ? `<p style="font-size: 1rem; color: var(--muted-color); margin: 0 0 22px 0; line-height: 1.7; text-align: justify;">${escapeHtml(sec.description)}</p>`
+        : '';
+
+    const catIntroHtml = sec.categoriesIntro
+        ? `<p style="font-size: 0.96rem; color: var(--muted-color); margin: 0 0 12px 0; line-height: 1.65; text-align: justify;">${escapeHtml(sec.categoriesIntro)}</p>`
+        : '';
+
     const pillsHtml = `
         <div style="margin-bottom: 24px;">
+            ${catIntroHtml}
             <button class="cat-pill ${selectedCategory === 'todas' ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/todas'">
                 Todas (${secDocs.length})
             </button>
@@ -533,6 +547,7 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
         <div style="margin-bottom: 12px;">
             <a href="#/" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">&larr; Voltar às secções</a>
         </div>
+        ${introHtml}
         ${pillsHtml}
         ${gridHtml}
     `;
