@@ -1,5 +1,5 @@
 ---
-title: Sobre este espaço: Caldo de Sabores e o arquivo em Markdown
+title: "Sobre este espaço: Caldo de Sabores e o arquivo em Markdown" 
 category: sobre-a-pagina
 author: Paulo Furtado Lopes
 date: 2026-12-17
