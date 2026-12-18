@@ -1,6 +1,6 @@
 ---
 title: "Turno de inverno: o primeiro passe e a leitura da praça" 
-category: diarios-de-turno
+category: diario
 author: Paulo Furtado Lopes
 date: 2026-12-18
 summary: Registo de turno sobre a abertura de praça, a afinação do ritmo entre equipas e o que fica por dizer quando o serviço encerra.
