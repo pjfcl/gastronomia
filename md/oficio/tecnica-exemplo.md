@@ -1,4 +1,3 @@
-
 ---
 title: Aproveitamento de aparas e controlo de perdas na preparação
 category: tecnicas
