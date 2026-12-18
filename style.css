@@ -1,382 +1,224 @@
-/* ==========================================================================
-   PAULOLOPES.ORG / SCRIPTORIUM DIGITAL — Estilos Oficiais (style.css)
-   Soberania Digital, Humanidades & Arquitetura Estática
-   Autor: Paulo Furtado Lopes (mail@paulolopes.org)
-   ========================================================================== */
+/* Caldo de Sabores — style.css */
 
 :root {
-    --bg-color: #fcfbf9;          /* Papel de arquivo / Marfim */
-    --text-color: #0f1e2d;        /* Azul-marinho profundo */
-    --accent-color: #8c2d19;      /* Vermelho óxido / Sanguínea */
-    --muted-color: #5c6b73;       /* Azul pedra / Grafite */
-    --border-color: #d8d3cd;      /* Linha de divisão subtil */
-    --card-bg: #ffffff;           /* Branco puro para leitura */
-    
-    --font-serif: "Cardo", "Georgia", "Times New Roman", serif;
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
-
-    /* Variáveis Tipográficas Fluidas & Modo de Leitura */
-    --text-base: clamp(1.05rem, 1vw + 0.9rem, 1.2rem);
-    --text-lead: clamp(1.2rem, 1.5vw + 1rem, 1.45rem);
-    --text-h1: clamp(2rem, 3.5vw + 1rem, 3.2rem);
-    --text-h2: clamp(1.5rem, 2.5vw + 0.8rem, 2.3rem);
-    --text-h3: clamp(1.25rem, 1.8vw + 0.7rem, 1.75rem);
-    
-    --line-height-body: 1.8;
-    --line-height-heading: 1.25;
-    --max-content-width: 68ch; /* Limite ótimo de carateres por linha para conforto visual */
-}
-
-/* Modo Escuro Opcional / Automático */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --bg-color: #121820;
-        --text-color: #e2e8f0;
-        --accent-color: #d94e35;
-        --muted-color: #94a3b8;
-        --border-color: #2a3441;
-        --card-bg: #1a2332;
-    }
+    --bg-color: #faf8f5;
+    --card-bg: #ffffff;
+    --text-color: #1f1d1a;
+    --muted-color: #5f5951;
+    --border-color: #dcd5ca;
+    --accent-color: #8b3a2b;
+    --font-serif: 'Cardo', Georgia, serif;
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', monospace;
 }
 
 body {
-    background-color: var(--bg-color) !important;
-    color: var(--text-color) !important;
+    background-color: var(--bg-color);
+    color: var(--text-color);
     font-family: var(--font-serif);
-    line-height: var(--line-height-body);
-    font-size: var(--text-base);
     margin: 0;
-    min-height: 100vh;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
 }
 
-.font-sans { font-family: var(--font-sans) !important; }
-.font-mono { font-family: var(--font-mono) !important; }
-
-/* ==========================================================================
-   MODO DE LEITURA (READER MODE) & ENSAIOS
-   ========================================================================== */
-.reader-mode,
-.article-content, 
-.entry-content, 
-article {
-    max-width: var(--max-content-width);
-    margin-inline: auto;
-    padding-inline: 1rem;
+/* Layout principal com CSS Grid: esquerda (conteúdo) | direita (sidebar fixa) */
+.layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 30px;
+    align-items: start;
 }
 
-/* Parágrafos refinados para legibilidade académica e ensaística */
-p {
-    margin-top: 0;
-    margin-bottom: 1.8rem;
-    text-align: justify;
-    hyphens: auto;
-}
-
-@media (max-width: 768px) {
-    p {
-        text-align: left; /* Desativa justificação em ecrãs móveis estreitos */
+/* Telemóvel na horizontal / tablets pequenos */
+@media (max-width: 900px) {
+    .layout-grid {
+        grid-template-columns: minmax(0, 1fr) 260px;
+        gap: 20px;
     }
 }
 
-/* Navegação Breadcrumb Superior */
-.breadcrumb {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    font-weight: 600;
-    margin-bottom: 25px;
+/* Telemóvel na vertical */
+@media (max-width: 640px) {
+    .layout-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
-.breadcrumb a {
-    color: var(--muted-color);
-    text-decoration: none;
-    transition: color 0.2s ease;
+.cursor-pointer {
+    cursor: pointer;
 }
 
-.breadcrumb a:hover {
-    color: var(--accent-color);
-}
-
-.breadcrumb span {
-    color: var(--accent-color);
-}
-
-/* Cabeçalho do Scriptorium e Subdomínios */
-header.wiki-header {
-    border-bottom: 2px solid var(--text-color);
-    padding-bottom: 20px;
-    margin-bottom: 30px;
-}
-
-header.wiki-header h1 {
-    font-family: var(--font-sans);
-    font-size: var(--text-h1);
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin: 0 0 6px 0;
-    color: var(--text-color);
-    line-height: var(--line-height-heading);
-}
-
-.header-sub {
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    letter-spacing: 1.5px;
-    color: var(--accent-color);
-    font-weight: 600;
-    text-transform: uppercase;
-    margin: 0;
-}
-
-/* Barra de Alerta / Boas-vindas / Manifesto */
-.warning-box {
-    background-color: var(--card-bg);
+.doc-card {
+    background: var(--card-bg);
     border: 1px solid var(--border-color);
-    border-left: 4px solid var(--accent-color);
-    padding: 22px 24px;
-    margin-bottom: 35px;
-}
-
-.warning-box h2 {
-    font-family: var(--font-sans);
-    font-size: 1.1rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--accent-color);
-    margin-top: 0;
-    margin-bottom: 8px;
-}
-
-/* Cartões de Entradas e Secções */
-.card-item {
-    background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-left: 3px solid var(--text-color);
-    padding: 20px 22px;
-    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-    display: block;
-    text-decoration: none !important;
-    color: inherit !important;
     height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-.card-item:hover {
-    border-left-color: var(--accent-color);
-    border-color: var(--border-color);
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(15, 30, 45, 0.06);
+.doc-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-2px);
 }
 
-.card-item:hover h3 {
-    color: var(--accent-color);
-}
-
-.card-numeral {
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--accent-color);
-    margin-bottom: 6px;
+.doc-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-bottom: 1px solid var(--border-color);
     display: block;
 }
 
-.card-title {
-    font-size: 1.15rem;
-    margin: 6px 0 8px 0;
-    color: var(--text-color);
-    font-weight: 600;
-    transition: color 0.2s ease;
+.doc-card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
 }
 
-.card-desc {
-    font-size: 0.9rem;
-    color: var(--muted-color);
-    margin: 0 0 12px 0;
-}
-
-.card-tag {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    color: var(--accent-color);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    font-weight: 600;
-}
-
-/* Menu Lateral (Sidebar) & Pesquisa */
-.wiki-sidebar {
-    background-color: var(--card-bg);
+.cat-pill {
+    display: inline-block;
     border: 1px solid var(--border-color);
-    padding: 22px;
-    margin-bottom: 30px;
-}
-
-.wiki-sidebar h3 {
-    font-family: var(--font-sans);
-    font-size: 0.88rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent-color);
-    margin-top: 0;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 6px;
-}
-
-.wiki-sidebar input[type="text"] {
-    width: 100%;
-    padding: 9px 12px;
-    font-family: var(--font-sans);
-    font-size: 0.9rem;
-    background: var(--bg-color);
-    border: 1px solid var(--border-color);
+    background: var(--card-bg);
     color: var(--text-color);
-    border-radius: 2px;
-    transition: border-color 0.2s ease;
+    padding: 6px 14px;
+    margin: 0 8px 8px 0;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
 
-.wiki-sidebar input[type="text"]:focus {
-    outline: none;
+.cat-pill:hover,
+.cat-pill.active {
+    background: var(--accent-color);
     border-color: var(--accent-color);
+    color: #ffffff;
 }
 
-.wiki-sidebar-list {
+.sidebar-nav-list {
     list-style: none;
     padding: 0;
-    margin: 0 0 20px 0;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+}
+
+.sidebar-nav-list li {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-nav-list li:last-child {
+    border-bottom: none;
+}
+
+.sidebar-nav-btn {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 10px 4px;
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar-nav-btn:hover,
+.sidebar-nav-btn.active {
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.recipe-meta-box {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--accent-color);
+    padding: 18px 22px;
+    margin: 20px 0 28px 0;
+}
+
+.recipe-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+}
+
+.recipe-ingredients-table {
+    width: 100%;
+    border-collapse: collapse;
     font-family: var(--font-sans);
     font-size: 0.92rem;
 }
 
-.wiki-sidebar-list li {
-    margin-bottom: 8px;
+.recipe-ingredients-table td {
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border-color);
 }
 
-.wiki-sidebar-list a {
-    color: var(--text-color);
-    text-decoration: none;
-    transition: color 0.2s ease;
+.recipe-ingredients-table tr:last-child td {
+    border-bottom: none;
 }
 
-.wiki-sidebar-list a:hover {
-    color: var(--accent-color);
-}
-
-/* Bloco Destacado: Chamadas Cruzadas */
-.gastro-callout {
-    background-color: var(--card-bg);
+.doc-hero-img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
     border: 1px solid var(--border-color);
-    border-top: 3px solid var(--accent-color);
-    padding: 20px;
-    margin-top: 30px;
-    text-align: center;
+    margin-bottom: 24px;
 }
 
-.gastro-callout p {
-    font-family: var(--font-serif);
-    font-size: 1.02rem;
-    font-style: italic;
-    color: var(--text-color);
-    margin: 8px 0 12px 0;
-    text-align: center;
+.md-body h2 {
+    font-family: var(--font-sans);
+    font-size: 1.35rem;
+    margin-top: 1.8rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 6px;
 }
 
-.gastro-link {
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--accent-color);
-    text-decoration: none;
-    font-weight: 600;
+.md-body h3 {
+    font-family: var(--font-sans);
+    font-size: 1.12rem;
+    margin-top: 1.4rem;
 }
 
-.gastro-link:hover {
-    text-decoration: underline;
+.md-body ul,
+.md-body ol {
+    padding-left: 1.4rem;
+    margin-bottom: 1.2rem;
 }
 
-/* Botão Minimalista de Donativos */
+.md-body li {
+    margin-bottom: 0.45rem;
+}
+
+.md-body p {
+    margin-bottom: 1.1rem;
+    text-align: justify;
+}
+
 .btn-donativos {
     display: inline-block;
-    background-color: var(--text-color);
-    color: #ffffff !important;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    padding: 10px 20px;
+    padding: 10px 18px;
+    background: var(--accent-color);
+    color: #ffffff;
     text-decoration: none;
-    border: 1px solid var(--text-color);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-}
-
-.btn-donativos:hover {
-    background-color: var(--accent-color);
-    border-color: var(--accent-color);
-}
-
-/* ==========================================================================
-   RODAPÉ INSTITUCIONAL & CAIXAS DE SUPORTE
-   ========================================================================== */
-
-.footer-boxes-container {
-    border: 1px solid var(--border-color);
-    background-color: var(--card-bg);
-    margin-bottom: 40px;
-}
-
-.footer-box-left {
-    padding: 24px;
-    padding-right: 24px;
-}
-
-.footer-box-right {
-    padding: 24px;
-    padding-left: 24px;
-    border-left: 1px solid var(--border-color);
-}
-
-@media (max-width: 768px) {
-    .footer-box-right {
-        border-left: none;
-        border-top: 1px solid var(--border-color);
-        padding-left: 24px;
-    }
-}
-
-.site-footer {
-    margin-top: 4rem;
-    border-top: 1px solid var(--border-color);
-    padding-top: 2.5rem;
-    padding-bottom: 2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--muted-color);
-    text-align: center;
-}
-
-.footer-links {
     font-family: var(--font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-bottom: 15px;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
 }
 
 .footer-links a {
     color: var(--accent-color);
     text-decoration: none;
-    font-weight: 600;
-}
-
-.footer-links a:hover {
-    text-decoration: underline;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
 }
