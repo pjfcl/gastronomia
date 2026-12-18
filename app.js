@@ -9,6 +9,8 @@ const SECTIONS = [
         id: 'oficio',
         number: '01',
         title: 'Ofício',
+        image: 'img/sections/oficio.jpg',
+        objectPosition: '50% 45%',
         subtitle: 'Notas do artífice',
         description: 'Registos organizados por natureza de observação e prática diária.',
         categoriesIntro: 'Nesta secção, apresento o registo auto-etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.',
@@ -18,6 +20,8 @@ const SECTIONS = [
         id: 'receitas',
         number: '02',
         title: 'Receitas',
+        image: 'img/sections/receitas.jpg',
+        objectPosition: '50% 30%',
         subtitle: 'Arquivo Técnico • Rigor Métrico & Memória',
         description: 'Este espaço constitui também um arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através de várias receitas.',
         categoriesIntro: 'Fichas técnicas estruturadas em Markdown com suporte a ingredientes formatados para futura interoperabilidade Meal-Master.',
@@ -27,6 +31,8 @@ const SECTIONS = [
         id: 'produtos',
         number: '03',
         title: 'Produtos',
+        image: 'img/sections/produtos.jpg',
+        objectPosition: '50% 50%',
         subtitle: 'Matéria & Origem • Sazonalidade & Aproveitamento',
         description: 'O terroir, a permacultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
         categoriesIntro: 'Matérias-primas e despensa técnica agrupadas por origem e tratamento:',
@@ -36,6 +42,8 @@ const SECTIONS = [
         id: 'locais',
         number: '04',
         title: 'Locais',
+        image: 'img/sections/locais.jpg',
+        objectPosition: '50% 62%',
         subtitle: 'Topografias & Território • Geografias de Trabalho',
         description: 'Geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
         categoriesIntro: 'Territórios e espaços de passagem reunidos por tipologia:',
@@ -45,6 +53,8 @@ const SECTIONS = [
         id: 'sobre',
         number: '05',
         title: 'Sobre',
+        image: 'img/sections/sobre.jpg',
+        objectPosition: '50% 58%',
         subtitle: 'Fundamentos & Método • Culinária Integral & P.A.R.T.E.',
         description: 'O manifesto deste espaço, nota biográfica do autor, princípios de Cozinha Integral e o Protocolo P.A.R.T.E.',
         categoriesIntro: 'Textos de enquadramento, princípios e método:',
@@ -458,9 +468,19 @@ function renderHome() {
 
     const cardsHtml = SECTIONS.map(sec => {
         const count = state.docs.filter(d => d.section === sec.id).length;
+        const pos = escapeHtml(sec.objectPosition || '50% 50%');
+        const mediaHtml = sec.image
+            ? `
+                <div class="section-card-media">
+                    <img src="${escapeHtml(sec.image)}" alt="" class="section-card-img" style="object-position: ${pos};" loading="lazy" onerror="this.parentElement.style.display='none'">
+                </div>
+              `
+            : '';
+
         return `
             <div class="w3-col m6" style="margin-bottom: 20px; padding: 0 10px;">
                 <div class="doc-card cursor-pointer" onclick="location.hash='#/${escapeHtml(sec.id)}'">
+                    ${mediaHtml}
                     <div class="doc-card-body">
                         <div>
                             <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent-color); text-transform: uppercase; display: block; margin-bottom: 6px;">
