@@ -19,8 +19,8 @@ const SECTIONS = [
         number: '02',
         title: 'Receitas',
         subtitle: 'Arquivo Técnico • Rigor Métrico & Memória',
-        description: 'Fichas técnicas estruturadas em Markdown com suporte a ingredientes formatados para futura interoperabilidade Meal-Master.',
-        categoriesIntro: 'Este espaço constitui também um arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através das seguintes categorias:',
+        description: 'Este espaço constitui também um arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através das seguintes categorias:',
+        categoriesIntro: 'Fichas técnicas estruturadas em Markdown com suporte a ingredientes formatados para futura interoperabilidade Meal-Master.',
         cta: 'Arquivo Técnico'
     },
     {
