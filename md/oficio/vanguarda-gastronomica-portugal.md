@@ -3,6 +3,7 @@ title: "Vanguarda Gastronómica em Portugal: da geologia ao acto cénico"
 category: territorio-e-cultura
 author: Paulo Furtado Lopes
 date: 2026-02-10
+update: 2026-12-18
 summary: Análise de dois projectos marcantes da gastronomia portuguesa contemporânea — MOGO (João Rodrigues) e O Palco (Marco Almeida) — entre a investigação do território e a dramaturgia cénica.
 image:
 local: Portugal
