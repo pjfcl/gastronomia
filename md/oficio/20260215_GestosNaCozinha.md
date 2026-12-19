@@ -1,6 +1,6 @@
 ---
 title: Gestos na cozinha
-category: cronicas
+category: meditação
 author: Paulo Furtado Lopes
 date: 2026-02-15
 uodate: 2026-12-19
