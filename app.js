@@ -128,11 +128,6 @@ function parseSectionAndSlug(path = '') {
     return { section, slug };
 }
 
-/**
- * Resolve o caminho da imagem a partir dos metadados:
- * - Se for URL absoluta (http/https/data) ou caminho explícito (/img/..., img/..., ./img/...), usa diretamente.
- * - Se for apenas nome de ficheiro (ex.: "faca.jpg"), devolve uma lista ordenada de candidatos.
- */
 function getImageCandidates(rawImg = '', section = '', category = '') {
     const clean = String(rawImg || '').trim();
     if (!clean) return [];
@@ -159,9 +154,6 @@ function getImageCandidates(rawImg = '', section = '', category = '') {
     return [...new Set(candidates)];
 }
 
-/**
- * Handler global para tentar o próximo caminho candidato se a imagem falhar.
- */
 window.handleImgFallback = function(imgEl) {
     try {
         const list = (imgEl.getAttribute('data-candidates') || '').split('|').filter(Boolean);
@@ -483,7 +475,7 @@ function renderSidebar() {
             const isActive = state.route.section === sec.id;
             return `
                 <li>
-                    <button class="sidebar-nav-btn ${isActive ? 'active' : ''}" onclick="location.hash='#/${sec.id}'">
+                    <button type="button" class="sidebar-nav-btn ${isActive ? 'active' : ''}" onclick="location.hash='#/${sec.id}'">
                         <span>${escapeHtml(sec.title)}</span>
                         <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--muted-color);">${count}</span>
                     </button>
@@ -635,13 +627,13 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
     const pillsHtml = `
         <div style="margin-bottom: 24px;">
             ${catIntroHtml}
-            <button class="cat-pill ${selectedCategory === 'todas' ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/todas'">
+            <button type="button" class="cat-pill ${selectedCategory === 'todas' ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/todas'">
                 Todas (${secDocs.length})
             </button>
             ${categories.map(cat => {
                 const count = secDocs.filter(d => d.category === cat).length;
                 return `
-                    <button class="cat-pill ${selectedCategory === cat ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/${encodeURIComponent(cat)}'">
+                    <button type="button" class="cat-pill ${selectedCategory === cat ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/${encodeURIComponent(cat)}'">
                         ${escapeHtml(humanizeCategory(cat))} (${count})
                     </button>
                 `;
@@ -772,11 +764,6 @@ function renderSearchView(query) {
 function scrollToTopOnRouteChange() {
     try {
         window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-        const header = document.querySelector('header.wiki-header');
-        if (header) {
-            header.setAttribute('tabindex', '-1');
-            header.focus({ preventScroll: true });
-        }
     } catch (_) {}
 }
 
