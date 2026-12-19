@@ -1,6 +1,6 @@
 ---
 title: Abertura do campo
-category: reflexão
+category: meditação
 author: Paulo Furtado Lopes
 date: 2026-02-05
 update: 2026-12-19
