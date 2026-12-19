@@ -1,6 +1,6 @@
 ---
 title: O método Deep Cooking
-category: manifesto
+category: cânones
 author: Paulo Furtado Lopes
 date: 2026-02-06
 update: 2026-12-19
