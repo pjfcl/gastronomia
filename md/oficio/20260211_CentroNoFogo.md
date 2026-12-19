@@ -4,8 +4,8 @@ category: cronicas
 author: Paulo Furtado Lopes
 date: 2026-02-11
 summary: A bancada era ordem: o vermelho da carne, o brilho do aço, o plano traçado.
-image:
-local:
+image: CentroNoFogo.jpg
+local: Funchal, Madeira
 ---
 
 A bancada era ordem: o vermelho da carne, o brilho do aço, o plano traçado. Depois, o grito dos “quentes” pedindo ajuda. Saí à pressa da minha secção, os utensílios fora do lugar. Mas a realidade não espera pelo rigor. Nos fogões, o tempo golpeia. Aguentar a pressão não é apenas cumprir a tarefa; é impedir que o pânico desmonte o que sou. Foco-me no “Agora” que é o único lugar onde o caos não entra. Enquanto as mãos lidam com o fogo, o meu centro mantém-se estável. Recuso que o ritmo de fora interfira comigo.
