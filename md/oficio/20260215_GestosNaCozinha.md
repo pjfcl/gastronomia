@@ -2,10 +2,11 @@
 title: Gestos na cozinha
 category: cronicas
 author: Paulo Furtado Lopes
-date: 2026-12-19
+date: 2026-02-15
+uodate: 2026-12-19
 summary: Tudo começa no silêncio, onde a faca deixa de ser um objecto estranho para se tornar a extensão exacta do braço do cozinheiro.
-image:
-local:
+image: GestosNaCozinha.png
+local: Funchal, Madeira
 ---
 
 ## Acto I: A Lâmina
