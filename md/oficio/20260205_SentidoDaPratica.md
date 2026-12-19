@@ -4,7 +4,7 @@ category: meditação
 author: Paulo Furtado Lopes
 date: 2026-02-05
 update: 2026-12-19
-summary: Não preparo apenas comida; participo num processo de formação — uma paideia de sentidos que responde à complexidade do mundo.
+summary: Não preparo apenas alimentos quando cozinho. A minha prática transforma-me.
 image:
 local: Funchal, Madeira
 ---
