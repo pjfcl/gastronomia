@@ -1,10 +1,10 @@
 ---
 title: Tratado do Ofício Culinário
-category: código
+category: cânones
 author: Paulo Furtado Lopes
 date: 2026-09-05
 update: 2026-12-19
-summary: Seis dimensões do ofício culinário como práxis total do homo faber: antropologia, integralidade, semiótica, fenomenologia, ecologia e ontologia.
+summary: "Seis dimensões do ofício culinário como práxis total do homo faber: antropologia, integralidade, semiótica, fenomenologia, ecologia e ontologia." 
 image:
 local:
 ---
