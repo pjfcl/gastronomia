@@ -5,7 +5,7 @@ author: Paulo Furtado Lopes
 date: 2026-02-20
 update: 2026-12-19
 summary: A faca é leve e esguia; uma extensão do corpo, frente a 40 quilos de carne que atravessam o mar e a terra para chegarem às minhas mãos.
-image: FacaGlobo.png
+image: FacaGlobo.jpg
 local: Funchal, Madeira
 ---
 
