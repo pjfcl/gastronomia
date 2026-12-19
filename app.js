@@ -65,7 +65,8 @@ const SECTIONS = [
 const state = {
     docs: [],
     loaded: false,
-    route: { type: 'home', section: null, category: null, slug: null, query: '' }
+    route: { type: 'home', section: null, category: null, slug: null, query: '' },
+    lastRouteKey: ''
 };
 
 function compareStr(a = '', b = '') {
@@ -111,25 +112,21 @@ function parseSectionAndSlug(path = '') {
 
 /**
  * Resolve o caminho da imagem a partir dos metadados:
- * - Se for URL absoluta (http/https) ou caminho explícito (/img/..., img/..., ./img/...), usa diretamente.
- * - Se for apenas nome de ficheiro (ex.: "faca.jpg"), devolve uma lista ordenada de candidatos
- *   para o navegador testar caso o manifest.json não tenha resolvido previamente.
+ * - Se for URL absoluta (http/https/data) ou caminho explícito (/img/..., img/..., ./img/...), usa diretamente.
+ * - Se for apenas nome de ficheiro (ex.: "faca.jpg"), devolve uma lista ordenada de candidatos.
  */
 function getImageCandidates(rawImg = '', section = '', category = '') {
     const clean = String(rawImg || '').trim();
     if (!clean) return [];
 
-    // URL externa
     if (/^https?:\/\//i.test(clean) || /^data:/i.test(clean)) {
         return [clean];
     }
 
-    // Caminho completo ou explícito (ex.: /img/oficio/foto.jpg ou img/oficio/foto.jpg)
     if (clean.includes('/')) {
         return [clean.replace(/^\.?\//, '')];
     }
 
-    // Apenas nome de ficheiro -> candidatos por ordem de prioridade
     const sec = String(section || '').trim().toLowerCase();
     const cat = String(category || '').trim().toLowerCase();
     const candidates = [];
@@ -305,6 +302,17 @@ function normalizeDoc(item) {
         const category = String(item.category || meta.category || 'geral');
         const author = String(item.author || meta.author || 'Paulo Furtado Lopes');
         const date = String(item.date || meta.date || '');
+        const update = String(
+            item.update ||
+            meta.update ||
+            item.updated ||
+            meta.updated ||
+            item.last_modified ||
+            meta.last_modified ||
+            item.revisao ||
+            meta.revisao ||
+            ''
+        ).trim();
         const rawSummary = item.summary || meta.summary || '';
         const summary = String(rawSummary || String(body).replace(/[#*`>_]/g, '').trim().slice(0, 160));
         const rawImg = (item.image !== undefined && item.image !== null) ? item.image : (meta.image || '');
@@ -326,6 +334,7 @@ function normalizeDoc(item) {
             category,
             author,
             date,
+            update,
             summary,
             image,
             local,
@@ -343,6 +352,7 @@ function normalizeDoc(item) {
             doc.category,
             doc.author,
             doc.date,
+            doc.update,
             doc.local,
             doc.summary,
             doc.source,
@@ -367,7 +377,7 @@ async function loadAllDocs() {
                 state.docs = list
                     .map(normalizeDoc)
                     .filter(Boolean)
-                    .sort((a, b) => compareStr(b.date, a.date) || compareStr(a.title, b.title));
+                    .sort((a, b) => compareStr(b.update || b.date, a.update || a.date) || compareStr(a.title, b.title));
                 state.loaded = true;
                 return;
             }
@@ -388,7 +398,7 @@ async function loadAllDocs() {
                 }));
                 state.docs = fetched
                     .filter(Boolean)
-                    .sort((a, b) => compareStr(b.date, a.date) || compareStr(a.title, b.title));
+                    .sort((a, b) => compareStr(b.update || b.date, a.update || a.date) || compareStr(a.title, b.title));
                 state.loaded = true;
                 return;
             }
@@ -491,7 +501,6 @@ function renderBreadcrumb() {
 function renderDocCard(doc) {
     const imgHtml = renderImageTag(doc, 'doc-card-img');
     const metaParts = [humanizeCategory(doc.category)];
-    if (doc.local) metaParts.push(doc.local);
     if (doc.date) metaParts.push(doc.date);
 
     return `
@@ -643,16 +652,21 @@ function renderDocView(sectionId, slug) {
         `${humanizeCategory(doc.section)} • ${humanizeCategory(doc.category)}${doc.local ? ' • ' + doc.local : ''}`
     );
 
+    const metaItems = [`<span><strong>Autor:</strong> ${escapeHtml(doc.author)}</span>`];
+    if (doc.local) metaItems.push(`<span><strong>Local:</strong> ${escapeHtml(doc.local)}</span>`);
+    if (doc.date) metaItems.push(`<span><strong>Data:</strong> ${escapeHtml(doc.date)}</span>`);
+    if (doc.update) metaItems.push(`<span><strong>Última revisão:</strong> ${escapeHtml(doc.update)}</span>`);
+
     const heroImg = renderImageTag(doc, 'doc-hero-img');
 
     let recipeBox = '';
     if (doc.section === 'receitas' || doc.ingredients.length > 0 || doc.yield) {
-        const metaItems = [];
-        if (doc.yield) metaItems.push(`<div><strong>Rendimento:</strong><br>${escapeHtml(doc.yield)}</div>`);
-        if (doc.prep_time) metaItems.push(`<div><strong>Preparação:</strong><br>${escapeHtml(doc.prep_time)}</div>`);
-        if (doc.cook_time) metaItems.push(`<div><strong>Cozedura:</strong><br>${escapeHtml(doc.cook_time)}</div>`);
-        if (doc.local) metaItems.push(`<div><strong>Origem:</strong><br>${escapeHtml(doc.local)}</div>`);
-        if (doc.source) metaItems.push(`<div><strong>Fonte:</strong><br>${escapeHtml(doc.source)}</div>`);
+        const rMeta = [];
+        if (doc.yield) rMeta.push(`<div><strong>Rendimento:</strong><br>${escapeHtml(doc.yield)}</div>`);
+        if (doc.prep_time) rMeta.push(`<div><strong>Preparação:</strong><br>${escapeHtml(doc.prep_time)}</div>`);
+        if (doc.cook_time) rMeta.push(`<div><strong>Cozedura:</strong><br>${escapeHtml(doc.cook_time)}</div>`);
+        if (doc.local) rMeta.push(`<div><strong>Origem:</strong><br>${escapeHtml(doc.local)}</div>`);
+        if (doc.source) rMeta.push(`<div><strong>Fonte:</strong><br>${escapeHtml(doc.source)}</div>`);
 
         const ingRows = doc.ingredients.map(line => {
             const parsed = parseIngredientLine(line);
@@ -670,7 +684,7 @@ function renderDocView(sectionId, slug) {
 
         recipeBox = `
             <section class="recipe-meta-box">
-                ${metaItems.length ? `<div class="recipe-meta-grid">${metaItems.join('')}</div>` : ''}
+                ${rMeta.length ? `<div class="recipe-meta-grid">${rMeta.join('')}</div>` : ''}
                 ${ingRows ? `<h3 style="font-family:var(--font-sans); font-size:0.95rem; text-transform:uppercase; letter-spacing:1px; margin:0 0 10px 0;">Ingredientes</h3><table class="recipe-ingredients-table">${ingRows}</table>` : ''}
             </section>
         `;
@@ -684,8 +698,8 @@ function renderDocView(sectionId, slug) {
         </div>
 
         <article style="background:var(--card-bg); border:1px solid var(--border-color); padding:28px;">
-            <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted-color); margin-bottom:16px;">
-                ${escapeHtml(doc.author)}${doc.date ? ' • ' + escapeHtml(doc.date) : ''}
+            <div class="doc-meta-bar" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted-color); display:flex; flex-wrap:wrap; gap:8px 18px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--border-color);">
+                ${metaItems.join('')}
             </div>
             ${doc.summary ? `<p style="font-size:1.05rem; font-style:italic; color:var(--muted-color); margin-top:0; margin-bottom:20px;">${escapeHtml(doc.summary)}</p>` : ''}
             ${heroImg}
@@ -718,9 +732,30 @@ function renderSearchView(query) {
     `;
 }
 
+function scrollToTopOnRouteChange() {
+    try {
+        window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+        const header = document.querySelector('header.wiki-header');
+        if (header) {
+            header.setAttribute('tabindex', '-1');
+            header.focus({ preventScroll: true });
+        }
+    } catch (_) {}
+}
+
 function render() {
     if (!state.loaded) return;
     state.route = parseHash();
+
+    const routeKey = [
+        state.route.type,
+        state.route.section || '',
+        state.route.category || '',
+        state.route.slug || '',
+        state.route.query || ''
+    ].join('|');
+    const routeChanged = state.lastRouteKey !== routeKey;
+    state.lastRouteKey = routeKey;
 
     renderBreadcrumb();
     renderSidebar();
@@ -746,6 +781,10 @@ function render() {
             view.innerHTML = renderDocView(state.route.section, state.route.slug);
         } else if (state.route.type === 'search') {
             view.innerHTML = renderSearchView(state.route.query);
+        }
+
+        if (routeChanged) {
+            scrollToTopOnRouteChange();
         }
     } catch (err) {
         view.innerHTML = `<pre style="color:#b00020; white-space:pre-wrap; font-size:0.82rem; background:var(--card-bg); padding:16px; border:1px solid var(--border-color);">Erro na renderização: ${escapeHtml(err && err.message ? err.message : String(err))}</pre>`;
