@@ -1,6 +1,6 @@
 ---
 title: Gastronomia Performativa
-category: principio
+category: cânones
 author: Paulo Furtado Lopes
 date: 2026-02-08
 date: 2026-12-19
