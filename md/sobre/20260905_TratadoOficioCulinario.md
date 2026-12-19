@@ -5,8 +5,8 @@ author: Paulo Furtado Lopes
 date: 2026-09-05
 update: 2026-12-19
 summary: "Seis dimensões do ofício culinário como práxis total do homo faber: antropologia, integralidade, semiótica, fenomenologia, ecologia e ontologia." 
-image:
-local:
+image: OficioCulinario.png
+local: Porto Santo
 ---
 
 A culinária não é a engrenagem de uma linha de montagem industrial nem o cozinheiro um mero prestador de serviços na macro-economia do turismo de massas. O ofício culinário consubstancia-se na práxis total do *homo faber* — o homem que pensa através das mãos, transformando a matéria bruta num território de soberania absoluta.
