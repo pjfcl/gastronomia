@@ -2,7 +2,7 @@
 title: "Com a verdade nas mãos: o que o gás não queima"
 category: cronica
 author: Paulo Furtado Lopes
-date: 2026-02-25
+date: 2026-04-25
 update: 2026-12-19
 summary: "No palco do show cooking, perante o burburinho do hotel, a sardinha chega-me às mãos como por sorteio."
 image: VerdadeNasMaos.png
