@@ -3,8 +3,8 @@ title: O Centro no Fogo
 category: cronicas
 author: Paulo Furtado Lopes
 date: 2026-02-11
-summary: A bancada era ordem: o vermelho da carne, o brilho do aço, o plano traçado.
-image: "CentroNoFogo.jpg" 
+summary: "A bancada era ordem: o vermelho da carne, o brilho do aço, o plano traçado." 
+image: CentroNoFogo.jpg
 local: Funchal, Madeira
 ---
 
