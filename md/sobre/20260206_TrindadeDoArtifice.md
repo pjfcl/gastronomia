@@ -2,7 +2,7 @@
 title: A Trindade do Artífice
 category: cânones
 author: Paulo Furtado Lopes
-date: 20260206
+date: 2026-02-06
 update: 2026-12-19
 summary: "Corpo, Pensamento e Emoção na Cozinha: a reabilitação de Hefesto, o Foco Disciplinado e a Presença Unificada no gesto do artífice." 
 image:
