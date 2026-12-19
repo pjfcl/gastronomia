@@ -1,10 +1,10 @@
 ---
 title: Princípios da Culinária Integral
-category: principio
+category: cânones
 author: Paulo Furtado Lopes
 date: 2026-09-04
 date: 2026-12-19
-summary: A culinária integral como práxis total do homo faber: transparência, escuta da matéria, sazonalidade e autonomia na cozinha.
+summary: "A culinária integral como práxis total do homo faber: transparência, escuta da matéria, sazonalidade e autonomia na cozinha." 
 image:
 local:
 ---
