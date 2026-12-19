@@ -321,6 +321,13 @@
                (category (meta-get-string meta "category" "geral"))
                (author (meta-get-string meta "author" "Paulo Furtado Lopes"))
                (date (meta-get-string meta "date" ""))
+               (update (let ((u (meta-get-string meta "update" "")))
+                         (cond ((not (string=? u "")) u)
+                               ((not (string=? (meta-get-string meta "updated" "") ""))
+                                (meta-get-string meta "updated" ""))
+                               ((not (string=? (meta-get-string meta "last_modified" "") ""))
+                                (meta-get-string meta "last_modified" ""))
+                               (else (meta-get-string meta "revisao" "")))))
                (summary (meta-get-string meta "summary" ""))
                (raw-image (meta-get-string meta "image" ""))
                (image (resolve-image raw-image section category img-index))
@@ -343,6 +350,7 @@
            "    \"category\": " (json-str category) ",\n"
            "    \"author\": " (json-str author) ",\n"
            "    \"date\": " (json-str date) ",\n"
+           "    \"update\": " (json-str update) ",\n"
            "    \"summary\": " (json-str summary) ",\n"
            "    \"image\": " (json-str image) ",\n"
            "    \"local\": " (json-str local) ",\n"
