@@ -109,6 +109,67 @@ function parseSectionAndSlug(path = '') {
     return { section, slug };
 }
 
+/**
+ * Resolve o caminho da imagem a partir dos metadados:
+ * - Se for URL absoluta (http/https) ou caminho explícito (/img/..., img/..., ./img/...), usa diretamente.
+ * - Se for apenas nome de ficheiro (ex.: "faca.jpg"), devolve uma lista ordenada de candidatos
+ *   para o navegador testar caso o manifest.json não tenha resolvido previamente.
+ */
+function getImageCandidates(rawImg = '', section = '', category = '') {
+    const clean = String(rawImg || '').trim();
+    if (!clean) return [];
+
+    // URL externa
+    if (/^https?:\/\//i.test(clean) || /^data:/i.test(clean)) {
+        return [clean];
+    }
+
+    // Caminho completo ou explícito (ex.: /img/oficio/foto.jpg ou img/oficio/foto.jpg)
+    if (clean.includes('/')) {
+        return [clean.replace(/^\.?\//, '')];
+    }
+
+    // Apenas nome de ficheiro -> candidatos por ordem de prioridade
+    const sec = String(section || '').trim().toLowerCase();
+    const cat = String(category || '').trim().toLowerCase();
+    const candidates = [];
+    if (sec && cat && cat !== 'geral') {
+        candidates.push(`img/${sec}/${cat}/${clean}`);
+    }
+    if (sec) {
+        candidates.push(`img/${sec}/${clean}`);
+    }
+    candidates.push(`img/sections/${clean}`);
+    candidates.push(`img/${clean}`);
+    return [...new Set(candidates)];
+}
+
+/**
+ * Handler global para tentar o próximo caminho candidato se a imagem falhar.
+ */
+window.handleImgFallback = function(imgEl) {
+    try {
+        const list = (imgEl.getAttribute('data-candidates') || '').split('|').filter(Boolean);
+        let idx = parseInt(imgEl.getAttribute('data-candidate-idx') || '0', 10) + 1;
+        if (idx < list.length) {
+            imgEl.setAttribute('data-candidate-idx', String(idx));
+            imgEl.src = list[idx];
+        } else {
+            imgEl.style.display = 'none';
+        }
+    } catch (_) {
+        imgEl.style.display = 'none';
+    }
+};
+
+function renderImageTag(doc, className) {
+    const candidates = getImageCandidates(doc.image, doc.section, doc.category);
+    if (!candidates.length) return '';
+    const first = candidates[0];
+    const restAttr = escapeHtml(candidates.join('|'));
+    return `<img src="${escapeHtml(first)}" alt="${escapeHtml(doc.title)}" class="${className}" loading="lazy" data-candidates="${restAttr}" data-candidate-idx="0" onerror="handleImgFallback(this)">`;
+}
+
 function parseFrontmatter(raw = '') {
     try {
         const normalized = String(raw).replace(/\r\n/g, '\n');
@@ -428,9 +489,7 @@ function renderBreadcrumb() {
 }
 
 function renderDocCard(doc) {
-    const imgHtml = doc.image
-        ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-card-img" loading="lazy" onerror="this.style.display='none'">`
-        : '';
+    const imgHtml = renderImageTag(doc, 'doc-card-img');
     const metaParts = [humanizeCategory(doc.category)];
     if (doc.local) metaParts.push(doc.local);
     if (doc.date) metaParts.push(doc.date);
@@ -584,9 +643,7 @@ function renderDocView(sectionId, slug) {
         `${humanizeCategory(doc.section)} • ${humanizeCategory(doc.category)}${doc.local ? ' • ' + doc.local : ''}`
     );
 
-    const heroImg = doc.image
-        ? `<img src="${escapeHtml(doc.image)}" alt="${escapeHtml(doc.title)}" class="doc-hero-img" onerror="this.style.display='none'">`
-        : '';
+    const heroImg = renderImageTag(doc, 'doc-hero-img');
 
     let recipeBox = '';
     if (doc.section === 'receitas' || doc.ingredients.length > 0 || doc.yield) {
