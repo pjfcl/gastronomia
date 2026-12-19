@@ -1,54 +1,220 @@
-/* Caldo de Sabores — style.css */
+/* ==========================================================================
+   PAULOLOPES.ORG / CALDO DE SABORES — Estilos Oficiais (style.css)
+   Alinhado tipográfica e cromaticamente com o Scriptorium Digital
+   Autor: Paulo Furtado Lopes (mail@paulolopes.org)
+   ========================================================================== */
 
 :root {
-    --bg-color: #faf8f5;
-    --card-bg: #ffffff;
-    --text-color: #1f1d1a;
-    --muted-color: #5f5951;
-    --border-color: #dcd5ca;
-    --accent-color: #8b3a2b;
-    --font-serif: 'Cardo', Georgia, serif;
-    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'IBM Plex Mono', monospace;
+    --bg-color: #fcfbf9;          /* Papel de arquivo / Marfim */
+    --text-color: #0f1e2d;        /* Azul-marinho profundo */
+    --accent-color: #8c2d19;      /* Vermelho óxido / Sanguínea */
+    --muted-color: #5c6b73;       /* Azul pedra / Grafite */
+    --border-color: #d8d3cd;      /* Linha de divisão subtil */
+    --card-bg: #ffffff;           /* Branco puro para leitura */
+
+    --font-serif: "Cardo", "Georgia", "Times New Roman", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+    --text-base: clamp(1.02rem, 0.9vw + 0.85rem, 1.15rem);
+    --text-h1: clamp(1.9rem, 3.2vw + 0.9rem, 2.9rem);
+    --text-h2: clamp(1.45rem, 2.2vw + 0.7rem, 2.1rem);
+    --text-h3: clamp(1.15rem, 1.4vw + 0.6rem, 1.45rem);
+
+    --line-height-body: 1.8;
+    --line-height-heading: 1.25;
 }
 
-body {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-serif);
-    margin: 0;
-}
-
-/* Layout principal com CSS Grid: esquerda (conteúdo) | direita (sidebar fixa) */
-.layout-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    gap: 30px;
-    align-items: start;
-}
-
-/* Telemóvel na horizontal / tablets pequenos */
-@media (max-width: 900px) {
-    .layout-grid {
-        grid-template-columns: minmax(0, 1fr) 260px;
-        gap: 20px;
+/* Modo Escuro Automático (segue o sistema / noite) */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #121820;
+        --text-color: #e2e8f0;
+        --accent-color: #d94e35;
+        --muted-color: #94a3b8;
+        --border-color: #2a3441;
+        --card-bg: #1a2332;
     }
 }
 
-/* Telemóvel na vertical */
-@media (max-width: 640px) {
+body {
+    background-color: var(--bg-color) !important;
+    color: var(--text-color) !important;
+    font-family: var(--font-serif);
+    line-height: var(--line-height-body);
+    font-size: var(--text-base);
+    margin: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+.font-sans { font-family: var(--font-sans) !important; }
+.font-mono { font-family: var(--font-mono) !important; }
+.cursor-pointer { cursor: pointer; }
+
+p {
+    margin-top: 0;
+    margin-bottom: 1.4rem;
+    text-align: justify;
+    hyphens: auto;
+}
+
+@media (max-width: 768px) {
+    p { text-align: left; }
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: var(--muted-color);
+}
+
+.breadcrumb a {
+    color: var(--accent-color);
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+/* Cabeçalho Principal (igual ao padrão de Humanidades) */
+header.wiki-header {
+    border-bottom: 2px solid var(--text-color);
+    padding-bottom: 18px;
+    margin-bottom: 28px;
+}
+
+header.wiki-header h1 {
+    font-family: var(--font-sans);
+    font-size: var(--text-h1);
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin: 0 0 6px 0;
+    color: var(--text-color);
+    line-height: var(--line-height-heading);
+}
+
+.header-sub {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 1.5px;
+    color: var(--accent-color);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* Grelha principal */
+.layout-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 28px;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
     .layout-grid {
         grid-template-columns: 1fr;
     }
 }
 
-.cursor-pointer {
-    cursor: pointer;
+/* Barra lateral */
+.sidebar-box {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    padding: 20px;
+    margin-bottom: 24px;
 }
 
+.sidebar-box--accent {
+    border-left: 4px solid var(--accent-color);
+}
+
+.sidebar-box h3 {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--text-color);
+    margin: 0 0 12px 0;
+}
+
+.sidebar-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav-list li {
+    margin-bottom: 6px;
+}
+
+.sidebar-nav-btn {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    border: 1px solid transparent;
+    padding: 8px 10px;
+    font-family: var(--font-sans);
+    font-size: 0.92rem;
+    color: var(--text-color);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-nav-btn:hover,
+.sidebar-nav-btn.active {
+    border-color: var(--border-color);
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.search-form {
+    display: flex;
+    gap: 8px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    outline: none;
+}
+
+.search-input:focus {
+    border-color: var(--accent-color);
+}
+
+.search-btn {
+    background: var(--accent-color);
+    color: #ffffff;
+    border: none;
+    padding: 0 14px;
+    font-family: var(--font-mono);
+    cursor: pointer;
+    font-size: 0.85rem;
+}
+
+/* Cartões de secção e documento */
 .doc-card {
     background: var(--card-bg);
     border: 1px solid var(--border-color);
+    border-left: 3px solid var(--text-color);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -56,158 +222,31 @@ body {
 }
 
 .doc-card:hover {
-    border-color: var(--accent-color);
+    border-left-color: var(--accent-color);
     transform: translateY(-2px);
 }
 
-/* Faixa discreta de arquivo nos cartões de secção (Home) */
-.section-card-media {
-    position: relative;
-    width: 100%;
-    height: 118px;
-    overflow: hidden;
-    border-bottom: 1px solid var(--border-color);
-    background-color: var(--bg-color);
-}
-
-.section-card-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    filter: sepia(0.32) contrast(0.95) saturate(0.68);
-    transition: transform 0.35s ease, filter 0.35s ease;
-}
-
-.doc-card:hover .section-card-img {
-    transform: scale(1.03);
-    filter: sepia(0.20) contrast(1) saturate(0.84);
-}
-
-.section-card-media::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-        to bottom,
-        rgba(31, 29, 26, 0.04),
-        rgba(31, 29, 26, 0.16)
-    );
-    pointer-events: none;
-}
-
-@media (max-width: 640px) {
-    .section-card-media {
-        height: 104px;
-    }
-}
-
-.doc-card-img {
-    width: 100%;
-    height: 180px;
-    object-fit: cover;
-    border-bottom: 1px solid var(--border-color);
-    display: block;
-}
-
 .doc-card-body {
-    padding: 20px;
+    padding: 18px 20px;
+    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    flex: 1;
 }
 
-.cat-pill {
-    display: inline-block;
-    border: 1px solid var(--border-color);
-    background: var(--card-bg);
-    color: var(--text-color);
-    padding: 6px 14px;
-    margin: 0 8px 8px 0;
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    cursor: pointer;
-    transition: all 0.15s ease;
-}
-
-.cat-pill:hover,
-.cat-pill.active {
-    background: var(--accent-color);
-    border-color: var(--accent-color);
-    color: #ffffff;
-}
-
-.sidebar-nav-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-}
-
-.sidebar-nav-list li {
-    border-bottom: 1px solid var(--border-color);
-}
-
-.sidebar-nav-list li:last-child {
-    border-bottom: none;
-}
-
-.sidebar-nav-btn {
+.section-card-media {
     width: 100%;
-    text-align: left;
-    background: transparent;
-    border: none;
-    padding: 10px 4px;
-    color: var(--text-color);
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.sidebar-nav-btn:hover,
-.sidebar-nav-btn.active {
-    color: var(--accent-color);
-    font-weight: 600;
-}
-
-.recipe-meta-box {
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
     background: var(--bg-color);
-    border: 1px solid var(--border-color);
-    border-left: 4px solid var(--accent-color);
-    padding: 18px 22px;
-    margin: 20px 0 28px 0;
 }
 
-.recipe-meta-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 12px;
-    margin-bottom: 16px;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-}
-
-.recipe-ingredients-table {
+.section-card-img,
+.doc-card-img {
     width: 100%;
-    border-collapse: collapse;
-    font-family: var(--font-sans);
-    font-size: 0.92rem;
-}
-
-.recipe-ingredients-table td {
-    padding: 6px 8px;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.recipe-ingredients-table tr:last-child td {
-    border-bottom: none;
+    height: 190px;
+    object-fit: cover;
+    display: block;
 }
 
 .doc-hero-img {
@@ -215,52 +254,137 @@ body {
     max-height: 420px;
     object-fit: cover;
     border: 1px solid var(--border-color);
-    margin-bottom: 24px;
+    margin-bottom: 22px;
+    display: block;
 }
 
-.md-body h2 {
-    font-family: var(--font-sans);
-    font-size: 1.35rem;
-    margin-top: 1.8rem;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 6px;
+/* Filtros de categoria */
+.cat-pill {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    padding: 6px 12px;
+    margin: 0 6px 8px 0;
+    background: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    cursor: pointer;
 }
 
-.md-body h3 {
-    font-family: var(--font-sans);
-    font-size: 1.12rem;
-    margin-top: 1.4rem;
-}
-
-.md-body ul,
-.md-body ol {
-    padding-left: 1.4rem;
-    margin-bottom: 1.2rem;
-}
-
-.md-body li {
-    margin-bottom: 0.45rem;
-}
-
-.md-body p {
-    margin-bottom: 1.1rem;
-    text-align: justify;
-}
-
-.btn-donativos {
-    display: inline-block;
-    padding: 10px 18px;
+.cat-pill.active,
+.cat-pill:hover {
     background: var(--accent-color);
     color: #ffffff;
-    text-decoration: none;
+    border-color: var(--accent-color);
+}
+
+/* Caixa de receita */
+.recipe-meta-box {
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-left: 3px solid var(--accent-color);
+    padding: 18px 20px;
+    margin-bottom: 22px;
+}
+
+.recipe-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
     font-family: var(--font-mono);
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+}
+
+.recipe-ingredients-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.94rem;
+}
+
+.recipe-ingredients-table td {
+    padding: 5px 8px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Corpo Markdown */
+.md-body h2,
+.md-body h3 {
+    font-family: var(--font-sans);
+    color: var(--text-color);
+    margin-top: 1.8rem;
+    margin-bottom: 0.7rem;
+}
+
+.md-body blockquote {
+    margin: 1.6rem 0;
+    padding: 1rem 1.4rem;
+    border-left: 3px solid var(--accent-color);
+    background: var(--bg-color);
+    font-style: italic;
+}
+
+/* Rodapé */
+.site-footer {
+    margin-top: 60px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 30px;
+    padding-bottom: 24px;
+    color: var(--muted-color);
+}
+
+.footer-boxes-container {
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    margin-bottom: 32px;
+}
+
+.footer-box-right {
+    border-left: 1px solid var(--border-color);
+}
+
+@media (max-width: 600px) {
+    .footer-box-right {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
+    }
+}
+
+.footer-links {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 15px;
 }
 
 .footer-links a {
     color: var(--accent-color);
     text-decoration: none;
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+.btn-donativos {
+    display: inline-block;
+    background-color: var(--text-color);
+    color: #ffffff !important;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 10px 20px;
+    text-decoration: none;
+    border: 1px solid var(--text-color);
+}
+
+.btn-donativos:hover {
+    background-color: var(--accent-color);
+    border-color: var(--accent-color);
 }
