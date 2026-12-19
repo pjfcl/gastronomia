@@ -60,7 +60,7 @@ p {
     hyphens: auto;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
     p { text-align: left; }
 }
 
@@ -83,11 +83,19 @@ p {
     text-decoration: underline;
 }
 
-/* Cabeçalho Principal (igual ao padrão de Humanidades) */
+/* Cabeçalho Principal (sem sublinhado nem foco/seleção forçada) */
 header.wiki-header {
     border-bottom: 2px solid var(--text-color);
     padding-bottom: 18px;
     margin-bottom: 28px;
+    outline: none !important;
+}
+
+header.wiki-header:focus,
+header.wiki-header:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
 }
 
 header.wiki-header h1 {
@@ -101,6 +109,20 @@ header.wiki-header h1 {
     line-height: var(--line-height-heading);
 }
 
+header.wiki-header a,
+header.wiki-header a:link,
+header.wiki-header a:visited,
+header.wiki-header a:hover,
+header.wiki-header a:active,
+header.wiki-header a:focus,
+header.wiki-header a:focus-visible {
+    text-decoration: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    border-bottom: none !important;
+}
+
 .header-sub {
     font-family: var(--font-sans);
     font-size: 0.9rem;
@@ -111,15 +133,15 @@ header.wiki-header h1 {
     margin: 0;
 }
 
-/* Grelha principal */
+/* Grelha principal (mantém barra lateral à direita em paisagem >= 768px) */
 .layout-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, 290px);
+    gap: 24px;
     align-items: start;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 767px) {
     .layout-grid {
         grid-template-columns: 1fr;
     }
