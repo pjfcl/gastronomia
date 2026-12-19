@@ -2,7 +2,9 @@
 (import (rnrs base)
         (rnrs io simple)
         (rnrs files)
-        (rnrs lists))
+        (rnrs lists)
+        (rnrs control)
+        (only (chezscheme) directory-list file-directory?))
 
 ;; ============================================================================
 ;; Utilitários de strings e caminhos
@@ -59,6 +61,13 @@
     (and (>= ns np)
          (string=? (substring s (- ns np) ns) suffix))))
 
+(define (string-downcase-ascii s)
+  (list->string (map char-downcase (string->list s))))
+
+(define (path-basename p)
+  (let ((parts (string-split-char (normalize-path p) #\/)))
+    (if (null? parts) "" (list-ref parts (- (length parts) 1)))))
+
 (define (unquote-scalar val)
   (let* ((t (string-trim-both val))
          (n (string-length t)))
@@ -109,9 +118,11 @@
 ;; ============================================================================
 
 (define (normalize-path p)
-  (if (string-starts-with? p "./")
-      (substring p 2 (string-length p))
-      p))
+  (cond ((string-starts-with? p "./")
+         (substring p 2 (string-length p)))
+        ((string-starts-with? p "/")
+         (substring p 1 (string-length p)))
+        (else p)))
 
 (define (extract-section path)
   (let ((parts (string-split-char (normalize-path path) #\/)))
@@ -120,11 +131,61 @@
         "geral")))
 
 (define (extract-slug path)
-  (let* ((parts (string-split-char (normalize-path path) #\/))
-         (fname (if (null? parts) "" (list-ref parts (- (length parts) 1)))))
+  (let ((fname (path-basename path)))
     (if (string-ends-with? fname ".md")
         (substring fname 0 (- (string-length fname) 3))
         fname)))
+
+;; ============================================================================
+;; Descoberta e resolução de imagens em img/**
+;; ============================================================================
+
+(define (collect-image-files root)
+  (if (not (file-exists? root))
+      '()
+      (let walk ((dir (normalize-path root)) (acc '()))
+        (let ((entries (guard (ex [else '()]) (directory-list dir))))
+          (let loop ((rest entries) (out acc))
+            (if (null? rest)
+                out
+                (let* ((name (car rest))
+                       (full (string-append dir "/" name)))
+                  (cond ((or (string=? name ".") (string=? name ".."))
+                         (loop (cdr rest) out))
+                        ((guard (ex [else #f]) (file-directory? full))
+                         (loop (cdr rest) (walk full out)))
+                        (else
+                         (loop (cdr rest) (cons full out)))))))))))
+
+(define (build-image-index root)
+  (map (lambda (full-path)
+         (cons (string-downcase-ascii (path-basename full-path)) full-path))
+       (collect-image-files root)))
+
+(define (resolve-image raw-img section category img-index)
+  (let ((clean (string-trim-both (ensure-string raw-img))))
+    (cond ((string=? clean "") "")
+          ((or (string-starts-with? clean "http://")
+               (string-starts-with? clean "https://")
+               (string-starts-with? clean "data:"))
+           clean)
+          ((string-index-of clean #\/ 0)
+           (normalize-path clean))
+          (else
+           (let* ((target (string-downcase-ascii clean))
+                  (preferred-sec (string-append "img/" (string-downcase-ascii section) "/"))
+                  (preferred-cat (string-append "img/" (string-downcase-ascii section) "/"
+                                                (string-downcase-ascii category) "/"))
+                  (matches (map cdr
+                                (filter (lambda (pair)
+                                          (string=? (car pair) target))
+                                        img-index))))
+             (cond ((find (lambda (p) (string-starts-with? (string-downcase-ascii p) preferred-cat)) matches)
+                    => (lambda (x) x))
+                   ((find (lambda (p) (string-starts-with? (string-downcase-ascii p) preferred-sec)) matches)
+                    => (lambda (x) x))
+                   ((not (null? matches)) (car matches))
+                   (else clean)))))))
 
 ;; ============================================================================
 ;; Parser simples de YAML frontmatter (escalares + listas com '- ')
@@ -154,6 +215,7 @@
 (define (line-is-list-item? line)
   (let ((t (string-trim-both line)))
     (and (string-starts-with? t "- ")
+         (> (string-length line) 0)
          (char-whitespace? (string-ref line 0)))))
 
 (define (list-item-value line)
@@ -182,7 +244,6 @@
         (cdr pair)
         '())))
 
-;; Devolve (frontmatter-alist . body-string)
 (define (split-frontmatter content)
   (let ((lines (string-split-char content #\newline)))
     (if (or (null? lines)
@@ -242,11 +303,10 @@
 ;; Formatação de cada documento em JSON
 ;; ============================================================================
 
-(define (doc->json path)
+(define (doc->json path img-index)
   (let* ((clean-path (normalize-path path))
          (raw (read-all-text clean-path))
          (trimmed (string-trim-both raw)))
-    ;; Ignora ficheiros vazios ou rascunhos de 1-2 bytes (ex.: teste.md)
     (if (<= (string-length trimmed) 2)
         #f
         (let* ((section (extract-section clean-path))
@@ -262,7 +322,8 @@
                (author (meta-get-string meta "author" "Paulo Furtado Lopes"))
                (date (meta-get-string meta "date" ""))
                (summary (meta-get-string meta "summary" ""))
-               (image (meta-get-string meta "image" ""))
+               (raw-image (meta-get-string meta "image" ""))
+               (image (resolve-image raw-image section category img-index))
                (local (meta-get-string meta "local" ""))
                (yield (let ((y (meta-get-string meta "yield" "")))
                         (if (string=? y "") (meta-get-string meta "rendimento" "") y)))
@@ -293,8 +354,8 @@
            "    \"body\": " (json-str (string-trim-both body)) "\n"
            "  }")))))
 
-(define (write-manifest out-path md-files)
-  (let* ((entries (filter string? (map doc->json md-files)))
+(define (write-manifest out-path md-files img-index)
+  (let* ((entries (filter string? (map (lambda (p) (doc->json p img-index)) md-files)))
          (json-body (string-append "[\n"
                                    (string-join-with entries ",\n")
                                    "\n]\n")))
@@ -305,9 +366,10 @@
       (close-output-port out))))
 
 ;; ============================================================================
-;; Ponto de entrada: recebe argumentos da linha de comandos (ficheiros .md)
+;; Ponto de entrada: recebe ficheiros .md via argumentos CLI
 ;; ============================================================================
 
 (let* ((args (command-line))
-       (md-files (if (null? args) '() (cdr args))))
-  (write-manifest "manifest.json" md-files))
+       (md-files (if (null? args) '() (cdr args)))
+       (img-index (build-image-index "img")))
+  (write-manifest "manifest.json" md-files img-index))
