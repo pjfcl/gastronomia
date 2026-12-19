@@ -1,8 +1,9 @@
 ---
 title: Abertura do campo
-category: cronicas
+category: reflexão
 author: Paulo Furtado Lopes
 date: 2026-02-05
+update: 2026-12-19
 summary: Não preparo apenas comida; participo num processo de formação — uma paideia de sentidos que responde à complexidade do mundo.
 image:
 local:
