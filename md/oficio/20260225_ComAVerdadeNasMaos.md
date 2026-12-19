@@ -1,6 +1,6 @@
 ---
 title: "Com a verdade nas mãos: o que o gás não queima"
-category: cronicas
+category: cronica
 author: Paulo Furtado Lopes
 date: 2026-02-25
 update: 2026-12-19
