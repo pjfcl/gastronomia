@@ -1,6 +1,6 @@
 ---
 title: A faca e o globo
-category: cronicas
+category: nota de campo
 author: Paulo Furtado Lopes
 date: 2026-02-20
 update: 2026-12-19
