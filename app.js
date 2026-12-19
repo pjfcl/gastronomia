@@ -62,6 +62,18 @@ const SECTIONS = [
     }
 ];
 
+const CATEGORY_LABELS = {
+    'cronicas': 'Crónicas',
+    'tecnica': 'Técnica',
+    'canones': 'Cânones',
+    'cânones': 'Cânones',
+    'principios': 'Princípios',
+    'metodo-e-protocolo': 'Método e Protocolo',
+    'sobre-a-pagina': 'Sobre a Página',
+    'autor': 'Autor',
+    'manifesto': 'Manifesto'
+};
+
 const state = {
     docs: [],
     loaded: false,
@@ -96,9 +108,15 @@ function unquote(val = '') {
 
 function humanizeCategory(slug = '') {
     if (!slug) return 'Geral';
-    return String(slug)
+    const raw = String(slug).trim();
+    const key = raw.toLowerCase();
+    if (CATEGORY_LABELS[key]) return CATEGORY_LABELS[key];
+
+    return raw
         .replace(/[-_]+/g, ' ')
-        .replace(/\b\w/g, c => c.toUpperCase());
+        .split(/\s+/)
+        .map(word => word ? word.charAt(0).toUpperCase() + word.slice(1) : '')
+        .join(' ');
 }
 
 function parseSectionAndSlug(path = '') {
@@ -449,6 +467,13 @@ function setHeaderText(titleHtml, subtitleText) {
     } catch (_) {}
 }
 
+function resetBrandHeader() {
+    setHeaderText(
+        `<a href="#/" style="text-decoration:none; color:inherit;">Caldo de Sabores</a>`,
+        'Investigação Gastronómica • Antropologia do Quotidiano'
+    );
+}
+
 function renderSidebar() {
     try {
         const listEl = document.getElementById('sidebar-sections');
@@ -484,8 +509,11 @@ function renderBreadcrumb() {
                 const sec = SECTIONS.find(s => s.id === state.route.section);
                 const secLabel = sec ? sec.title : humanizeCategory(state.route.section);
                 if (state.route.type === 'doc') {
+                    const doc = state.docs.find(d => d.section === state.route.section && d.slug === state.route.slug);
                     links.push(`<a href="#/${state.route.section}" style="color: var(--accent-color); text-decoration: none;">${escapeHtml(secLabel)}</a>`);
-                    links.push(`<span>${escapeHtml(state.route.slug)}</span>`);
+                    if (doc && doc.category) {
+                        links.push(`<a href="#/${state.route.section}/${encodeURIComponent(doc.category)}" style="color: var(--accent-color); text-decoration: none;">${escapeHtml(humanizeCategory(doc.category))}</a>`);
+                    }
                 } else {
                     links.push(`<span>${escapeHtml(secLabel)}</span>`);
                     if (state.route.category && state.route.category !== 'todas') {
@@ -529,10 +557,7 @@ function renderDocCard(doc) {
 }
 
 function renderHome() {
-    setHeaderText(
-        `<a href="#/" style="text-decoration:none; color:inherit;">Caldo de Sabores</a>`,
-        'Investigação Gastronómica • Antropologia do Quotidiano'
-    );
+    resetBrandHeader();
 
     const cardsHtml = SECTIONS.map(sec => {
         const count = state.docs.filter(d => d.section === sec.id).length;
@@ -591,10 +616,7 @@ function renderHome() {
 
 function renderSectionView(sectionId, selectedCategory = 'todas') {
     const sec = SECTIONS.find(s => s.id === sectionId) || { title: humanizeCategory(sectionId), subtitle: 'Arquivo em Markdown' };
-    setHeaderText(
-        `<a href="#/${escapeHtml(sectionId)}" style="text-decoration:none; color:inherit;">${escapeHtml(sec.title)}</a>`,
-        sec.subtitle
-    );
+    resetBrandHeader();
 
     const secDocs = state.docs.filter(d => d.section === sectionId);
     const categories = [...new Set(secDocs.map(d => d.category))].sort(compareStr);
@@ -635,6 +657,12 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
         <div style="margin-bottom: 12px;">
             <a href="#/" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">&larr; Voltar às secções</a>
         </div>
+        <h2 style="font-family:var(--font-sans); font-size:1.6rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--text-color); margin:0 0 6px 0;">
+            ${escapeHtml(sec.title)}
+        </h2>
+        <p style="font-family:var(--font-mono); font-size:0.78rem; color:var(--accent-color); text-transform:uppercase; letter-spacing:1px; margin:0 0 18px 0;">
+            ${escapeHtml(sec.subtitle)}
+        </p>
         ${introHtml}
         ${pillsHtml}
         ${gridHtml}
@@ -647,15 +675,12 @@ function renderDocView(sectionId, slug) {
         return `<p>Documento não encontrado.</p><p><a href="#/">Voltar ao início</a></p>`;
     }
 
-    setHeaderText(
-        escapeHtml(doc.title),
-        `${humanizeCategory(doc.section)} • ${humanizeCategory(doc.category)}${doc.local ? ' • ' + doc.local : ''}`
-    );
+    resetBrandHeader();
 
     const metaItems = [`<span><strong>Autor:</strong> ${escapeHtml(doc.author)}</span>`];
     if (doc.local) metaItems.push(`<span><strong>Local:</strong> ${escapeHtml(doc.local)}</span>`);
     if (doc.date) metaItems.push(`<span><strong>Data:</strong> ${escapeHtml(doc.date)}</span>`);
-    if (doc.update) metaItems.push(`<span><strong>Última revisão:</strong> ${escapeHtml(doc.update)}</span>`);
+    if (doc.update) metaItems.push(`<span><strong>Revisão:</strong> ${escapeHtml(doc.update)}</span>`);
 
     const heroImg = renderImageTag(doc, 'doc-hero-img');
 
@@ -698,6 +723,12 @@ function renderDocView(sectionId, slug) {
         </div>
 
         <article style="background:var(--card-bg); border:1px solid var(--border-color); padding:28px;">
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-color); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:8px;">
+                ${escapeHtml(humanizeCategory(doc.section))} • ${escapeHtml(humanizeCategory(doc.category))}
+            </span>
+            <h2 style="font-family:var(--font-sans); font-size:1.7rem; font-weight:600; color:var(--text-color); margin:0 0 14px 0; line-height:1.25;">
+                ${escapeHtml(doc.title)}
+            </h2>
             <div class="doc-meta-bar" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted-color); display:flex; flex-wrap:wrap; gap:8px 18px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--border-color);">
                 ${metaItems.join('')}
             </div>
@@ -713,7 +744,7 @@ function renderDocView(sectionId, slug) {
 
 function renderSearchView(query) {
     const q = String(query || '').trim().toLowerCase();
-    setHeaderText('Pesquisa no Arquivo', q ? `Resultados para “${escapeHtml(query)}”` : 'Introduza uma palavra-chave');
+    resetBrandHeader();
 
     const matches = q ? state.docs.filter(d => d.searchIndex.includes(q)) : [];
     const statusEl = document.getElementById('search-status');
@@ -726,6 +757,12 @@ function renderSearchView(query) {
         <div style="margin-bottom: 18px;">
             <a href="#/" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">&larr; Voltar ao índice</a>
         </div>
+        <h2 style="font-family:var(--font-sans); font-size:1.4rem; font-weight:600; text-transform:uppercase; letter-spacing:1px; color:var(--text-color); margin:0 0 6px 0;">
+            Pesquisa no Arquivo
+        </h2>
+        <p style="font-family:var(--font-mono); font-size:0.8rem; color:var(--muted-color); margin:0 0 20px 0;">
+            ${q ? `Resultados para “${escapeHtml(query)}”` : 'Introduza uma palavra-chave'}
+        </p>
         ${matches.length > 0
             ? `<div class="w3-row-padding" style="margin: 0 -10px;">${matches.map(renderDocCard).join('')}</div>`
             : `<p style="color:var(--muted-color);">Nenhum documento corresponde a <strong>${escapeHtml(query)}</strong>.</p>`}
