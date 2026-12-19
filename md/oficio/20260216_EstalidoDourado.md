@@ -1,6 +1,6 @@
 ---
 title: O estalido dourado
-category: cronicas
+category: nota de campo
 author: Paulo Furtado Lopes
 date: 2026-02-16
 summary: Na bancada ordenada, o cansaço esbate a vista. Resta a carícia à casca, de um dourado brilhante e tenso.
