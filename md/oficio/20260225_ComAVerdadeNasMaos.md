@@ -3,9 +3,10 @@ title: "Com a verdade nas mãos: o que o gás não queima"
 category: cronicas
 author: Paulo Furtado Lopes
 date: 2026-02-25
+update: 2026-12-19
 summary: "No palco do show cooking, perante o burburinho do hotel, a sardinha chega-me às mãos como por sorteio."
-image:
-local:
+image: VerdadeNasMaos.png
+local: Porto Santo
 ---
 
 No palco do *show cooking*, perante o burburinho do hotel, a sardinha chega-me às mãos como por sorteio. Algumas ainda brilham, guardando a memória do mar, mas outras aparecem baças, olhos opacos e de pele despida pelo gelo industrial. Ali, enfrentando o mundo, a minha mente foge por instinto para as traineiras de cerco e para o carvão dos assadores de rua. Hoje o fogo é a gás, mas o respeito pelo peixe é o mesmo de quando eu era apenas mais um naquela rua.
