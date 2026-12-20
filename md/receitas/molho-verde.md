@@ -1,6 +1,6 @@
 ---
 title: Molho verde de ervas aromáticas e azeite
-category: bases
+category: bases, molhos
 author: Paulo Furtado Lopes
 date: 2026-12-17
 local: Figueira da Foz
