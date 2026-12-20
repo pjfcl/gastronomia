@@ -8,9 +8,9 @@ image:
 local: Porto, Portugal
 ingredients:
   - 160 | g | Arroz para risotto
-  - | | Cogumelos secos (quantidade por confirmar no original)
-  - | | Caldo de risotto (volume por confirmar no original)
-  - | | Nozes (quantidade por confirmar no original)
+  - 1 | | Cogumelos secos (quantidade por confirmar no original)
+  - 1 | | Caldo de risotto (volume por confirmar no original)
+  - 1 | | Nozes (quantidade por confirmar no original)
 ---
 
 > **Nota de arquivo:** O manuscrito original (encabeçado por «Apoio») não continha preparação nem quantidades exatas para os cogumelos secos, o caldo e as nozes; o procedimento abaixo é uma reconstituição técnica para uso na bancada.
