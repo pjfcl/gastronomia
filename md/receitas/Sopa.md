@@ -19,7 +19,7 @@ ingredients:
   - 4 | L | Água
 ---
 
-> **Nota de arquivo:** O manuscrito original não continha preparação nem tempos de cozedura; o procedimento abaixo é uma reconstituição técnica para uso na bancada[span_0](start_span)[span_0](end_span).
+> **Nota de arquivo:** O manuscrito original não continha preparação nem tempos de cozedura; o procedimento abaixo é uma reconstituição técnica para uso na bancada.
 
 ## Preparação (reconstituída)
 
