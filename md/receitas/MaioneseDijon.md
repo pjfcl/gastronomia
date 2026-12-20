@@ -1,6 +1,6 @@
 ---
 title: Maionese Dijon
-category: molhos, emulsoes
+category: molhos, emulsões
 author: Desconhecido
 date: 2017-03-18
 local: Porto
