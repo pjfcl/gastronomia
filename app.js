@@ -89,6 +89,7 @@ const CATEGORY_CANONICAL_MAP = {
     'guarnições': 'guarnições',
     'massa': 'massas',
     'massas': 'massas',
+    'pão' : 'pão',
     'peixe': 'peixes',
     'peixes': 'peixes',
     'carne': 'carnes',
