@@ -1,6 +1,6 @@
 ---
 title: Sopa de Peixe (p/ 2 L de fumé)
-category: sopas-e-caldos
+category: sopas
 author: Desconhecido
 date: 2017-03-18
 summary: Base de sopa de peixe reconstruída a partir de apontamento de caderno para 2 L de fumé/caldo de peixe.
