@@ -5,7 +5,7 @@ author: Desconhecido
 date: 2017-03-18
 summary: Manteiga composta de Dijon reconstruída a partir de apontamento de caderno (1 kg de manteiga e 1 lata de mostarda de Dijon).
 image:
-local:
+local: Porto
 ingredients:
   - 1 | kg | Manteiga (em ponto de pomada)
   - 1 | lata | Mostarda de Dijon (peso por confirmar no original)
