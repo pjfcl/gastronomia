@@ -153,6 +153,7 @@
     ("guarnições" . "guarnições")
     ("massa" . "massas")
     ("massas" . "massas")
+    ("pão" , "pão")
     ("peixe" . "peixes")
     ("peixes" . "peixes")
     ("carne" . "carnes")
