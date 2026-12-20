@@ -14,7 +14,7 @@ ingredients:
   - "125 | g      | Açúcar"
 ---
 
-> **Nota de arquivo:** Apontamento manuscrito sem procedimento detalhado; a sequência abaixo é uma reconstituição técnica para uso na bancada[span_1](start_span)[span_1](end_span).
+> **Nota de arquivo:** Apontamento manuscrito sem procedimento detalhado; a sequência abaixo é uma reconstituição técnica para uso na bancada.
 
 ## Preparação (reconstituída)
 
