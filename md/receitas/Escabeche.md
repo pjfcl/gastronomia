@@ -1,6 +1,6 @@
 ---
 title: Escabeche
-category: marinadas-e-conservas
+category: marinadas, conservas
 author: Desconhecido
 date: 2017-03-18
 summary: Preparação de escabeche reconstruída a partir de apontamento de caderno com cebola, cenoura em juliana, vinagres e especiarias.
