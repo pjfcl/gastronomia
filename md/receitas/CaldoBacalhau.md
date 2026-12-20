@@ -1,6 +1,6 @@
 ---
 title: Caldo Bacalhau
-category: caldos-e-fundos
+category: caldos, fundos, bases
 author: Desconhecido
 date: 2017-03-18
 summary: "Fundo de bacalhau reconstruído a partir de entrada sublinhada no caderno, sem ingredientes ou método registados na origem." 
