@@ -1,6 +1,6 @@
 ---
 title: Manteiga trufada
-category: preparacoes-base
+category: manteigas 
 author: Desconhecido
 date: 2017-03-18
 local: Porto
