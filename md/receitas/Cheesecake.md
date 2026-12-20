@@ -15,7 +15,7 @@ ingredients:
   - "5    | folhas | Gelatina"
 ---
 
-> **Nota de arquivo:** O manuscrito indica a mistura base («iogurte + queijo + natas + leite aquecido no mínimo + açúcar + folhas gelatina»), sem tempos nem proporções de montagem[span_3](start_span)[span_3](end_span).
+> **Nota de arquivo:** O manuscrito indica a mistura base («iogurte + queijo + natas + leite aquecido no mínimo + açúcar + folhas gelatina»), sem tempos nem proporções de montagem.
 
 ## Preparação (reconstituída)
 
