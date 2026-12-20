@@ -1,6 +1,6 @@
 ---
 title: Maionese cebolinho
-category: molhos-e-emulsoes
+category: molhos, emulsões
 author: Desconhecido
 date: 2017-03-18
 local: Porto
