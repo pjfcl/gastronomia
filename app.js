@@ -2,7 +2,8 @@
  * Caldo de Sabores — app.js
  * Motor estático para navegação a 2 níveis (Secção -> Categoria -> Documentos),
  * leitura a partir de manifest.json (com fallback para .md), suporte transparente
- * a metadados em EN/PT, múltiplas categorias (CSV ou lista) e pesquisa global.
+ * a metadados em EN/PT, canonização singular -> plural, múltiplas categorias
+ * e pesquisa global.
  */
 
 const SECTIONS = [
@@ -63,33 +64,113 @@ const SECTIONS = [
     }
 ];
 
+const CATEGORY_CANONICAL_MAP = {
+    'base': 'bases',
+    'bases': 'bases',
+    'manteiga': 'manteigas',
+    'manteigas': 'manteigas',
+    'fundo': 'fundos',
+    'fundos': 'fundos',
+    'caldo': 'caldos',
+    'caldos': 'caldos',
+    'molho': 'molhos',
+    'molhos': 'molhos',
+    'sopa': 'sopas',
+    'sopas': 'sopas',
+    'marinada': 'marinadas',
+    'marinadas': 'marinadas',
+    'salmoura': 'salmouras',
+    'salmouras': 'salmouras',
+    'conserva': 'conservas',
+    'conservas': 'conservas',
+    'guarnicao': 'guarnições',
+    'guarnição': 'guarnições',
+    'guarnicoes': 'guarnições',
+    'guarnições': 'guarnições',
+    'massa': 'massas',
+    'massas': 'massas',
+    'peixe': 'peixes',
+    'peixes': 'peixes',
+    'carne': 'carnes',
+    'carnes': 'carnes',
+    'sobremesa': 'sobremesas',
+    'sobremesas': 'sobremesas',
+    'sumo': 'sumos',
+    'sumos': 'sumos',
+    'extracao': 'extrações',
+    'extração': 'extrações',
+    'extracoes': 'extrações',
+    'extrações': 'extrações',
+    'arroz': 'arroz',
+    'geral': 'geral',
+    'cronica': 'crónicas',
+    'crónica': 'crónicas',
+    'cronicas': 'crónicas',
+    'crónicas': 'crónicas',
+    'meditacao': 'meditações',
+    'meditação': 'meditações',
+    'meditacoes': 'meditações',
+    'meditações': 'meditações',
+    'nota-de-campo': 'notas-de-campo',
+    'notas-de-campo': 'notas-de-campo',
+    'tecnica': 'técnicas',
+    'técnica': 'técnicas',
+    'tecnicas': 'técnicas',
+    'técnicas': 'técnicas',
+    'canon': 'cânones',
+    'canone': 'cânones',
+    'cânone': 'cânones',
+    'canones': 'cânones',
+    'cânones': 'cânones',
+    'principio': 'princípios',
+    'princípio': 'princípios',
+    'principios': 'princípios',
+    'princípios': 'princípios',
+    'manifesto': 'manifestos',
+    'manifestos': 'manifestos',
+    'autor': 'autor'
+};
+
 const CATEGORY_LABELS = {
     'cronicas': 'Crónicas',
-    'cronica': 'Crónica',
-    'tecnica': 'Técnica',
+    'crónicas': 'Crónicas',
+    'tecnicas': 'Técnicas',
+    'técnicas': 'Técnicas',
     'canones': 'Cânones',
     'cânones': 'Cânones',
     'principios': 'Princípios',
+    'princípios': 'Princípios',
     'metodo-e-protocolo': 'Método e Protocolo',
     'sobre-a-pagina': 'Sobre a Página',
     'autor': 'Autor',
-    'manifesto': 'Manifesto',
-    'meditacao': 'Meditação',
-    'meditação': 'Meditação',
-    'nota-de-campo': 'Nota de Campo',
-    'nota de campo': 'Nota de Campo',
+    'manifestos': 'Manifestos',
+    'meditacoes': 'Meditações',
+    'meditações': 'Meditações',
+    'notas-de-campo': 'Notas de Campo',
     'bases': 'Bases',
     'manteigas': 'Manteigas',
-    'bases-e-manteigas': 'Bases e Manteigas',
-    'bases-e-molhos': 'Bases e Molhos',
-    'bases-e-guarnicoes': 'Bases e Guarnições',
-    'caldos-e-fundos': 'Caldos e Fundos',
-    'marinadas-e-salmouras': 'Marinadas e Salmouras',
-    'marinadas-e-conservas': 'Marinadas e Conservas',
-    'sopas-e-caldos': 'Sopas e Caldos',
-    'sopas-e-frios': 'Sopas e Frios',
-    'sumos-e-extracoes': 'Sumos e Extrações'
+    'fundos': 'Fundos',
+    'caldos': 'Caldos',
+    'molhos': 'Molhos',
+    'sopas': 'Sopas',
+    'marinadas': 'Marinadas',
+    'salmouras': 'Salmouras',
+    'conservas': 'Conservas',
+    'guarnições': 'Guarnições',
+    'guarnicoes': 'Guarnições',
+    'massas': 'Massas',
+    'peixes': 'Peixes',
+    'carnes': 'Carnes',
+    'sobremesas': 'Sobremesas',
+    'sumos': 'Sumos',
+    'extrações': 'Extrações',
+    'extracoes': 'Extrações',
+    'arroz': 'Arroz',
+    'geral': 'Geral'
+    
 };
+
+const INVARIABLE_CATEGORIES = new Set(['geral', 'arroz', 'autor']);
 
 const state = {
     docs: [],
@@ -149,13 +230,33 @@ function pickMetaList(sources, keys) {
     return [];
 }
 
+function pluralizeWordPt(word = '') {
+    const w = String(word).trim().toLowerCase();
+    if (!w || INVARIABLE_CATEGORIES.has(w)) return w;
+    if (w.endsWith('s') || w.endsWith('x') || w.endsWith('z')) return w;
+    if (w.endsWith('ão')) return w.slice(0, -2) + 'ões';
+    if (w.endsWith('ao')) return w.slice(0, -2) + 'oes';
+    if (w.endsWith('m')) return w.slice(0, -1) + 'ns';
+    if (w.endsWith('r')) return w + 'es';
+    if (w.endsWith('l') && w.length > 2) return w.slice(0, -1) + 'is';
+    return w + 's';
+}
+
+function canonicalizeCategory(raw = '') {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return 'geral';
+    const slug = trimmed.toLowerCase().replace(/\s+/g, '-');
+    if (CATEGORY_CANONICAL_MAP[slug]) return CATEGORY_CANONICAL_MAP[slug];
+    if (!slug.includes('-')) return pluralizeWordPt(slug);
+    return slug;
+}
+
 function humanizeCategory(slug = '') {
     if (!slug) return 'Geral';
-    const raw = String(slug).trim();
-    const key = raw.toLowerCase();
-    if (CATEGORY_LABELS[key]) return CATEGORY_LABELS[key];
+    const canon = canonicalizeCategory(slug);
+    if (CATEGORY_LABELS[canon]) return CATEGORY_LABELS[canon];
 
-    return raw
+    return canon
         .replace(/[-_]+/g, ' ')
         .split(/\s+/)
         .map(word => word ? word.charAt(0).toUpperCase() + word.slice(1) : '')
@@ -164,7 +265,7 @@ function humanizeCategory(slug = '') {
 
 function formatCategoriesLabel(doc) {
     const list = Array.isArray(doc.categories) && doc.categories.length ? doc.categories : [doc.category || 'geral'];
-    return list.map(humanizeCategory).join(', ');
+    return [...new Set(list.map(humanizeCategory))].join(', ');
 }
 
 function parseSectionAndSlug(path = '') {
@@ -364,7 +465,7 @@ function normalizeDoc(item) {
         const catSource = rawCats.length ? rawCats : rawSingleCat.split(',');
         const categories = [...new Set(
             catSource.flatMap(v => String(v || '').split(','))
-                .map(s => unquote(s).trim().toLowerCase())
+                .map(s => canonicalizeCategory(unquote(s)))
                 .filter(Boolean)
         )];
         if (!categories.length) categories.push('geral');
@@ -492,7 +593,7 @@ function parseHash() {
             return { type: 'section', section: parts[0], category: 'todas', slug: null, query: '' };
         }
         if (parts.length >= 2) {
-            return { type: 'section', section: parts[0], category: parts[1].toLowerCase(), slug: null, query: '' };
+            return { type: 'section', section: parts[0], category: canonicalizeCategory(parts[1]), slug: null, query: '' };
         }
     } catch (_) {}
     return { type: 'home', section: null, category: null, slug: null, query: '' };
@@ -660,7 +761,7 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
 
     const secDocs = state.docs.filter(d => d.section === sectionId);
     const categories = [...new Set(secDocs.flatMap(d => d.categories))].sort(compareStr);
-    const activeCat = String(selectedCategory || 'todas').toLowerCase();
+    const activeCat = selectedCategory === 'todas' ? 'todas' : canonicalizeCategory(selectedCategory);
     const filteredDocs = activeCat === 'todas'
         ? secDocs
         : secDocs.filter(d => d.categories.includes(activeCat));
