@@ -1,8 +1,8 @@
 /**
  * Caldo de Sabores — app.js
  * Motor estático para navegação a 2 níveis (Secção -> Categoria -> Documentos),
- * leitura a partir de manifest.json (com fallback para .md), suporte a múltiplas
- * categorias (CSV ou lista) e pesquisa global.
+ * leitura a partir de manifest.json (com fallback para .md), suporte transparente
+ * a metadados em EN/PT, múltiplas categorias (CSV ou lista) e pesquisa global.
  */
 
 const SECTIONS = [
@@ -65,6 +65,7 @@ const SECTIONS = [
 
 const CATEGORY_LABELS = {
     'cronicas': 'Crónicas',
+    'cronica': 'Crónica',
     'tecnica': 'Técnica',
     'canones': 'Cânones',
     'cânones': 'Cânones',
@@ -73,6 +74,12 @@ const CATEGORY_LABELS = {
     'sobre-a-pagina': 'Sobre a Página',
     'autor': 'Autor',
     'manifesto': 'Manifesto',
+    'meditacao': 'Meditação',
+    'meditação': 'Meditação',
+    'nota-de-campo': 'Nota de Campo',
+    'nota de campo': 'Nota de Campo',
+    'bases': 'Bases',
+    'manteigas': 'Manteigas',
     'bases-e-manteigas': 'Bases e Manteigas',
     'bases-e-molhos': 'Bases e Molhos',
     'bases-e-guarnicoes': 'Bases e Guarnições',
@@ -114,6 +121,32 @@ function unquote(val = '') {
         return trimmed.slice(1, -1);
     }
     return trimmed;
+}
+
+function pickMetaValue(sources, keys, fallback = '') {
+    for (const src of sources) {
+        if (!src || typeof src !== 'object') continue;
+        for (const k of keys) {
+            const val = src[k];
+            if (val !== undefined && val !== null && String(val).trim() !== '') {
+                return String(val).trim();
+            }
+        }
+    }
+    return fallback;
+}
+
+function pickMetaList(sources, keys) {
+    for (const src of sources) {
+        if (!src || typeof src !== 'object') continue;
+        for (const k of keys) {
+            const val = src[k];
+            if (Array.isArray(val) && val.length > 0) {
+                return val.map(String);
+            }
+        }
+    }
+    return [];
 }
 
 function humanizeCategory(slug = '') {
@@ -209,9 +242,9 @@ function parseFrontmatter(raw = '') {
                 meta[currentListKey].push(unquote(listMatch[1]));
                 continue;
             }
-            const kvMatch = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+            const kvMatch = line.match(/^([a-zA-Z0-9_çãõáéíóúâêôà_-]+):\s*(.*)$/i);
             if (kvMatch) {
-                const key = kvMatch[1].trim();
+                const key = kvMatch[1].trim().toLowerCase();
                 const val = kvMatch[2].trim();
                 if (val === '') {
                     meta[key] = '';
@@ -312,7 +345,7 @@ function normalizeDoc(item) {
         if (!item || typeof item !== 'object') return null;
         const path = String(item.path || '');
         const parsedPath = parseSectionAndSlug(path);
-        const section = String(item.section || parsedPath.section || 'geral');
+        const section = pickMetaValue([item], ['section', 'seccao', 'secção'], parsedPath.section || 'geral');
         const slug = String(item.slug || parsedPath.slug || 'doc');
 
         let meta = {};
@@ -323,14 +356,12 @@ function normalizeDoc(item) {
             body = fm.body;
         }
 
-        const title = String(item.title || meta.title || meta.titulo || humanizeCategory(slug));
+        const sources = [item, meta];
+        const title = pickMetaValue(sources, ['title', 'titulo', 'título'], humanizeCategory(slug));
 
-        const rawCats = Array.isArray(item.categories)
-            ? item.categories
-            : (Array.isArray(meta.categories) ? meta.categories : []);
-        const catSource = rawCats.length
-            ? rawCats
-            : String(item.categories || meta.categories || item.category || meta.category || 'geral').split(',');
+        const rawCats = pickMetaList(sources, ['categories', 'categorias']);
+        const rawSingleCat = pickMetaValue(sources, ['categories', 'categorias', 'category', 'categoria'], 'geral');
+        const catSource = rawCats.length ? rawCats : rawSingleCat.split(',');
         const categories = [...new Set(
             catSource.flatMap(v => String(v || '').split(','))
                 .map(s => unquote(s).trim().toLowerCase())
@@ -339,31 +370,18 @@ function normalizeDoc(item) {
         if (!categories.length) categories.push('geral');
         const category = categories[0];
 
-        const author = String(item.author || meta.author || 'Paulo Furtado Lopes');
-        const date = String(item.date || meta.date || '');
-        const update = String(
-            item.update ||
-            meta.update ||
-            item.updated ||
-            meta.updated ||
-            item.last_modified ||
-            meta.last_modified ||
-            item.revisao ||
-            meta.revisao ||
-            ''
-        ).trim();
-        const rawSummary = item.summary || meta.summary || '';
-        const summary = String(rawSummary || String(body).replace(/[#*`>_]/g, '').trim().slice(0, 160));
-        const rawImg = (item.image !== undefined && item.image !== null) ? item.image : (meta.image || '');
-        const image = typeof rawImg === 'string' ? rawImg.trim() : '';
-        const local = String(item.local || meta.local || '');
-        const yieldVal = String(item.yield || meta.yield || meta.rendimento || '');
-        const prep_time = String(item.prep_time || meta.prep_time || '');
-        const cook_time = String(item.cook_time || meta.cook_time || '');
-        const source = String(item.source || meta.source || meta.origem || '');
-        const ingredients = Array.isArray(item.ingredients)
-            ? item.ingredients.map(String)
-            : (Array.isArray(meta.ingredients) ? meta.ingredients.map(String) : []);
+        const author = pickMetaValue(sources, ['author', 'autor'], 'Paulo Furtado Lopes');
+        const date = pickMetaValue(sources, ['date', 'data'], '');
+        const update = pickMetaValue(sources, ['update', 'updated', 'last_modified', 'revisao', 'revisão', 'atualizacao', 'atualização'], '');
+        const rawSummary = pickMetaValue(sources, ['summary', 'resumo'], '');
+        const summary = rawSummary || String(body).replace(/[#*`>_]/g, '').trim().slice(0, 160);
+        const image = pickMetaValue(sources, ['image', 'imagem'], '');
+        const local = pickMetaValue(sources, ['local', 'lugar'], '');
+        const yieldVal = pickMetaValue(sources, ['yield', 'rendimento', 'doses'], '');
+        const prep_time = pickMetaValue(sources, ['prep_time', 'tempo_prep', 'preparacao', 'preparação'], '');
+        const cook_time = pickMetaValue(sources, ['cook_time', 'tempo_cozedura', 'cozedura'], '');
+        const source = pickMetaValue(sources, ['source', 'origem', 'fonte'], '');
+        const ingredients = pickMetaList(sources, ['ingredients', 'ingredientes']);
 
         const doc = {
             path,
