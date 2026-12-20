@@ -1,6 +1,6 @@
 ---
 title: Caril Amarelo
-category: bases-e-molhos
+category: bases, molhos
 author: Desconhecido
 date: 2017-03-18
 summary: Base de caril amarelo para produção reconstruída a partir de apontamento de caderno (leite de coco, leite, cebola, pimento, gengibre, citronela e caril).
