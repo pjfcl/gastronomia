@@ -188,7 +188,7 @@
                    (else clean)))))))
 
 ;; ============================================================================
-;; Parser simples de YAML frontmatter (escalares + listas com '- ')
+;; Parser simples de YAML frontmatter (escalares + listas + CSV)
 ;; ============================================================================
 
 (define (read-all-text path)
@@ -243,6 +243,22 @@
     (if (and pair (list? (cdr pair)))
         (cdr pair)
         '())))
+
+(define (parse-csv-or-list meta keys default-single)
+  (let loop ((ks keys))
+    (if (null? ks)
+        (if (string=? default-single "") '() (list default-single))
+        (let* ((k (car ks))
+               (lst (meta-get-list meta k)))
+          (if (not (null? lst))
+              (filter (lambda (x) (> (string-length x) 0))
+                      (map (lambda (s) (unquote-scalar (string-trim-both s))) lst))
+              (let ((raw (meta-get-string meta k "")))
+                (if (string=? raw "")
+                    (loop (cdr ks))
+                    (let ((parts (map (lambda (s) (unquote-scalar (string-trim-both s)))
+                                      (string-split-char raw #\,))))
+                      (filter (lambda (x) (> (string-length x) 0)) parts)))))))))
 
 (define (split-frontmatter content)
   (let ((lines (string-split-char content #\newline)))
@@ -318,7 +334,8 @@
                         (if (string=? t "")
                             (meta-get-string meta "titulo" slug)
                             t)))
-               (category (meta-get-string meta "category" "geral"))
+               (categories (parse-csv-or-list meta '("categories" "category") "geral"))
+               (category (if (null? categories) "geral" (car categories)))
                (author (meta-get-string meta "author" "Paulo Furtado Lopes"))
                (date (meta-get-string meta "date" ""))
                (update (let ((u (meta-get-string meta "update" "")))
@@ -348,6 +365,7 @@
            "    \"slug\": " (json-str slug) ",\n"
            "    \"title\": " (json-str title) ",\n"
            "    \"category\": " (json-str category) ",\n"
+           "    \"categories\": " (json-str-list categories) ",\n"
            "    \"author\": " (json-str author) ",\n"
            "    \"date\": " (json-str date) ",\n"
            "    \"update\": " (json-str update) ",\n"
