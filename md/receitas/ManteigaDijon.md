@@ -1,6 +1,6 @@
 ---
 title: Manteiga Dijon
-category: bases, manteigas
+categories: bases, manteigas
 author: Desconhecido
 date: 2017-03-18
 summary: Manteiga composta de Dijon reconstruída a partir de apontamento de caderno (1 kg de manteiga e 1 lata de mostarda de Dijon).
