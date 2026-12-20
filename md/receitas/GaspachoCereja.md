@@ -1,6 +1,6 @@
 ---
 title: Gaspacho de Cereja
-category: sopas-e-frios
+category: sopa
 author: Desconhecido
 date: 2017-03-18
 summary: Gaspacho frio de cereja e tomate a partir de apontamento de caderno, com maceração de 12 horas e gelo na emulsão.
