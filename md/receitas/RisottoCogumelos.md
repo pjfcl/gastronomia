@@ -1,9 +1,9 @@
 ---
 title: Risotto Cogumelos (Apoio)
-category: bases-e-guarnicoes
+category: arroz
 author: Desconhecido
 date: 2017-03-18
-summary: Base de apoio para risotto de cogumelos reconstruída a partir de apontamento de caderno (160 g de arroz, cogumelos secos, caldo e nozes).
+summary: "Base de apoio para risotto de cogumelos reconstruída a partir de apontamento de caderno (160 g de arroz, cogumelos secos, caldo e nozes)." 
 image:
 local: Porto, Portugal
 ingredients:
