@@ -1,6 +1,6 @@
 ---
 title: Molho thai
-category: molhos-e-emulsoes
+category: molhos
 author: Desconhecido
 date: 2017-03-18
 local: Porto
