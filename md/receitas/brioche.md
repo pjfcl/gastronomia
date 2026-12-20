@@ -1,6 +1,6 @@
 ---
 title: Brioche clássica
-category: massas-e-paes
+category: pão
 author: Tradicional (França)
 date: 2026-12-20
 local: França
