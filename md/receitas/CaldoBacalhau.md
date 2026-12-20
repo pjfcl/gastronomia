@@ -5,7 +5,7 @@ author: Desconhecido
 date: 2017-03-18
 summary: "Fundo de bacalhau reconstruído a partir de entrada sublinhada no caderno, sem ingredientes ou método registados na origem." 
 image:
-local:Porto
+local: Porto
 ingredients:
   - --- Base aromática e de aproveitamento (estimativa) ---
   - 1 | kg | Aparas, peles e espinhas de bacalhau (bem demolhadas)
