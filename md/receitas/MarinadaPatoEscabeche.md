@@ -1,6 +1,6 @@
 ---
 title: Marinada Pato (Escabeche)
-category: marinadas, conservas, salmouras
+category: marinadas, conservas
 author: Desconhecido
 date: 2017-03-18
 summary: Marinada aromática de escabeche para pato reconstruída a partir de apontamento de caderno (10 L de água, sal, açúcar, vinho branco, citrinos e especiarias).
