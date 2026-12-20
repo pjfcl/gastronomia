@@ -1,7 +1,7 @@
 ---
 id: 1
 titulo: Fundo branco de aves
-categorias: [fundos-e-caldos, cozinha-base]
+categorias: [fundos, caldos, bases]
 rendimento: 2 litros
 origem: meal-master
 ingredientes:
