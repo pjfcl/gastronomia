@@ -1,7 +1,8 @@
 /**
  * Caldo de Sabores — app.js
  * Motor estático para navegação a 2 níveis (Secção -> Categoria -> Documentos),
- * leitura a partir de manifest.json (com fallback para .md) e pesquisa global.
+ * leitura a partir de manifest.json (com fallback para .md), suporte a múltiplas
+ * categorias (CSV ou lista) e pesquisa global.
  */
 
 const SECTIONS = [
@@ -71,7 +72,16 @@ const CATEGORY_LABELS = {
     'metodo-e-protocolo': 'Método e Protocolo',
     'sobre-a-pagina': 'Sobre a Página',
     'autor': 'Autor',
-    'manifesto': 'Manifesto'
+    'manifesto': 'Manifesto',
+    'bases-e-manteigas': 'Bases e Manteigas',
+    'bases-e-molhos': 'Bases e Molhos',
+    'bases-e-guarnicoes': 'Bases e Guarnições',
+    'caldos-e-fundos': 'Caldos e Fundos',
+    'marinadas-e-salmouras': 'Marinadas e Salmouras',
+    'marinadas-e-conservas': 'Marinadas e Conservas',
+    'sopas-e-caldos': 'Sopas e Caldos',
+    'sopas-e-frios': 'Sopas e Frios',
+    'sumos-e-extracoes': 'Sumos e Extrações'
 };
 
 const state = {
@@ -117,6 +127,11 @@ function humanizeCategory(slug = '') {
         .split(/\s+/)
         .map(word => word ? word.charAt(0).toUpperCase() + word.slice(1) : '')
         .join(' ');
+}
+
+function formatCategoriesLabel(doc) {
+    const list = Array.isArray(doc.categories) && doc.categories.length ? doc.categories : [doc.category || 'geral'];
+    return list.map(humanizeCategory).join(', ');
 }
 
 function parseSectionAndSlug(path = '') {
@@ -309,7 +324,21 @@ function normalizeDoc(item) {
         }
 
         const title = String(item.title || meta.title || meta.titulo || humanizeCategory(slug));
-        const category = String(item.category || meta.category || 'geral');
+
+        const rawCats = Array.isArray(item.categories)
+            ? item.categories
+            : (Array.isArray(meta.categories) ? meta.categories : []);
+        const catSource = rawCats.length
+            ? rawCats
+            : String(item.categories || meta.categories || item.category || meta.category || 'geral').split(',');
+        const categories = [...new Set(
+            catSource.flatMap(v => String(v || '').split(','))
+                .map(s => unquote(s).trim().toLowerCase())
+                .filter(Boolean)
+        )];
+        if (!categories.length) categories.push('geral');
+        const category = categories[0];
+
         const author = String(item.author || meta.author || 'Paulo Furtado Lopes');
         const date = String(item.date || meta.date || '');
         const update = String(
@@ -342,6 +371,7 @@ function normalizeDoc(item) {
             slug,
             title,
             category,
+            categories,
             author,
             date,
             update,
@@ -359,7 +389,7 @@ function normalizeDoc(item) {
         doc.searchIndex = [
             doc.title,
             doc.section,
-            doc.category,
+            doc.categories.join(' '),
             doc.author,
             doc.date,
             doc.update,
@@ -444,7 +474,7 @@ function parseHash() {
             return { type: 'section', section: parts[0], category: 'todas', slug: null, query: '' };
         }
         if (parts.length >= 2) {
-            return { type: 'section', section: parts[0], category: parts[1], slug: null, query: '' };
+            return { type: 'section', section: parts[0], category: parts[1].toLowerCase(), slug: null, query: '' };
         }
     } catch (_) {}
     return { type: 'home', section: null, category: null, slug: null, query: '' };
@@ -520,7 +550,7 @@ function renderBreadcrumb() {
 
 function renderDocCard(doc) {
     const imgHtml = renderImageTag(doc, 'doc-card-img');
-    const metaParts = [humanizeCategory(doc.category)];
+    const metaParts = [formatCategoriesLabel(doc)];
     if (doc.date) metaParts.push(doc.date);
 
     return `
@@ -611,10 +641,11 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
     resetBrandHeader();
 
     const secDocs = state.docs.filter(d => d.section === sectionId);
-    const categories = [...new Set(secDocs.map(d => d.category))].sort(compareStr);
-    const filteredDocs = selectedCategory === 'todas'
+    const categories = [...new Set(secDocs.flatMap(d => d.categories))].sort(compareStr);
+    const activeCat = String(selectedCategory || 'todas').toLowerCase();
+    const filteredDocs = activeCat === 'todas'
         ? secDocs
-        : secDocs.filter(d => d.category === selectedCategory);
+        : secDocs.filter(d => d.categories.includes(activeCat));
 
     const introHtml = sec.description
         ? `<p style="font-size: 1rem; color: var(--muted-color); margin: 0 0 22px 0; line-height: 1.7; text-align: justify;">${escapeHtml(sec.description)}</p>`
@@ -627,13 +658,13 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
     const pillsHtml = `
         <div style="margin-bottom: 24px;">
             ${catIntroHtml}
-            <button type="button" class="cat-pill ${selectedCategory === 'todas' ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/todas'">
+            <button type="button" class="cat-pill ${activeCat === 'todas' ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/todas'">
                 Todas (${secDocs.length})
             </button>
             ${categories.map(cat => {
-                const count = secDocs.filter(d => d.category === cat).length;
+                const count = secDocs.filter(d => d.categories.includes(cat)).length;
                 return `
-                    <button type="button" class="cat-pill ${selectedCategory === cat ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/${encodeURIComponent(cat)}'">
+                    <button type="button" class="cat-pill ${activeCat === cat ? 'active' : ''}" onclick="location.hash='#/${escapeHtml(sectionId)}/${encodeURIComponent(cat)}'">
                         ${escapeHtml(humanizeCategory(cat))} (${count})
                     </button>
                 `;
@@ -716,7 +747,7 @@ function renderDocView(sectionId, slug) {
 
         <article style="background:var(--card-bg); border:1px solid var(--border-color); padding:28px;">
             <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-color); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:8px;">
-                ${escapeHtml(humanizeCategory(doc.section))} • ${escapeHtml(humanizeCategory(doc.category))}
+                ${escapeHtml(humanizeCategory(doc.section))} • ${escapeHtml(formatCategoriesLabel(doc))}
             </span>
             <h2 style="font-family:var(--font-sans); font-size:1.7rem; font-weight:600; color:var(--text-color); margin:0 0 14px 0; line-height:1.25;">
                 ${escapeHtml(doc.title)}
