@@ -1,6 +1,6 @@
 ---
 title: Cuscuz (Apoio)
-category: bases-e-guarnicoes
+category: guarnições
 author: Desconhecido
 date: 2017-03-18
 summary: Base de apoio para cuscuz reconstruída a partir de apontamento de caderno (100 g de cuscuz e 1 noz de manteiga).
