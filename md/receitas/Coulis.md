@@ -12,7 +12,7 @@ ingredients:
   - "200 | g  | Água"
 ---
 
-> **Nota de arquivo:** Apontamento manuscrito sem procedimento detalhado; a sequência abaixo é uma reconstituição técnica para uso na bancada[span_2](start_span)[span_2](end_span).
+> **Nota de arquivo:** Apontamento manuscrito sem procedimento detalhado; a sequência abaixo é uma reconstituição técnica para uso na bancada.
 
 ## Preparação (reconstituída)
 
