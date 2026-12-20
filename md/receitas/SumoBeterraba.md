@@ -1,6 +1,6 @@
 ---
 title: Sumo de Beterraba
-category: sumos-e-extracoes
+category: sumos, extracoes
 author: Desconhecido
 date: 2017-03-18
 summary: Extração de sumo de beterraba a partir de cascas em saco de vácuo a 100 °C, triturada e coada em Superbag.
