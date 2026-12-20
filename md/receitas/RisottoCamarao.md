@@ -1,6 +1,6 @@
 ---
 title: Risotto Camarão (Apoio)
-category: bases-e-guarnicoes
+category: arroz
 author: Desconhecido
 date: 2017-03-18
 summary: Base de apoio para risotto de camarão reconstruída a partir de apontamento de caderno (120 g de arroz e caldo de bochechas).
