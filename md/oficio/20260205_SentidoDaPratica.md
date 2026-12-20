@@ -4,7 +4,7 @@ category: meditação
 author: Paulo Furtado Lopes
 date: 2026-02-05
 update: 2026-12-19
-summary: Não preparo apenas alimentos quando cozinho. Sou transformado pela prática.
+summary: Não preparo apenas alimentos quando cozinho. Sou transformado pela própria prática.
 image:
 local: Funchal, Madeira
 ---
