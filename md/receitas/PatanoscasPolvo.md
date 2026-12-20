@@ -4,7 +4,7 @@ category: peixe
 author: Desconhecido
 date: 2017-03-18
 local: Porto
-summary: Massa/preparação de patamisca com farinha, polvo, leite, cerveja, ovo, sal, tempura, trisol e vinho do Porto, registada em caderno de oficina.
+summary: Massa/preparação de pataniscas de polvo com farinha, polvo, leite, cerveja, ovo, sal, tempura, miso e vinho do Porto, registada em caderno de oficina.
 source: caderno-oficina
 ingredients:
   - "140 | g   | Farinha"
@@ -14,7 +14,7 @@ ingredients:
   - "150 | g   | Ovo"
   - "1   | pit | Sal"
   - "65  | g   | Tempura"
-  - "40  | g   | Trisol"
+  - "40  | g   | miso"
   - "1   | c.s | Vinho do Porto"
 ---
 
