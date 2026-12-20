@@ -1,6 +1,6 @@
 ---
 title: Sopa
-category: sopas-e-caldos
+category: sopas
 author: Desconhecido
 date: 2017-03-18
 summary: Creme de legumes para produção reconstruído a partir de apontamento de caderno (cebola, alho-francês, cenoura, courgette e 4 L de água).
