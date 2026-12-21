@@ -1,4 +1,5 @@
-# Caldo de Sabores — Gastronomia (`gastronomia.paulolopes.org`)
+# Caldo de Sabores — Gastronomia 
+## (`gastronomia.paulolopes.org`)
 
 > *«Enquanto a mão corta, a mente destila.»*
 
@@ -26,11 +27,12 @@ Arquivo estático de investigação gastronómica, auto-etnografia de cozinha pr
 │   ├── receitas/            # Fichas técnicas em Markdown (metadados e ingredientes)
 │   ├── produtos/            # Terroir, sazonalidade, conservas e aproveitamento integral
 │   ├── locais/              # Territórios, rotas, casas, oficinas e paisagens
-│   └── sobre/               # Fundamentos, Cozinha Integral, Protocolo P.A.R.T.E. e autor
-├── app.js                   # Roteador por hash, filtros por categoria, pesquisa e renderização
+│   ├── fundamentos/         # Cânones (inclui princípios), métodos e Protocolo P.A.R.T.E.
+│   └── sobre.md             # Página institucional avulsa (site e autor), ligada no rodapé
+├── app.js                   # Roteador por hash, filtros, página #/sobre, pesquisa e renderização
 ├── CNAME                    # Domínio personalizado (gastronomia.paulolopes.org)
 ├── favicon.ico              # Ícone do site
 ├── generate_manifest.ss     # Gerador do índice JSON em Chez Scheme (R6RS)
-├── index.html               # Estrutura principal (grelha de conteúdo + barra lateral)
+├── index.html               # Estrutura principal (grelha de conteúdo, barra lateral e rodapé)
 ├── style.css                # Variáveis, grelha responsiva (desktop, horizontal e vertical) e estilos
 └── README.md
