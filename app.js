@@ -15,7 +15,7 @@ const SECTIONS = [
         objectPosition: '50% 45%',
         subtitle: 'Notas do artífice',
         description: 'Nesta secção, apresento o registo etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.', 
-        categoriesIntro: 'Registos de observação da prática diária.',
+        categoriesIntro: 'Registos de observação da prática diária:',
         cta: 'Notas do artífice'
     },
     {
@@ -36,7 +36,7 @@ const SECTIONS = [
         image: 'img/sections/produtos.jpg',
         objectPosition: '50% 50%',
         subtitle: 'Matéria & Origem • Sazonalidade & Aproveitamento',
-        description: 'O terroir, a cultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
+        description: 'Nesta secção pretende-se explorar os próprios produtos e tudo aquilo que os envolve: o terroir, a cultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
         categoriesIntro: 'Matérias-primas na despensa, agrupadas por origem e tratamento:',
         cta: 'Matéria-Prima'
     },
