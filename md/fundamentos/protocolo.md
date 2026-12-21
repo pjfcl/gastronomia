@@ -1,6 +1,6 @@
 ---
 title: "Protocolo P.A.R.T.E.: método de atenção, organização e entrega" 
-category: metodo-e-protocolo
+category: metodo, protocolo
 author: Paulo Furtado Lopes
 date: 2026-12-17
 summary: Sequência operacional em cinco etapas (Parar, Arrumar, Ritual, Testar, Entregar) aplicada tanto à bancada de cozinha como à escrita e organização do arquivo digital.
