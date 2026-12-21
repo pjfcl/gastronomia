@@ -36,7 +36,7 @@ const SECTIONS = [
         image: 'img/sections/produtos.jpg',
         objectPosition: '50% 50%',
         subtitle: 'Matéria & Origem • Sazonalidade & Aproveitamento',
-        description: 'Nesta secção pretende-se explorar os próprios produtos e tudo aquilo que os envolve: o terroir, a cultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
+        description: 'Nesta rúbrica pretende-se explorar os próprios produtos e tudo aquilo que os envolve: o terroir, a cultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
         categoriesIntro: 'Matérias-primas na despensa, agrupadas por origem e tratamento:',
         cta: 'Matéria-Prima'
     },
