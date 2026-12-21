@@ -14,8 +14,8 @@ const SECTIONS = [
         image: 'img/sections/oficio.jpg',
         objectPosition: '50% 45%',
         subtitle: 'Notas do artífice',
-        description: 'Registos organizados por natureza de observação e prática diária.',
-        categoriesIntro: 'Nesta secção, apresento o registo auto-etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.',
+        description: 'Registos de observação da prática diária.',
+        categoriesIntro: 'Nesta secção, apresento o registo etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.',
         cta: 'Notas do artífice'
     },
     {
@@ -24,9 +24,9 @@ const SECTIONS = [
         title: 'Receitas',
         image: 'img/sections/receitas.jpg',
         objectPosition: '50% 30%',
-        subtitle: 'Arquivo Técnico • Rigor Métrico & Memória',
+        subtitle: 'Arquivo Técnico • Rigor & Memória',
         description: 'Este espaço constitui também um arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através de várias receitas.',
-        categoriesIntro: 'Fichas técnicas estruturadas em Markdown com suporte a ingredientes formatados para futura interoperabilidade Meal-Master.',
+        categoriesIntro: 'Fichas técnicas estruturadas por ingredientes e indicações de preparação.',
         cta: 'Arquivo Técnico'
     },
     {
@@ -36,8 +36,8 @@ const SECTIONS = [
         image: 'img/sections/produtos.jpg',
         objectPosition: '50% 50%',
         subtitle: 'Matéria & Origem • Sazonalidade & Aproveitamento',
-        description: 'O terroir, a permacultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
-        categoriesIntro: 'Matérias-primas e despensa técnica agrupadas por origem e tratamento:',
+        description: 'O terroir, a cultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
+        categoriesIntro: 'Matérias-primas na despensa, agrupadas por origem e tratamento:',
         cta: 'Matéria-Prima'
     },
     {
@@ -58,8 +58,8 @@ const SECTIONS = [
         image: 'img/sections/fundamentos.jpg',
         fallbackImage: 'img/sections/sobre.jpg',
         objectPosition: '50% 58%',
-        subtitle: 'Cânones & Método • Culinária Integral & P.A.R.T.E.',
-        description: 'Textos doutrinários, cânones, enquadramento de cozinha integral e protocolos operativos do laboratório.',
+        subtitle: 'Cânones & Princípios • Métodos & Protocolos',
+        description: 'Textos doutrinários, cânones, enquadramento de cozinha, métodos e protocolos operativos do laboratório.',
         categoriesIntro: 'Textos de enquadramento doutrinário e método:',
         cta: 'Fundamentos'
     }
