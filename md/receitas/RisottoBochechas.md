@@ -3,7 +3,7 @@ title: Risotto Bochechas (Apoio)
 category: arroz
 author: Desconhecido
 date: 2017-03-18
-summary: Base de apoio para risotto de bochechas reconstruída a partir de apontamento de caderno (150 g de arroz, 50 g de bochechas e caldo).
+summary: "Base de apoio para risotto de bochechas reconstruída a partir de apontamento de caderno (150 g de arroz, 50 g de bochechas e caldo)." 
 image:
 local: Porto, Portugal
 ingredients:
