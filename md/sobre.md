@@ -3,7 +3,7 @@ title: "Sobre este espaço: Caldo de Sabores e o arquivo em Markdown"
 category: sobre-a-pagina
 author: Paulo Furtado Lopes
 date: 2026-12-17
-summary: Explicação do funcionamento e do propósito deste ramo de Gastronomia no ecossistema estático, organizado por pastas, categorias, cartões e fichas em Markdown.
+summary: Explicação do funcionamento e do propósito deste espaço dedicado à Gastronomia. Nota biográfica e do posicionamento no cruzamento entre o ofício de cozinha, a investigação cultural e a prática artística.
 image:
 ---
 
