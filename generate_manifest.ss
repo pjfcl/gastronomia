@@ -177,6 +177,8 @@
     ("meditação" . "meditações")
     ("meditacoes" . "meditações")
     ("meditações" . "meditações")
+    ("nota" . "notas-de-campo")
+    ("notas" . "notas-de-campo")
     ("nota-de-campo" . "notas-de-campo")
     ("notas-de-campo" . "notas-de-campo")
     ("tecnica" . "técnicas")
