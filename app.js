@@ -113,8 +113,8 @@ const CATEGORY_CANONICAL_MAP = {
     'meditação': 'meditações',
     'meditacoes': 'meditações',
     'meditações': 'meditações',
-    'notas': 'notas-de-campo'
-    'nota': 'notas-de-campo'
+    'notas': 'notas-de-campo',
+    'nota': 'notas-de-campo',
     'nota-de-campo': 'notas-de-campo',
     'notas-de-campo': 'notas-de-campo',
     'tecnica': 'técnicas',
