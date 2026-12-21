@@ -25,8 +25,9 @@ No momento da saída, a mesma máquina revela a sua surdez. O diferimento de esc
 ### Leituras para desenvolvimento
 1. **Bourdieu, P. (1998).** *Contrafogos: Tácticas para combater a ofensiva neoliberal*. Celta Editora.
 2. **Braverman, H. (1981).** *Trabalho e capital monopolista*. Zahar Editores.
-3. **Harvey, D. (1992).** *Condição Pós-Moderna*. Edições Loyola.
-4. **Honneth, A. (2011).** *Luta pelo reconhecimento*. Edições 70.
-5. **Fisher, M (2021).** *Fantasmas da minha vida*. VS Editor.
+3. **Fisher, M (2021).** *Fantasmas da minha vida*. VS Editor.
+4. **Harvey, D. (1992).** *Condição Pós-Moderna*. Edições Loyola.
+5. **Honneth, A. (2011).** *Luta pelo reconhecimento*. Edições 70.
+
 
 
