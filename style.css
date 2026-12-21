@@ -85,41 +85,24 @@ html, body {
     margin: 0;
 }
 
-/* Layout Grid — barra lateral sempre à direita dos cartões */
+/* Layout Grid — empilhado em vertical; barra à direita em horizontal e desktop */
 .layout-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: 1fr;
     gap: 28px;
     align-items: start;
 }
 
-@media (max-width: 900px) {
+@media (min-width: 901px) {
     .layout-grid {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-        gap: 14px;
+        grid-template-columns: minmax(0, 1fr) 300px;
     }
+}
 
-    .sidebar-box {
-        padding: 12px;
-        margin-bottom: 12px;
-    }
-
-    .sidebar-box h3 {
-        font-size: 0.74rem;
-        letter-spacing: 0.06em;
-    }
-
-    .sidebar-nav-btn {
-        font-size: 0.8rem;
-        padding: 7px 2px;
-    }
-
-    .search-form {
-        flex-direction: column;
-    }
-
-    .search-btn {
-        padding: 6px 10px;
+@media (orientation: landscape) and (max-width: 900px) and (min-width: 560px) {
+    .layout-grid {
+        grid-template-columns: minmax(0, 1fr) 250px;
+        gap: 20px;
     }
 }
 
@@ -387,27 +370,16 @@ html, body {
     background-color: var(--card-bg);
     border: 1px solid var(--border-color);
     margin-bottom: 26px;
-    display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 }
 
 .footer-box-right {
     border-left: 1px solid var(--border-color);
 }
 
-@media (max-width: 600px) {
-    .footer-boxes-container {
-        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-    }
-
-    .footer-boxes-container > div {
-        padding: 14px !important;
-    }
-
-    .btn-donativos {
-        padding: 9px 10px;
-        font-size: 0.66rem;
-        letter-spacing: 0.05em;
+@media (max-width: 600px) and (orientation: portrait) {
+    .footer-box-right {
+        border-left: none;
+        border-top: 1px solid var(--border-color);
     }
 }
 
