@@ -8,7 +8,7 @@ category: "Notas de Campo"
 tags: [trabalho-sazonal, hierarquia, alojamento, reconhecimento, bourdieu, honneth]
 status: publicado
 nota_editorial: "Síntese anonimizada a partir de dois registos de campo de uma época sazonal."
-summary: Reflexão sobre hierarquias e promoção
+summary: Reflexão sobre hierarquias e promoções
 image:
 ---
 
