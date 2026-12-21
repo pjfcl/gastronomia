@@ -1,9 +1,9 @@
 /**
  * Caldo de Sabores — app.js
  * Motor estático para navegação a 2 níveis (Secção -> Categoria -> Documentos),
- * leitura a partir de manifest.json (com fallback para .md), suporte transparente
- * a metadados em EN/PT, canonização singular -> plural, múltiplas categorias
- * e pesquisa global.
+ * página institucional avulsa (#/sobre -> md/sobre.md), leitura a partir de
+ * manifest.json (com fallback para .md), suporte transparente a metadados em EN/PT,
+ * canonização singular -> plural, múltiplas categorias e pesquisa global.
  */
 
 const SECTIONS = [
@@ -52,14 +52,15 @@ const SECTIONS = [
         cta: 'Território'
     },
     {
-        id: 'sobre',
+        id: 'fundamentos',
         number: '05',
-        title: 'Sobre',
-        image: 'img/sections/sobre.jpg',
+        title: 'Fundamentos',
+        image: 'img/sections/fundamentos.jpg',
+        fallbackImage: 'img/sections/sobre.jpg',
         objectPosition: '50% 58%',
-        subtitle: 'Fundamentos & Método • Culinária Integral & P.A.R.T.E.',
-        description: 'O manifesto deste espaço, nota biográfica do autor, princípios de Cozinha Integral e o Protocolo P.A.R.T.E.',
-        categoriesIntro: 'Textos de enquadramento, princípios e método:',
+        subtitle: 'Cânones & Método • Culinária Integral & P.A.R.T.E.',
+        description: 'Textos doutrinários, cânones, enquadramento de cozinha integral e protocolos operativos do laboratório.',
+        categoriesIntro: 'Textos de enquadramento doutrinário e método:',
         cta: 'Fundamentos'
     }
 ];
@@ -89,7 +90,7 @@ const CATEGORY_CANONICAL_MAP = {
     'guarnições': 'guarnições',
     'massa': 'massas',
     'massas': 'massas',
-    'pão' : 'pão',
+    'pão': 'pão',
     'peixe': 'peixes',
     'peixes': 'peixes',
     'carne': 'carnes',
@@ -123,12 +124,12 @@ const CATEGORY_CANONICAL_MAP = {
     'cânone': 'cânones',
     'canones': 'cânones',
     'cânones': 'cânones',
-    'principio': 'princípios',
-    'princípio': 'princípios',
-    'principios': 'princípios',
-    'princípios': 'princípios',
-    'manifesto': 'manifestos',
-    'manifestos': 'manifestos',
+    'principio': 'cânones',
+    'princípio': 'cânones',
+    'principios': 'cânones',
+    'princípios': 'cânones',
+    'manifesto': 'cânones',
+    'manifestos': 'cânones',
     'autor': 'autor'
 };
 
@@ -139,12 +140,9 @@ const CATEGORY_LABELS = {
     'técnicas': 'Técnicas',
     'canones': 'Cânones',
     'cânones': 'Cânones',
-    'principios': 'Princípios',
-    'princípios': 'Princípios',
     'metodo-e-protocolo': 'Método e Protocolo',
     'sobre-a-pagina': 'Sobre a Página',
     'autor': 'Autor',
-    'manifestos': 'Manifestos',
     'meditacoes': 'Meditações',
     'meditações': 'Meditações',
     'notas-de-campo': 'Notas de Campo',
@@ -168,7 +166,6 @@ const CATEGORY_LABELS = {
     'extracoes': 'Extrações',
     'arroz': 'Arroz',
     'geral': 'Geral'
-    
 };
 
 const INVARIABLE_CATEGORIES = new Set(['geral', 'arroz', 'autor']);
@@ -176,6 +173,8 @@ const INVARIABLE_CATEGORIES = new Set(['geral', 'arroz', 'autor']);
 const state = {
     docs: [],
     loaded: false,
+    aboutDoc: null,
+    aboutLoading: false,
     route: { type: 'home', section: null, category: null, slug: null, query: '' },
     lastRouteKey: ''
 };
@@ -272,7 +271,7 @@ function formatCategoriesLabel(doc) {
 function parseSectionAndSlug(path = '') {
     const clean = String(path).replace(/^\.?\//, '');
     const parts = clean.split('/');
-    const section = parts.length >= 2 ? parts[1] : 'geral';
+    const section = parts.length >= 3 ? parts[1] : 'geral';
     const fileName = parts[parts.length - 1] || '';
     const slug = fileName.replace(/\.md$/i, '');
     return { section, slug };
@@ -298,6 +297,9 @@ function getImageCandidates(rawImg = '', section = '', category = '') {
     }
     if (sec) {
         candidates.push(`img/${sec}/${clean}`);
+    }
+    if (sec === 'fundamentos') {
+        candidates.push(`img/sobre/${clean}`);
     }
     candidates.push(`img/sections/${clean}`);
     candidates.push(`img/${clean}`);
@@ -442,10 +444,16 @@ function renderMarkdown(md = '') {
     }
 }
 
+function isStandaloneAboutPath(path = '') {
+    return String(path).replace(/^\.?\//, '').toLowerCase() === 'md/sobre.md';
+}
+
 function normalizeDoc(item) {
     try {
         if (!item || typeof item !== 'object') return null;
         const path = String(item.path || '');
+        if (isStandaloneAboutPath(path)) return null;
+
         const parsedPath = parseSectionAndSlug(path);
         const section = pickMetaValue([item], ['section', 'seccao', 'secção'], parsedPath.section || 'geral');
         const slug = String(item.slug || parsedPath.slug || 'doc');
@@ -543,7 +551,8 @@ async function loadAllDocs() {
             }
 
             if (list.length > 0 && typeof list[0] === 'string') {
-                const fetched = await Promise.all(list.map(async (path) => {
+                const filteredPaths = list.filter(p => !isStandaloneAboutPath(p));
+                const fetched = await Promise.all(filteredPaths.map(async (path) => {
                     try {
                         const r = await fetch(path);
                         if (!r.ok) return null;
@@ -571,11 +580,47 @@ async function loadAllDocs() {
     state.loaded = true;
 }
 
+async function loadAboutDoc() {
+    if (state.aboutDoc || state.aboutLoading) return state.aboutDoc;
+    state.aboutLoading = true;
+    try {
+        const res = await fetch('md/sobre.md', { cache: 'no-store' });
+        if (!res.ok) {
+            state.aboutDoc = null;
+            return null;
+        }
+        const raw = await res.text();
+        if (!raw.trim()) {
+            state.aboutDoc = null;
+            return null;
+        }
+        const { meta, body } = parseFrontmatter(raw);
+        state.aboutDoc = {
+            title: pickMetaValue([meta], ['title', 'titulo', 'título'], 'Sobre o Caldo de Sabores'),
+            author: pickMetaValue([meta], ['author', 'autor'], 'Paulo Furtado Lopes'),
+            date: pickMetaValue([meta], ['date', 'data'], ''),
+            update: pickMetaValue([meta], ['update', 'updated', 'revisao', 'revisão'], ''),
+            summary: pickMetaValue([meta], ['summary', 'resumo', 'description'], ''),
+            body: String(body || '')
+        };
+        return state.aboutDoc;
+    } catch (_) {
+        state.aboutDoc = null;
+        return null;
+    } finally {
+        state.aboutLoading = false;
+    }
+}
+
 function parseHash() {
     try {
         const hash = window.location.hash || '#/';
         const clean = hash.replace(/^#\/?/, '');
         if (!clean) return { type: 'home', section: null, category: null, slug: null, query: '' };
+
+        if (clean === 'sobre' || clean.startsWith('sobre/')) {
+            return { type: 'about', section: null, category: null, slug: null, query: '' };
+        }
 
         if (clean.startsWith('pesquisa')) {
             const qPart = clean.split('?')[1] || '';
@@ -645,7 +690,9 @@ function renderBreadcrumb() {
             links.push(`<span>Gastronomia</span>`);
         } else {
             links.push(`<a href="#/" style="color: var(--accent-color); text-decoration: none;">Gastronomia</a>`);
-            if (state.route.type === 'search') {
+            if (state.route.type === 'about') {
+                links.push(`<span>Sobre</span>`);
+            } else if (state.route.type === 'search') {
                 links.push(`<span>Pesquisa</span>`);
             } else if (state.route.section) {
                 const sec = SECTIONS.find(s => s.id === state.route.section);
@@ -704,10 +751,13 @@ function renderHome() {
     const cardsHtml = SECTIONS.map(sec => {
         const count = state.docs.filter(d => d.section === sec.id).length;
         const pos = escapeHtml(sec.objectPosition || '50% 50%');
+        const fallbackAttr = sec.fallbackImage
+            ? `data-fallback="${escapeHtml(sec.fallbackImage)}" onerror="if(this.dataset.fallback && this.src.indexOf(this.dataset.fallback)===-1){this.src=this.dataset.fallback;}else{this.parentElement.style.display='none';}"`
+            : `onerror="this.parentElement.style.display='none'"`;
         const mediaHtml = sec.image
             ? `
                 <div class="section-card-media">
-                    <img src="${escapeHtml(sec.image)}" alt="" class="section-card-img" style="object-position: ${pos};" loading="lazy" onerror="this.parentElement.style.display='none'">
+                    <img src="${escapeHtml(sec.image)}" alt="" class="section-card-img" style="object-position: ${pos};" loading="lazy" ${fallbackAttr}>
                 </div>
               `
             : '';
@@ -809,6 +859,50 @@ function renderSectionView(sectionId, selectedCategory = 'todas') {
         ${introHtml}
         ${pillsHtml}
         ${gridHtml}
+    `;
+}
+
+function renderAboutView() {
+    resetBrandHeader();
+    const doc = state.aboutDoc;
+
+    if (state.aboutLoading && !doc) {
+        return `<p class="font-mono" style="font-size:0.85rem; color:var(--muted-color);">A carregar informação institucional...</p>`;
+    }
+
+    if (!doc) {
+        return `
+            <div style="margin-bottom: 18px;">
+                <a href="#/" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">&larr; Voltar ao início</a>
+            </div>
+            <p style="color:var(--muted-color);">Documento <code>md/sobre.md</code> não encontrado ou vazio.</p>
+        `;
+    }
+
+    const metaItems = [`<span><strong>Autor:</strong> ${escapeHtml(doc.author)}</span>`];
+    if (doc.date) metaItems.push(`<span><strong>Data:</strong> ${escapeHtml(doc.date)}</span>`);
+    if (doc.update) metaItems.push(`<span><strong>Revisão:</strong> ${escapeHtml(doc.update)}</span>`);
+
+    return `
+        <div style="margin-bottom: 18px;">
+            <a href="#/" style="font-family:var(--font-mono); font-size:0.8rem; color:var(--accent-color); text-decoration:none;">&larr; Voltar ao início</a>
+        </div>
+
+        <article style="background:var(--card-bg); border:1px solid var(--border-color); padding:28px;">
+            <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-color); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:8px;">
+                Nota Institucional • md/sobre.md
+            </span>
+            <h2 style="font-family:var(--font-sans); font-size:1.7rem; font-weight:600; color:var(--text-color); margin:0 0 14px 0; line-height:1.25;">
+                ${escapeHtml(doc.title)}
+            </h2>
+            <div class="doc-meta-bar" style="font-family:var(--font-mono); font-size:0.78rem; color:var(--muted-color); display:flex; flex-wrap:wrap; gap:8px 18px; padding-bottom:14px; margin-bottom:18px; border-bottom:1px solid var(--border-color);">
+                ${metaItems.join('')}
+            </div>
+            ${doc.summary ? `<p style="font-size:1.05rem; font-style:italic; color:var(--muted-color); margin-top:0; margin-bottom:20px;">${escapeHtml(doc.summary)}</p>` : ''}
+            <div class="md-body">
+                ${renderMarkdown(doc.body)}
+            </div>
+        </article>
     `;
 }
 
@@ -918,7 +1012,7 @@ function scrollToTopOnRouteChange() {
     } catch (_) {}
 }
 
-function render() {
+async function render() {
     if (!state.loaded) return;
     state.route = parseHash();
 
@@ -950,6 +1044,12 @@ function render() {
 
         if (state.route.type === 'home') {
             view.innerHTML = renderHome();
+        } else if (state.route.type === 'about') {
+            if (!state.aboutDoc) {
+                view.innerHTML = renderAboutView();
+                await loadAboutDoc();
+            }
+            view.innerHTML = renderAboutView();
         } else if (state.route.type === 'section') {
             view.innerHTML = renderSectionView(state.route.section, state.route.category);
         } else if (state.route.type === 'doc') {
@@ -991,7 +1091,7 @@ async function initApp() {
         window.addEventListener('hashchange', render);
 
         await loadAllDocs();
-        render();
+        await render();
     } catch (err) {
         const view = document.getElementById('app-view');
         if (view) {
