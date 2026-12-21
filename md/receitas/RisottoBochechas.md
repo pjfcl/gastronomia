@@ -9,7 +9,7 @@ local: Porto, Portugal
 ingredients:
   - 150 | g | Arroz para risotto
   - 50 | g | Bochechas (desfiadas ou picadas)
-  - | | Caldo de bochechas (volume por confirmar no original)
+  - 0,5 | L | Caldo de bochechas (volume por confirmar no original)
 ---
 
 > **Nota de arquivo:** O manuscrito original (encabeçado por «Apoio») não continha preparação nem o volume exato do caldo de bochechas; o procedimento abaixo é uma reconstituição técnica para uso na bancada.
