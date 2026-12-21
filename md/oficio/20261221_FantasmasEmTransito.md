@@ -10,7 +10,7 @@ tags: [trabalho-sazonal, precariedade, burocracia, reconhecimento, memoria-tecni
 status: publicado
 nota_editorial: "Ensaio curto anonimizado a partir do cruzamento de quatro registos de campo recolhidos num contexto sazonal."
 summary: a espectralidade do trabalho sazonal
-image:FantasmasSazonais.jpg
+image: FantasmasSazonais.jpg
 ---
 
 Na hotelaria sazonal, o desgaste não se mede apenas pelas horas acumuladas na praça: mede-se pela produção de presenças provisórias. Ao cruzar quatro registos de campo — uma despedida de madrugada nos bastidores, a chegada de mão-de-obra temporária rotulada como qualificada, a recusa em fixar datas de saída e o impasse no acerto final de contas — emerge uma figura recorrente: a do trabalhador reduzido a vaga logística, cuja biografia fica suspensa entre a exaustão, a desilusão e o transtorno.
