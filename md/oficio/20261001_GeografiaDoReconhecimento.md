@@ -1,7 +1,7 @@
 ---
 title: "A geografia do reconhecimento"
-date: 2026-10-01
-update: 2026-12-21
+date: 2026-12-21
+update: 
 local: 
 section: oficio
 category: "Notas de Campo"
