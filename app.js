@@ -265,6 +265,14 @@ function humanizeCategory(slug = '') {
         .join(' ');
 }
 
+function humanizeSection(sectionId = '') {
+    const raw = String(sectionId || '').trim().toLowerCase();
+    const id = raw === 'oficios' ? 'oficio' : raw;
+    const sec = SECTIONS.find(s => s.id === id);
+    if (sec) return sec.title;
+    return humanizeCategory(id);
+}
+
 function formatCategoriesLabel(doc) {
     const list = Array.isArray(doc.categories) && doc.categories.length ? doc.categories : [doc.category || 'geral'];
     return [...new Set(list.map(humanizeCategory))].join(', ');
@@ -697,8 +705,7 @@ function renderBreadcrumb() {
             } else if (state.route.type === 'search') {
                 links.push(`<span>Pesquisa</span>`);
             } else if (state.route.section) {
-                const sec = SECTIONS.find(s => s.id === state.route.section);
-                const secLabel = sec ? sec.title : humanizeCategory(state.route.section);
+                const secLabel = humanizeSection(state.route.section);
                 if (state.route.type === 'doc') {
                     const doc = state.docs.find(d => d.section === state.route.section && d.slug === state.route.slug);
                     links.push(`<a href="#/${state.route.section}" style="color: var(--accent-color); text-decoration: none;">${escapeHtml(secLabel)}</a>`);
@@ -809,7 +816,7 @@ function renderHome() {
 }
 
 function renderSectionView(sectionId, selectedCategory = 'todas') {
-    const sec = SECTIONS.find(s => s.id === sectionId) || { title: humanizeCategory(sectionId), subtitle: 'Arquivo em Markdown' };
+    const sec = SECTIONS.find(s => s.id === sectionId) || { title: humanizeSection(sectionId), subtitle: 'Arquivo em Markdown' };
     resetBrandHeader();
 
     const secDocs = state.docs.filter(d => d.section === sectionId);
@@ -963,7 +970,7 @@ function renderDocView(sectionId, slug) {
 
         <article style="background:var(--card-bg); border:1px solid var(--border-color); padding:28px;">
             <span style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-color); text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:8px;">
-                ${escapeHtml(humanizeCategory(doc.section))} • ${escapeHtml(formatCategoriesLabel(doc))}
+                ${escapeHtml(humanizeSection(doc.section))} • ${escapeHtml(formatCategoriesLabel(doc))}
             </span>
             <h2 style="font-family:var(--font-sans); font-size:1.7rem; font-weight:600; color:var(--text-color); margin:0 0 14px 0; line-height:1.25;">
                 ${escapeHtml(doc.title)}
