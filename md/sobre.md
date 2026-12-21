@@ -1,5 +1,5 @@
 ---
-title: "Sobre este espaço (Caldo de Sabores) e o seu autor" 
+title: "Sobre este espaço e o seu autor" 
 category: sobre
 author: Paulo Furtado Lopes
 date: 2026-12-17
