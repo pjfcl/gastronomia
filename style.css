@@ -416,7 +416,7 @@ html, body {
     text-underline-offset: 3px;
 }
 
-/* Barra discreta de metadados institucionais (Sobre, Info técnica, Termos) */
+/* Barra discreta de metadados institucionais (sobre, info técnica, termos) */
 .footer-meta-bar {
     display: flex;
     justify-content: flex-start;
@@ -430,9 +430,9 @@ html, body {
 
 .footer-meta-link {
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    text-transform: lowercase;
     color: var(--text-color);
     text-decoration: none;
 }
