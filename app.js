@@ -14,8 +14,8 @@ const SECTIONS = [
         image: 'img/sections/oficio.jpg',
         objectPosition: '50% 45%',
         subtitle: 'Notas do artífice',
-        description: 'Registos de observação da prática diária.',
-        categoriesIntro: 'Nesta secção, apresento o registo etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.',
+        description: 'Nesta secção, apresento o registo etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.', 
+        categoriesIntro: 'Registos de observação da prática diária.',
         cta: 'Notas do artífice'
     },
     {
