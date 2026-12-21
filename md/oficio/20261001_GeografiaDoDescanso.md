@@ -2,6 +2,7 @@
 title: "A geografia do descanso"
 date: 2026-10-01
 update: 2026-12-21
+local: 
 section: oficio
 category: "Notas de Campo"
 tags: [trabalho-sazonal, hierarquia, alojamento, reconhecimento, bourdieu, honneth]
