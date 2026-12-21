@@ -14,7 +14,7 @@ const SECTIONS = [
         image: 'img/sections/oficio.jpg',
         objectPosition: '50% 45%',
         subtitle: 'Notas do artífice',
-        description: 'Esta secção, apresenta um registo auto-etnográfico do quotidiano em cozinha profissional. Documento a minha disciplina culinária – aquilo que penso, aquilo que digo, aquilo que faço – espelhando uma forma de encarar o mundo.', 
+        description: 'Esta secção apresenta um registo auto-etnográfico do quotidiano em cozinha profissional, documentando a minha disciplina culinária.', 
         categoriesIntro: 'Registos de observação da prática diária:',
         cta: 'Notas do artífice'
     },
@@ -25,7 +25,7 @@ const SECTIONS = [
         image: 'img/sections/receitas.jpg',
         objectPosition: '50% 30%',
         subtitle: 'Arquivo Técnico • Rigor & Memória',
-        description: 'Este espaço constitui também um arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através de várias receitas.',
+        description: 'Arquivo de memórias culinárias, onde a prática da cozinha se regista e preserva através de várias receitas.',
         categoriesIntro: 'Fichas técnicas estruturadas por ingredientes e indicações de preparação.',
         cta: 'Arquivo Técnico'
     },
@@ -36,7 +36,7 @@ const SECTIONS = [
         image: 'img/sections/produtos.jpg',
         objectPosition: '50% 50%',
         subtitle: 'Matéria & Origem • Sazonalidade & Aproveitamento',
-        description: 'Nesta rúbrica pretende-se explorar os próprios produtos e tudo aquilo que os envolve: o terroir, a cultura, a soberania alimentar e a ética do aproveitamento integral na bancada.',
+        description: 'Neste eixo pretende-se explorar os próprios produtos e tudo aquilo que os envolve: o terroir, a cultura, a soberania alimentar ou a ética do aproveitamento integral.',
         categoriesIntro: 'Matérias-primas na despensa, agrupadas por origem e tratamento:',
         cta: 'Matéria-Prima'
     },
@@ -47,7 +47,7 @@ const SECTIONS = [
         image: 'img/sections/locais.jpg',
         objectPosition: '50% 62%',
         subtitle: 'Topografias & Território • Geografias de Trabalho',
-        description: 'Onde se assinalam os espaços em que cozinhamos e consumimos: as geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
+        description: 'Onde se assinalam os espaços em que cozinhamos e consumimos: paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
         categoriesIntro: 'Territórios e espaços de passagem reunidos por tipologia:',
         cta: 'Território'
     },
