@@ -47,7 +47,7 @@ const SECTIONS = [
         image: 'img/sections/locais.jpg',
         objectPosition: '50% 62%',
         subtitle: 'Topografias & Território • Geografias de Trabalho',
-        description: 'Geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
+        description: 'Onde se assinala os espaços em que trabalhamos e consumimos: as geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
         categoriesIntro: 'Territórios e espaços de passagem reunidos por tipologia:',
         cta: 'Território'
     },
