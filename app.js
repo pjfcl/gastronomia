@@ -14,7 +14,7 @@ const SECTIONS = [
         image: 'img/sections/oficio.jpg',
         objectPosition: '50% 45%',
         subtitle: 'Notas do artífice',
-        description: 'Nesta secção, apresento o registo etnográfico do meu quotidiano na cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.', 
+        description: 'Esta secção, apresenta um registo auto-etnográfico do quotidiano em cozinha profissional. Documento a disciplina deste artífice – aquilo que penso, aquilo que digo, aquilo que faço – espelhando a minha forma de encarar o mundo.', 
         categoriesIntro: 'Registos de observação da prática diária:',
         cta: 'Notas do artífice'
     },
@@ -47,7 +47,7 @@ const SECTIONS = [
         image: 'img/sections/locais.jpg',
         objectPosition: '50% 62%',
         subtitle: 'Topografias & Território • Geografias de Trabalho',
-        description: 'Onde se assinala os espaços em que cozinhamos e consumimos: as geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
+        description: 'Onde se assinalam os espaços em que cozinhamos e consumimos: as geografias de trabalho, paisagens costeiras, serranas e urbanas como enquadramento cultural e gastronómico.',
         categoriesIntro: 'Territórios e espaços de passagem reunidos por tipologia:',
         cta: 'Território'
     },
@@ -59,7 +59,7 @@ const SECTIONS = [
         fallbackImage: 'img/sections/sobre.jpg',
         objectPosition: '50% 58%',
         subtitle: 'Cânones & Princípios • Métodos & Protocolos',
-        description: 'Aproximações teóricas em forma de textos doutrinários, como sejam cânones, métodos e protocolos operativos do laboratório.',
+        description: 'Aproximações teóricas em forma de textos doutrinários: cânones, métodos e protocolos operativos do laboratório.',
         categoriesIntro: 'Textos de enquadramento doutrinário e método:',
         cta: 'Fundamentos'
     }
