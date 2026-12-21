@@ -1,6 +1,6 @@
 ---
 title: "Cozinha Integral: aproveitamento, rigor e respeito pela matéria" 
-category: principios
+category: cânones
 author: Paulo Furtado Lopes
 date: 2026-12-17
 summary: Princípio orientador que trata o alimento sem desperdício, articulando o aproveitamento total de aparas, ossos e vegetais com a clareza técnica na bancada.
