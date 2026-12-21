@@ -3,7 +3,7 @@ title: "Sobre este espaço e o seu autor"
 category: sobre
 author: Paulo Furtado Lopes
 date: 2026-12-17
-summary: Explicação do funcionamento e do propósito deste espaço dedicado à Gastronomia. Nota biográfica e do posicionamento no cruzamento entre o ofício de cozinha, a investigação cultural e a prática artística.
+summary: Explicação do funcionamento e do propósito deste espaço. Nota biográfica e posicionamento entre o ofício de cozinha, a investigação cultural e a prática artística.
 image:
 ---
 
