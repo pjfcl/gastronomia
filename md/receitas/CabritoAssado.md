@@ -1,11 +1,11 @@
 ---
-title: Cabrito assado (Pingo Doce)
+title: Cabrito assado
 category: carnes
 author: anónimo
 date: 2026-12-22
 local: Portugal
 summary: Cabrito assado no forno com marinada de vinho branco, massa de pimentão, louro, alecrim e limão, acompanhado de batata e cebola.
-source: pingo-doce
+source: pingo doce
 ingredients:
   - "1,2 | kg     | Cabrito"
   - "5   | unid   | Alho"
