@@ -5,7 +5,7 @@ author: anónimo
 date: 2026-12-22
 local: Portugal
 summary: Cabrito assado com marinada de vinho branco, massa de pimentão, alho e salsa, regado com caldo de carne e banha, servido com grelos.
-source: sabor-intenso
+source: sabor intenso
 ingredients:
   - "1,5  | kg     | Cabrito"
   - "1    | c.sopa | Massa de pimentão (bem cheia)"
