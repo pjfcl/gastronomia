@@ -1,6 +1,6 @@
 ---
 title: Gaiado de Escabeche
-category: Peixes e Conservas Regionais
+category: Peixes, Conservas
 author: Tradição popular da Madeira
 date: 2026-12-25
 local: Madeira, Portugal
