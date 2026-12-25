@@ -1,5 +1,5 @@
 ---
-title: Malassadas de Batata-Doce da Madeira
+title: Malassadas de Batata-Doce (Madeira)
 category: Doçaria Regional
 author: Tradição popular da Madeira
 date: 2026-12-25
