@@ -32,9 +32,9 @@ ingredients:
 
 As malassadas inscrevem-se no calendário ritual do Entrudo madeirense, contrastando com os bolos e massas festivas do Natal/Festa, como recorda a quadra popular 
 
-> *“Cada coisa no seu tempo, / 
-  No seu tempo lembra tudo, / 
-  Bolos doces pela Festa, / 
+> *“Cada coisa no seu tempo, 
+  No seu tempo lembra tudo, 
+  Bolos doces pela Festa, 
   Malassadas no Entrudo.”*. 
 
 A incorporação de batata-doce e o remate com mel de cana ancoram a receita na economia agrícola insular, onde a cana-de-açúcar e os tubérculos estruturaram a doçaria doméstica.
