@@ -1,11 +1,12 @@
 ---
 title: Steak tartare clássico
 category: carnes
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, bistrot]
 summary: Lombo de bovino picado à faca e temperado com anchovas, alcaparras, cornichons, chalota, gema, mostarda e azeite.
 yield: "1–2 porções"
 ingredients:
@@ -19,7 +20,6 @@ ingredients:
   - "q.b | un  | Molho Worcestershire, sal e pimenta"
   - "50  | ml  | Azeite virgem extra"
 ---
-
 ## Método
 
 1. Picar a carne à faca em cubos muito pequenos.

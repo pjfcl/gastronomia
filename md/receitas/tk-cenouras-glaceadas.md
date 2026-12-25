@@ -1,11 +1,12 @@
 ---
 title: Cenouras glaceadas
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, alta-cozinha, base-tecnica]
 summary: Emulsão brilhante de água, manteiga e um toque de açúcar para realçar a doçura natural da cenoura.
 yield: "4 porções"
 ingredients:
@@ -17,7 +18,6 @@ ingredients:
   - "q.b | un    | Salsa fresca picada"
   - "q.b | un    | Sal grosso e flor de sal"
 ---
-
 ## Método
 
 1. Dispor as cenouras numa única camada num tacho de 4,5–5 L com o açúcar, a manteiga e água suficiente apenas para cobrir. Ligar em lume alto.

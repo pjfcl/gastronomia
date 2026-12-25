@@ -1,11 +1,12 @@
 ---
 title: Puré de pastinaca
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [alta-cozinha, base-tecnica]
 summary: Puré aveludado em que a pastinaca é cozida diretamente nas natas e água antes de ser triturada com manteiga.
 yield: "4 porções"
 ingredients:
@@ -15,7 +16,6 @@ ingredients:
   - "15  | g   | Manteiga sem sal"
   - "q.b | un  | Sal grosso"
 ---
-
 ## Método
 
 1. Colocar as pastinacas, as natas e a água num tacho (adicionar água se necessário para cobrir).

@@ -1,18 +1,18 @@
 ---
 title: Espargos branqueados em água salgada
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [base-tecnica, alta-cozinha]
 summary: Técnica de branqueamento rápido em grande volume de água generosamente salgada para fixar a clorofila e realçar a cor dos espargos.
 yield: "4 porções"
 ingredients:
   - "450 | g   | Espargos frescos"
   - "q.b | g   | Sal grosso (aprox. 1 chávena por 3,8 L de água)"
 ---
-
 ## Método
 
 1. Aparar a base fibrosa dos espargos e retirar as pequenas escamas rijas ao longo do caule com uma faca de descascar.

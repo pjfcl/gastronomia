@@ -1,11 +1,12 @@
 ---
 title: Coq au vin clássico
 category: aves
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, bistrot]
 summary: Clássico frango estufado em vinho tinto e caldo de vitela com cebolinhas glaceadas, lardons e cogumelos.
 yield: "4 a 6 porções"
 ingredients:
@@ -23,7 +24,6 @@ ingredients:
   - "150 | g   | Lardons (toucinho fumado)"
   - "200 | g   | Cogumelos Paris pequenos"
 ---
-
 ## Método
 
 1. Pré-aquecer o forno a 180 °C. Temperar o frango, polvilhar com farinha e selar em óleo quente até alourar bem. Reservar.

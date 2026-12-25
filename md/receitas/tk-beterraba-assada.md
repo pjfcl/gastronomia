@@ -1,11 +1,12 @@
 ---
 title: Beterraba assada com chalota e balsâmico
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, alta-cozinha]
 summary: Beterraba assada em papelote e envolvida ainda morna em chalota, balsâmico envelhecido, azeite e cebolinho.
 yield: "4 porções"
 ingredients:
@@ -17,7 +18,6 @@ ingredients:
   - "2   | un  | Molhos de cebolinho picado"
   - "q.b | un  | Sal grosso e flor de sal (Maldon)"
 ---
-
 ## Método
 
 1. Regar as beterrabas com óleo, temperar com sal grosso e fechar em papelote de alumínio. Assar a 175–180 °C cerca de 45 minutos até ficarem tenras.

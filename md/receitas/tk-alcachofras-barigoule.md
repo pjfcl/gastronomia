@@ -1,11 +1,12 @@
 ---
 title: Alcachofras à barigoule
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: Provença, França
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, alta-cozinha]
 summary: Clássico estufado provençal de corações de alcachofra braseados em vinho branco, caldo e legumes aromáticos.
 yield: "4 a 6 porções"
 ingredients:
@@ -22,7 +23,6 @@ ingredients:
   - "1   | un  | Bouquet garni"
   - "q.b | un  | Sal grosso, salsa e flores de cebolinho"
 ---
-
 ## Método
 
 1. Limpar e tornear as alcachofras até às folhas amarelas e tenras, retirar o feno interior e mergulhar em água com sumo de limão.

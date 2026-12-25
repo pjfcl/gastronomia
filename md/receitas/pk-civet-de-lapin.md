@@ -1,11 +1,12 @@
 ---
 title: Civet de coelho à mostarda
 category: carnes
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, bistrot]
 summary: Coelho barrado com mostarda Dijon, selado em azeite e estufado no forno com cebolas, alho, tomate-cereja e vinho branco.
 yield: "4 porções"
 ingredients:
@@ -18,7 +19,6 @@ ingredients:
   - "1   | un  | Bouquet garni"
   - "100 | ml  | Vinho branco"
 ---
-
 ## Método
 
 1. Pré-aquecer o forno a 180 °C. Temperar o coelho e barrar com mostarda Dijon.

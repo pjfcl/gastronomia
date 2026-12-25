@@ -1,11 +1,12 @@
 ---
 title: Fundo claro de galinha (Chicken stock)
 category: bases
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, base-tecnica, alta-cozinha]
 summary: Caldo claro aromático de carcaça ou asas de frango, legumes e ervas frescas.
 yield: "aprox. 2 L"
 ingredients:
@@ -19,7 +20,6 @@ ingredients:
   - "1,5 | un  | Molho de tomilho"
   - "1   | un  | Cabeça de alho ao meio"
 ---
-
 ## Método
 
 1. Cobrir a carcaça ou asas com água fria numa panela grande, levar a ferver e escumar as impurezas.

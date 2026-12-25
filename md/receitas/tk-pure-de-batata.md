@@ -1,11 +1,12 @@
 ---
 title: Puré de batata clássico (Pommes purée)
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: França / EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, alta-cozinha, bistrot]
 summary: Puré sedoso ao estilo francês, passado por peneira fina e emulsionado com manteiga fria e natas quentes.
 yield: "4 a 6 porções"
 ingredients:
@@ -16,7 +17,6 @@ ingredients:
   - "q.b | ml  | Água quente"
   - "q.b | un  | Sal grosso e flor de sal (Maldon)"
 ---
-
 ## Método
 
 1. Cobrir as batatas inteiras e com pele com água fria (5 cm acima) e cozinhar em fervura branda até ficarem extremamente tenras.

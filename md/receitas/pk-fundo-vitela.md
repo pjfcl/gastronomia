@@ -1,11 +1,12 @@
 ---
 title: Fundo escuro de vitela (Veal stock)
 category: bases
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, base-tecnica, alta-cozinha]
 summary: Caldo base escuro de ossos de vitela assados, legumes caramelizados e ervas aromáticas, reduzido lentamente.
 yield: "aprox. 1,5 L (reduzido)"
 ingredients:
@@ -21,7 +22,6 @@ ingredients:
   - "4   | un  | Folhas de louro frescas"
   - "q.b | ml  | Azeite"
 ---
-
 ## Método
 
 1. Assar os ossos de vitela a 200 °C durante pelo menos 20 minutos até ficarem bem dourados.

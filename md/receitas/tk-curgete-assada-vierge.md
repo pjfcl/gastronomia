@@ -1,11 +1,12 @@
 ---
 title: Curgete assada com molho vierge
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [alta-cozinha, tradicional]
 summary: Curgete corada na frigideira e assada em forno alto, servida com molho vierge fresco de tomate e chalota.
 yield: "4 a 6 porções"
 ingredients:
@@ -17,7 +18,6 @@ ingredients:
   - "35  | g   | Azeite virgem extra"
   - "q.b | un  | Salsa picada, sal grosso e flor de sal"
 ---
-
 ## Método
 
 1. Cortar as curgetes ao meio no sentido do comprimento, golpear em xadrez, salgar, repousar 10–15 minutos e secar bem com papel absorvente.

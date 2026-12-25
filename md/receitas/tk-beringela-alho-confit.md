@@ -1,11 +1,12 @@
 ---
 title: Beringela chinesa e alho confit
 category: legumes
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [alta-cozinha, base-tecnica, conservacao]
 summary: Cozedura lenta em óleo neutro a baixa temperatura para obter beringela cremosa e alho doce.
 yield: "4 a 6 porções"
 ingredients:
@@ -17,7 +18,6 @@ ingredients:
   - "q.b | un  | Orégãos frescos"
   - "q.b | un  | Sal grosso e flor de sal (Maldon)"
 ---
-
 ## Método
 
 1. Cortar as beringelas ao meio no sentido do comprimento, golpear a polpa em xadrez, salgar ligeiramente e deixar repousar 25 minutos viradas para baixo sobre papel absorvente.

@@ -1,11 +1,12 @@
 ---
 title: Spaghetti aglio e olio com alho confit e bottarga
 category: massas
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: Itália / EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, alta-cozinha]
 summary: Emulsão brilhante de massa alla chitarra com puré de alho confit, azeite picante, raspa de limão e bottarga.
 yield: "1 porção"
 ingredients:
@@ -18,7 +19,6 @@ ingredients:
   - "q.b | g   | Bottarga ralada (opcional)"
   - "q.b | un  | Sal grosso"
 ---
-
 ## Método
 
 1. Branquear o esparguete em água ligeiramente salgada até ficar muito al dente.

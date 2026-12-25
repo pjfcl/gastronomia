@@ -1,11 +1,12 @@
 ---
 title: Quiche lorraine clássica
 category: carnes
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: Lorena, França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, bistrot]
 summary: Tarte salgada francesa de massa quebrada amanteigada recheada com lardons fumados, aparelho de ovos e natas e queijo Gruyère.
 yield: "6 a 8 porções"
 ingredients:
@@ -21,7 +22,6 @@ ingredients:
   - "150 | g   | Queijo Gruyère ralado"
   - "q.b | un  | Sal, pimenta preta e noz-moscada"
 ---
-
 ## Método
 
 1. Trabalhar a farinha, sal, ovos, água e manteiga até ligar, refrigerar e estender com 1–2 mm numa forma de 22 cm. Cozer em branco a 160 °C cerca de 20 minutos e arrefecer.

@@ -1,11 +1,12 @@
 ---
 title: Gnocchi de batata italianos
 category: massas
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: Itália / EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, alta-cozinha]
 summary: Gnocchi leves de batata assada sobre cama de sal grosso, trabalhados sem amassar para não ativar o glúten.
 yield: "4 porções"
 ingredients:
@@ -14,7 +15,6 @@ ingredients:
   - "90  | g   | Farinha de trigo (75–100 g)"
   - "35  | g   | Gemas de ovo"
 ---
-
 ## Método
 
 1. Picar as batatas com um garfo e assar sobre uma cama generosa de sal grosso a 175–180 °C durante 1 hora.

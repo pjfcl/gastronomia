@@ -1,11 +1,12 @@
 ---
 title: Bife do lombo com molho bordelaise
 category: carnes
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: Bordéus, França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, bistrot, alta-cozinha]
 summary: Bife do lombo selado em óleo quente, servido com redução de vinho tinto, chalotas, caldo de vitela e tutano.
 yield: "1 porção"
 ingredients:
@@ -16,7 +17,6 @@ ingredients:
   - "8   | cm  | Tutano limpo (meias-luas de 1 cm)"
   - "q.b | un  | Manteiga sem sal, óleo vegetal, sal e pimenta"
 ---
-
 ## Método
 
 1. Suar as chalotas em manteiga, juntar metade do vinho e reduzir até glacé. Adicionar o resto do vinho e reduzir a metade até ficar xaroposo.

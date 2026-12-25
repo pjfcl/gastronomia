@@ -1,11 +1,12 @@
 ---
 title: Maionese e molho rémoulade
 category: molhos
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: França / EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, base-tecnica, molhos]
 summary: Emulsão clássica de maionese base e derivação em molho rémoulade com alcaparras, cornichons e fines herbes.
 yield: "aprox. 400 g"
 ingredients:
@@ -20,7 +21,6 @@ ingredients:
   - "10  | g   | Fines herbes (salsa, cebolinho e estragão)"
   - "q.b | un  | Sal grosso"
 ---
-
 ## Método
 
 1. Bater a gema com a mostarda Dijon numa taça estabilizada sobre pano húmido. Adicionar o óleo em fio fino batendo vigorosamente.

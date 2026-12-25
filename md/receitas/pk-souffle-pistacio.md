@@ -1,11 +1,12 @@
 ---
 title: Soufflé de pistácio com gelado
 category: sobremesas
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [alta-cozinha, pastelaria-classica]
 summary: Soufflé leve de pistácio feito com creme de pasteleiro e merengue brilhante, servido com gelado de pistácio.
 yield: "2 porções"
 ingredients:
@@ -23,7 +24,6 @@ ingredients:
   - "150 | g   | Açúcar fino (soufflé)"
   - "q.b | g   | Açúcar em pó para polvilhar"
 ---
-
 ## Método
 
 1. Gelado: ferver leite e natas, envolver a pasta de pistácio e verter sobre gemas batidas com açúcar. Cozinhar até 82 °C, arrefecer e bater na sorveteira.

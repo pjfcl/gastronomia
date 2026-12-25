@@ -1,11 +1,12 @@
 ---
 title: Fumet de peixe (Fish stock)
 category: bases
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, base-tecnica, alta-cozinha]
 summary: Caldo base rápido e límpido de espinhas de peixe branco plano, legumes suados em manteiga e vinho branco.
 yield: "aprox. 1,5 L"
 ingredients:
@@ -19,7 +20,6 @@ ingredients:
   - "2   | un  | Folhas de louro"
   - "200 | ml  | Vinho branco seco"
 ---
-
 ## Método
 
 1. Suar suavemente os legumes e ervas em manteiga sem deixar ganhar cor.

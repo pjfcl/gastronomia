@@ -1,11 +1,12 @@
 ---
 title: Molho de tomate clássico (Sauce tomate)
 category: molhos
-author: Tradicional (França)
+author: Tradicional
 date: 2026-12-20
 local: França
 image:
 source: tradicao-francesa
+tags: [tradicional, alta-cozinha, base-tecnica, molhos]
 summary: Molho-mãe da culinária francesa clássica, estruturado com roux tomaté e caldo de galinha branco.
 yield: "750 ml"
 ingredients:
@@ -23,7 +24,6 @@ ingredients:
   - "1   | c.c | Açúcar branco"
   - "q.b | un  | Sal e pimenta preta moída na hora"
 ---
-
 ## Método
 
 1. Derreter a manteiga em lume médio num tacho de fundo grosso. Juntar o bacon e cozinhar cerca de 1 minuto para libertar gordura, sem alourar.

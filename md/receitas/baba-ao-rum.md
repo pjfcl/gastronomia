@@ -1,11 +1,12 @@
 ---
 title: Baba ao rum com chantilly de baunilha
 category: sobremesas
-author: David Rathgeber
+author: Anónimo
 date: 2026-12-20
 local: França
 image:
-source: academie-du-gout
+source: David Rathgeber
+tags: [tradicional, pastelaria-classica, bistrot]
 summary: Versão clássica do baba ao rum ao estilo de David Rathgeber, embebido em calda aromática de citrinos e baunilha, servido com rum âmbar e chantilly.
 yield: "8 porções"
 ingredients:
@@ -24,7 +25,6 @@ ingredients:
   - "1   | un  | Vagem de baunilha (para o chantilly)"
   - "3   | cl  | Rum âmbar"
 ---
-
 ## Método
 
 1. Pré-aquecer o forno a 220 °C (gás 7–8).

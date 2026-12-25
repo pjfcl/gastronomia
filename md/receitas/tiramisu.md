@@ -1,11 +1,12 @@
 ---
 title: Tiramisù clássico
 category: sobremesas
-author: Nicolas Paciello
+author: Anónimo
 date: 2026-12-20
 local: Itália
 image:
-source: academie-du-gout
+source: Nicolas Paciello
+tags: [tradicional, pastelaria-classica]
 summary: Clássico italiano com base de palitos de la reine embebidos em café expresso e creme aéreo de mascarpone com Amaretto.
 yield: "6 porções"
 ingredients:
@@ -17,7 +18,6 @@ ingredients:
   - "1   | c.c | Licor Amaretto"
   - "40  | g   | Cacau em pó sem açúcar"
 ---
-
 ## Método
 
 1. Embeber rapidamente os palitos de la reine no café expresso e dispor no fundo de uma travessa. Regar com um pouco mais de café se desejar sabor mais intenso.

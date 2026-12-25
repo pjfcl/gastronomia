@@ -1,11 +1,12 @@
 ---
 title: Merengue suíço com morangos macerados
 category: sobremesas
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [alta-cozinha, pastelaria-classica]
 summary: Merengue cozido de exterior estaladiço e interior macio servido com morangos macerados, coulis e creme inglês.
 yield: "6 porções"
 ingredients:
@@ -19,7 +20,6 @@ ingredients:
   - "1   | un  | Vagem de baunilha"
   - "1   | un  | Lima (raspa)"
 ---
-
 ## Método
 
 1. Misturar os morangos com o açúcar. Triturar metade com o sumo de limão e coar para coulis; reservar o resto.

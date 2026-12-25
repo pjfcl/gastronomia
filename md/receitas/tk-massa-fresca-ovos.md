@@ -1,11 +1,12 @@
 ---
 title: Massa fresca de ovos (Pasta dough)
 category: massas
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: Itália / EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, base-tecnica]
 summary: Massa fresca rica em gemas com farinha Tipo 00, azeite e repouso prolongado para relaxamento do glúten.
 yield: "aprox. 800 g de massa"
 ingredients:
@@ -16,7 +17,6 @@ ingredients:
   - "25  | g   | Azeite virgem extra"
   - "1   | pit | Sal"
 ---
-
 ## Método
 
 1. Formar um monte com a farinha na bancada (reservar cerca de 1/6 à parte), abrir um vulcão e deitar as gemas, o ovo, o leite, o azeite e o sal.

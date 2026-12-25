@@ -1,11 +1,12 @@
 ---
 title: Pickles de legumes da época
 category: conservas
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, base-tecnica, conservacao]
 summary: Salmoura doce-ácida clássica para conservar legumes crocantes e aromáticos.
 yield: "1 frasco grande (aprox. 1 L)"
 ingredients:
@@ -21,7 +22,6 @@ ingredients:
   - "75  | g   | Rabanetes (em quartos)"
   - "35  | g   | Pimentos pequenos doces"
 ---
-
 ## Método
 
 1. Cortar os legumes em tamanhos uniformes e dispor num frasco de conserva esterilizado.

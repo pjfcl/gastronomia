@@ -1,11 +1,12 @@
 ---
 title: Confit de pato da Gasconha
 category: aves
-author: Pierre Koffmann
+author: Anónimo
 date: 2026-12-20
 local: Gasconha, França
 image:
-source: bbc-maestro-pk
+source: Pierre Koffmann
+tags: [tradicional, bistrot, conservacao]
 summary: Pernas de pato curadas em sal grosso e cozinhadas lentamente em gordura de pato até ficarem macias e suculentas.
 yield: "2 porções"
 ingredients:
@@ -13,7 +14,6 @@ ingredients:
   - "q.b | g   | Sal grosso"
   - "850 | g   | Gordura de pato (750 g–1 kg)"
 ---
-
 ## Método
 
 1. Cobrir generosamente as pernas com sal grosso e refrigerar 12 a 24 horas. Sacudir e passar rapidamente por água fria.

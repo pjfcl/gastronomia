@@ -1,11 +1,12 @@
 ---
 title: Creme inglês de baunilha (Crème anglaise)
 category: sobremesas
-author: Thomas Keller
+author: Anónimo
 date: 2026-12-20
 local: França / EUA
 image:
-source: masterclass-tk
+source: Thomas Keller
+tags: [tradicional, base-tecnica, pastelaria-classica]
 summary: Molho doce clássico de gemas, leite, natas e baunilha cozinhado exatamente até 85 °C.
 yield: "aprox. 1 L"
 ingredients:
@@ -16,7 +17,6 @@ ingredients:
   - "10  | un  | Gemas de ovo"
   - "1   | pit | Sal grosso"
 ---
-
 ## Método
 
 1. Levar o leite, as natas e a vagem de baunilha (sementes e casca) a fervura branda.
