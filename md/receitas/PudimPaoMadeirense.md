@@ -1,5 +1,5 @@
 ---
-title: Pudim de Pão Madeirense
+title: Pudim de Pão à Madeirense
 category: Sobremesas, Doçaria Regional
 author: Tradição popular da Madeira
 date: 2026-12-25
