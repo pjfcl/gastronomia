@@ -2,14 +2,14 @@
 titulo: Porto Santo num Caco
 autor: Paulo Furtado Lopes
 data: 2026-12-29
-categoria: locais
+categoria: ilhas e praias
 summary: Porto Santo partilha com a ilha da Madeira a história do Bolo do Caco.
 imagem: PortoSanto.jpg
 ---
 
 ## 1. Abertura
 
-Para perceber um lugar, também vale a pena observar aquilo que as suas gentes colocam em cima da mesa. O bolo do caco não é um adereço de vitrina ou de esplanada: é um documento de sobrevivência. Olhar para o Porto Santo através dele expõe o atrito entre geografia, memória e serviço.
+Para perceber um lugar, também vale a pena observar aquilo que as suas gentes colocam em cima da mesa. O bolo do caco não é um adereço de vitrina ou de esplanada: é um documento de sobrevivência. Olhar para o Porto Santo através dele expõe o atrito entre a geografia, a memória e os serviços.
 
 ## 2. A ilha e o ciclo do ano
 
