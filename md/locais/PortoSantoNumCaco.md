@@ -4,7 +4,7 @@ autor: Paulo Furtado Lopes
 data: 2026-12-29
 categoria: locais
 summary: Porto Santo partilha com a ilha da Madeira a história do Bolo do Caco.
-imagem: PortoSanto.png
+imagem: PortoSanto.jpg
 ---
 
 ## 1. Abertura
