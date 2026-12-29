@@ -1,10 +1,10 @@
 ---
-titulo: Porto Santo num caco
+titulo: Porto Santo num Caco
 autor: Paulo Furtado Lopes
 data: 2026-12-29
 categoria: produtos
-summary:
-imagem:
+summary: O Bolo do Caco é um produto icónico de Porto Santo, que partilha com a Madeira a sua história.
+imagem: BoloCaco.jpg
 ---
 
 ## 1. Abertura
