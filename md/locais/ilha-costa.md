@@ -1,6 +1,6 @@
 ---
 title: Sal, vento atlântico e ritmo de temporada na ilha
-category: ilhas-e-litoral
+category: ilhas e praia
 author: Paulo Furtado Lopes
 date: 2026-12-17
 summary: Observação territorial sobre a relação entre clima insular, abastecimento, ritmo de trabalho e paisagem marítima na costa.
