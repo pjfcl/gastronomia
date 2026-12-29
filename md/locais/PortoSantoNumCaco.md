@@ -17,7 +17,7 @@ Em Porto Santo, o tempo de maior pressão estende-se quase da Páscoa até entra
 
 ## 3. Do pão de 1500 ao Bolo do Caco
 
-Não havia fornos à espera quando os primeiros habitantes desembarcaram, e comer começou no primeiro dia com aquilo que vinha no porão das naus e com os hábitos da origem continental. Por volta de 1500, o pão comum consumido no reino era, em regra, escuro — misturas de centeio, cevada ou painço —, enquanto o trigo fino ocupava o topo da hierarquia alimentar; qualquer ideia de trigo como pão «menor» no caso do bolo do caco pede cautela e verificação documental antes de se fixar.
+Não havia fornos à espera quando os primeiros habitantes desembarcaram, e comer começou no primeiro dia com aquilo que vinha no porão das naus e com os hábitos da origem continental. Por volta de 1500, o pão comum consumido no reino era, em regra, escuro — misturas de centeio, cevada ou painço —, enquanto o trigo fino ocupava o topo da hierarquia alimentar; qualquer ideia de trigo como pão «menor», no caso do bolo do caco, pede cautela e verificação documental antes de se fixar.
 
 Na ilha, a resposta imediata passou pelo *caco*. Até validar o registo geológico-etnográfico — entre o vulcanismo e o calcário —, o mais honesto é falar em pedra aquecida de origem local. O calor direto sobre a pedra resolveu a falta de forno antes de a massa absorver outras rotas e a entrada posterior da batata-doce — trazendo humidade e uma doçura discreta —, sem que se resolva de imediato o que foi expediente de escassez ou refinamento posterior.
 
