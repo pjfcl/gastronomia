@@ -7,7 +7,7 @@ lang: "pt-PT"
 category: "territorio e cultura"
 section: "gastronomia"
 region: "Baixo Mondego"
-summary: "História, técnica de tacho e circulação de ingredientes do arroz-doce ao longo do Baixo Mondego, da cozinha conventual e das bodas às exigências do mercado actual."
+summary: "História, técnica e circulação dos ingredientes do arroz-doce no Baixo Mondego. Da cozinha conventual às exigências do mercado actual."
 image: BaixoMondego.png
 tags:
   - "arroz-doce"
