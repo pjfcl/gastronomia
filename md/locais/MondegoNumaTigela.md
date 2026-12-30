@@ -23,7 +23,7 @@ tags:
 
 # O Mondego numa Tigela
 
-## 1. Abertura
+## 1. Arroz-doce
 
 No Baixo Mondego, o arroz-doce é mais do que uma sobremesa de festa ou um desenho de canela em pó: é o resultado de um território feito de água, lama e paciência. Acompanhar o rio desde a planície agrícola até à foz permite ler a região inteira numa tigela. Ali se encontram o saber e o requinte de Coimbra com as matérias-primas e o saber prático de quem trabalha os campos do vale. Por isso, a margem marítima pede emprestado, antes de mais, o arroz-doce de Montemor-o-Velho e de Coimbra, recebendo na foz o que o vale foi cozinhando ao longo dos tempos.
 
