@@ -50,7 +50,9 @@ Este caminho faz-se pela transição da complexidade para a pureza, provando que
 
 Ao integrar a disciplina de Kamigata com a matriz técnica ocidental, o cozinheiro eleva a sua prática diária: deixa de ser um mero executor de fichas técnicas para se afirmar como um verdadeiro guardião do sabor, da saúde e da nobreza do produto.
 
-BIBLIOGRAFIA
+--- 
+
+**BIBLIOGRAFIA**
 
 • ASHKENAZI, Michael; JACOB, Jeanne. Food Culture in Japan. Westport: Greenwood Press, 2003.
 • BRILLAT-SAVARIN, Jean Anthelme. La Physiologie du Goût. Paris: Sautelet et Cie, 1825.
