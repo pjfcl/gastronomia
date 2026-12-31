@@ -8,7 +8,8 @@ summary:
 
 ## KAMIGATA, o ZEN e o SHOKUNIN
 
-O DUALISMO HISTÓRICO: EDO (TÓQUIO) VS. KAMIGATA (OSAKA, QUIOTO, NARA)
+### O DUALISMO HISTÓRICO: EDO (TÓQUIO) VS. KAMIGATA (OSAKA, QUIOTO, NARA)
+
 A evolução da gastronomia no Japão não pode ser compreendida sem a análise da ruptura sociopolítica e geográfica entre a cultura militar do norte e a tradição espiritual e comercial do sul. Enquanto Edo se afirmava como a sede do poder executivo e militar, a região de Kamigata manteve o monopólio da sofisticação imperial, da presença dos templos budistas e do comércio marítimo central. Esta dualidade de valores moldou duas cozinhas diametralmente opostas: uma voltada para a urgência da conveniência urbana e outra orientada para a contemplação do produto em estado puro.
 
 ### Edo (Tóquio) — A Matriz Militar:
@@ -16,7 +17,8 @@ A evolução da gastronomia no Japão não pode ser compreendida sem a análise 
 Contexto: Capital política governada pela classe militar dos samurais sob o Xogunato Tokugawa.
 Objectivo: Restauração rápida, funcional e revigorante para guerreiros e burocratas urbanos.
 Técnica e Perfil de Sabor: Marinadas intensas em sal e vinagre, assados no fogo directo e uso massivo de shoyu (molho de soja) escuro e salgado. A técnica servia para conservar a proteína e mascarar fragilidades do produto através da intensidade do tempero (Edomae sushi, tempura rápida, soba).
-Kamigata (Osaka, Quioto, Nara) — A Matriz Mercantil e Espiritual:
+
+### Kamigata (Osaka, Quioto, Nara) — A Matriz Mercantil e Espiritual:
 
 Contexto: Centro cultural, espiritual (templos budistas de Quioto) e entreposto comercial do Japão (Tenka no Kitchin ou “A Cozinha do Império”).
 Objectivo: Contemplação da matéria-prima, financiada pela classe mercantil (Chōnin) e pelos mestres da Cerimónia do Chá.
@@ -30,17 +32,21 @@ A postura de quem cozinha exige uma disciplina mental que transcende o simples c
 
 Conceito: Cada momento, preparação ou prato é único e irrepetível.
 Aplicação na Cozinha: Tratar cada preparação — quer seja o primeiro prato do dia ou o último — com a mesma exactidão. A oscilação de qualidade por cansaço ou desatenção é uma ruptura da ética do cozinheiro.
-Wabi-Sabi (A Beleza da Austeridade):
+
+### Wabi-Sabi (A Beleza da Austeridade):
 
 Conceito: Valorização da simplicidade, da austeridade e da essência imperfeita do mundo natural.
 Aplicação na Cozinha: Recusa de ornamentos desnecessários ou molhos pesados que mascarem o ingrediente. O objectivo da técnica é expor a verdade nua do produto sobre a tábua de corte.
-Mu-shin (A Mente Sem Ruído):
+
+### Mu-shin (A Mente Sem Ruído):
 
 Conceito: Estado de meditação activa e presença absoluta.
 Aplicação na Cozinha: Esvaziamento do ruído mental e da ansiedade durante o trabalho. O foco da atenção transfere-se inteiramente para a escuta visual e tátil do gesto, para o som da ebulição e para a resistência da lâmina.
+
 Esta dimensão espiritual serve de âncora psicológica no quotidiano de qualquer espaço de cozinha, permitindo gerir tarefas complexas sem perder a precisão do corte ou do tempero. Integrar o Mu-shin e o Ichigo Ichie na rotina diária protege a estabilidade emocional e garante a consistência técnica que distingue o amador do verdadeiro artífice.
 
 ## OS PRINCÍPIOS CULINÁRIOS DE KAMIGATA: A CIÊNCIA DA MATÉRIA
+
 A extração de sabor na escola de Kamigata fundamenta-se na física-química dos alimentos e no aproveitamento consciente dos recursos, recusando atalhos de gordura saturada ou mascaramentos industriais. Esta abordagem assenta numa arquitectura de sabores refinada, onde a pureza dos caldos e a maximização do rendimento da matéria-prima convertem a sustentabilidade ética numa vantagem prática e directa sobre a bancada.
 
 ### Oishii — A Estrutura Holística do Sabor:
@@ -48,7 +54,8 @@ A extração de sabor na escola de Kamigata fundamenta-se na física-química do
 Nível Sensorial: A harmonia e o equilíbrio imediato das texturas e gostos na boca.
 Nível Fisiológico: A resposta metabólica após a refeição — leveza, digestibilidade e ausência de saturação por gorduras.
 Nível Ontológico: A consciência moral e o respeito pela vida da matéria-prima utilizada.
-A Física-Química do Dashi e a Sinergia do Umami:
+
+### A Física-Química do Dashi e a Sinergia do Umami:
 
 A Química da Extração: A alga Kombu fornece ácido glutâmico (glutamato natural). O Katsuobushi (bonito seco, curado e ralado) fornece inosinatos (monofosfato de inosina).
 O Método da Lixiviação: A alga Kombu é aquecida em água entre 60 °C e 65 °C por osmose. A ebulição (100 °C) deve ser evitada, pois extrai taninos amargos e alginatos viscosos. Ao retirar a alga e infusionar o Katsuobushi, a fusão do ácido glutâmico com os inosinatos multiplica a percepção de umami exponencialmente sem adicionar gordura saturada.
@@ -58,7 +65,8 @@ O Método da Lixiviação: A alga Kombu é aquecida em água entre 60 °C e 65 �
 Conceito: Pesar ético e espiritual perante o desaproveitamento de qualquer recurso natural.
 Vertente Vegetal: Talos, cascas e raízes são lavados e utilizados para caldos primários ou macerados na técnica de Nukazuke (fermentação em farelo de arroz).
 Vertente Proteica: Espinhas, cabeças e carcaças são tostadas para fundos fluídos ou processadas em pastas de sabor concentrado (Shiokara ou miso artesanal).
-Kuidaore — A Democracia do Gosto:
+
+### Kuidaore — A Democracia do Gosto:
 
 Conceito: Dito popular de Osaka (“comer até à ruína financeira”).
 Aplicação: A exigência máxima do corte e do tempero deve ser aplicada com a mesma gravidade na refeição diária de casa, no balcão de um bistro ou na alta gastronomia.
