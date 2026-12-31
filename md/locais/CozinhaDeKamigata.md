@@ -2,7 +2,7 @@
 title: A Cozinha de Kamigara
 author: Paulo Furtado Lopes
 date: 2026-09-16
-image: 
+image: kamigata.jpg
 ---
 
 ## Oishii Kamigata – a Matriz Culinária de Osaka e o Futuro da Alimentação
