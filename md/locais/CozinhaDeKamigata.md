@@ -2,7 +2,7 @@
 title: A Cozinha de Kamigata
 author: Paulo Furtado Lopes
 date: 2026-09-16
-image: kamigata.jpg
+image: japao.jpg
 summary: A gastronomia de Kamigata fundou a alta culinária japonesa pela sua sofisticação, rigor técnico e foco na matéria-prima. E considerada a *Cozinha do Império* japonês.
 ---
 
