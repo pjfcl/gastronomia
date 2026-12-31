@@ -6,9 +6,9 @@ image:
 summary:
 ---
 
-## KAMIGATA, o ZEN e o SHOKUNIN
+# KAMIGATA, o ZEN e o SHOKUNIN
 
-### O DUALISMO HISTÓRICO: EDO (TÓQUIO) VS. KAMIGATA (OSAKA, QUIOTO, NARA)
+## O DUALISMO HISTÓRICO: EDO (TÓQUIO) VS. KAMIGATA (OSAKA, QUIOTO, NARA)
 
 A evolução da gastronomia no Japão não pode ser compreendida sem a análise da ruptura sociopolítica e geográfica entre a cultura militar do norte e a tradição espiritual e comercial do sul. Enquanto Edo se afirmava como a sede do poder executivo e militar, a região de Kamigata manteve o monopólio da sofisticação imperial, da presença dos templos budistas e do comércio marítimo central. Esta dualidade de valores moldou duas cozinhas diametralmente opostas: uma voltada para a urgência da conveniência urbana e outra orientada para a contemplação do produto em estado puro.
 
