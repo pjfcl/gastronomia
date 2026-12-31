@@ -1,8 +1,9 @@
 ---
-title: A Cozinha de Kamigara
+title: A Cozinha de Kamigata
 author: Paulo Furtado Lopes
 date: 2026-09-16
 image: kamigata.jpg
+summary: A gastronomia de Kamigata fundou a alta culinária japonesa pela sua sofisticação, rigor técnico e foco na matéria-prima. E considerada a *Cozinha do Império* japonês.
 ---
 
 ## Oishii Kamigata – a Matriz Culinária de Osaka e o Futuro da Alimentação
