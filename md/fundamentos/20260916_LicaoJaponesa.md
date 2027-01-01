@@ -2,7 +2,7 @@
 title: A Lição Japonesa
 author: Paulo Furtado Lopes
 date: 2026-09-16
-image: CozinheiroJaponês.png
+image: CozinheiroJapones.png
 summary: "A síntese entre os métodos de Kamigata e o espírito Shokunin pode oferecer as bases para uma prática culinária rentável, saudável e culturalmente relevante." 
 ---
 
