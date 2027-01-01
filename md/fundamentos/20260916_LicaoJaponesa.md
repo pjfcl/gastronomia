@@ -64,7 +64,7 @@ A extração de sabor na escola de Kamigata fundamenta-se na física-química do
 
 **Conceito:** Pesar ético e espiritual perante o desaproveitamento de qualquer recurso natural.
 **Vertente Vegetal:** Talos, cascas e raízes são lavados e utilizados para caldos primários ou macerados na técnica de Nukazuke (fermentação em farelo de arroz).
-Vertente Proteica: Espinhas, cabeças e carcaças são tostadas para fundos fluídos ou processadas em pastas de sabor concentrado (Shiokara ou miso artesanal).
+**Vertente Proteica:** Espinhas, cabeças e carcaças são tostadas para fundos fluídos ou processadas em pastas de sabor concentrado (Shiokara ou miso artesanal).
 
 ### Kuidaore — A Democracia do Gosto:
 
