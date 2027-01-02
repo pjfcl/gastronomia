@@ -4,7 +4,7 @@ category: Peixes
 author: Paulo Furtado Lopes
 date: 2027-01-02
 local: Madeira, Portugal
-image: SalmaoMolhoManga.png
+image: SalmaoMolhoManga.jpg
 source: cozinha-profissional
 tags: [peixe, forno, citrinos, molho-de-fruta, servico-cozinha]
 summary: Tranches de salmão assadas no forno, servidas com molho quente de polpa de manga, laranja, lima, gengibre e pimenta-rosa, acompanhadas por bróculos cozidos.
