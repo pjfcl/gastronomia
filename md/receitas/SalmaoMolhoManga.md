@@ -14,7 +14,7 @@ ingredients:
   - "q.b. | - | sal"
   - "q.b. | - | sumo de limão"
   - "q.b. | - | óleo para untar"
-  - "850 | g | polpa de manga (1 lata)"
+  - "1 | L | polpa de manga"
   - "2 | un | laranjas (sumo)"
   - "2 | un | limas (sumo)"
   - "q.b. | - | gengibre ralado"
@@ -35,7 +35,7 @@ ingredients:
 
 ## Contexto
 
-Prato estruturado para serviço de restauração hoteleira ou refeição directa, onde a gordura natural do salmão é equilibrada por um molho de fruta e citrinos. A polpa de manga (850 g) fornece corpo e doçura imediata, enquanto o sumo de laranja e de lima introduz acidez de corte; a infusão a quente, fora do lume, preserva os aromas voláteis do gengibre e da pimenta-rosa sem os amargar. Os bróculos cozidos cumprem a função de contraponto vegetal e cromático no prato.
+Prato estruturado para serviço de restauração hoteleira ou refeição directa, onde a gordura natural do salmão é equilibrada por um molho de fruta e citrinos. A polpa de manga (1 litro) fornece corpo e doçura imediata, enquanto o sumo de laranja e de lima introduz acidez de corte; a infusão a quente, fora do lume, preserva os aromas voláteis do gengibre e da pimenta-rosa sem os amargar. Os bróculos cozidos cumprem a função de contraponto vegetal e cromático no prato.
 
 ## Notas e observações
 
